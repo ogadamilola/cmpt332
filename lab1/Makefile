@@ -3,13 +3,14 @@
 .PHONY: clean
 CC = gcc
 CFLAGS = -g
+UNAME = uname -sm
 CPPFLAGS = -std=gnu90 -Wall -pedantic
 CROSS_COMPILE =arm-linux-gnueabihf-
 CROSS_COMPILE_PPC=powerpc-linux-gnu-
 LIBDIR = /student/cmpt332/pthreads/lib/
-EXECS = sample-linux x86_64 arm ppc
+EXES = sample-linux sample-x86_64 sample-arm sample-ppc
 
-all: $(EXECS)
+all: $(EXES)
 
 # sample-linux
 
@@ -29,27 +30,27 @@ liblinux-lib.a: linux-lib.o
 	ar -r -c -s liblinux-lib.a linux-lib.o
 
 # Addtional architecture targets
-x86_64: liblinux-lib.a sample-linux.o
+sample-x86_64: liblinux-lib.a sample-linux.o
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o x86_64 sample-linux.o \
 		-L$(LIBDIR)/Linuxx86_64 -L. -lpthreads -llinux-lib \
 	       	-z noexecstack                                                     
-arm: libraspi-lib.a sample-raspi.o
-	$(CROSS_COMPILE)$(CC) $(CFLAGS) $(CPPFLAGS) -o arm sample-raspi.o \
-		-L$(LIBDIR)/Linuxarmv6l -L. -lpthreads -lraspi-lib \
+sample-arm: libraspi-lib.a sample-raspi.o
+	$(CROSS_COMPILE) $(CC) $(CFLAGS) $(CPPFLAGS) -o arm sample-raspi.o \
+		-L$(LIBDIR)/Linuxarmv7l -L. -lpthreads -lraspi-lib \
 	       	-z noexecstack                                                                                                                     
-ppc: libppc-lib.a sample-ppc.o
-	$(CROSS_COMPILE_PPC)$(CC) $(CFLAGS) $(CPPFLAGS) -o ppc sample-ppc.o \
+sample-ppc: libppc-lib.a sample-ppc.o
+	$(CROSS_COMPILE_PPC) $(CC) $(CFLAGS) $(CPPFLAGS) -o ppc sample-ppc.o \
 		-L$(LIBDIR)/Linuxppc -L. -lpthreads -lppc-lib -z noexecstack
 
 
 # Raspi
 
 sample-raspi.o: sample-linux.c lab1.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o sample-raspi.o -c \
+	$(CROSS_COMPILE) $(CC) $(CFLAGS) $(CPPFLAGS) -o sample-raspi.o -c \
 		sample-linux.c -I. -I/student/cmpt332/pthreads
 
 raspi-lib.o: linux-lib.c lab1.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o raspi-lib.o -c \
+	$(CROSS_COMPILE) $(CC) $(CFLAGS) $(CPPFLAGS) -o raspi-lib.o -c \
 		linux-lib.c -I. -I/student/cmpt332/pthreads
 
 libraspi-lib.a: raspi-lib.o sample-raspi.o
