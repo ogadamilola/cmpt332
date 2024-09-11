@@ -2,8 +2,10 @@
 
 .PHONY: clean
 CC = gcc
-CFLAGS =-g
+CFLAGS = -g
 CPPFLAGS = -std=gnu90 -Wall -pedantic
+CROSS_COMPILE =arm-linux-gnueabihf-
+CROSS_COMPILE_PPC=powerpc-linux-gnu-
 LIBDIR = /student/cmpt332/pthreads/lib/
 EXECS = sample-linux x86_64 arm ppc
 
@@ -43,11 +45,11 @@ ppc: libppc-lib.a sample-ppc.o
 # Raspi
 
 sample-raspi.o: sample-linux.c lab1.h
-	$(CROSS_COMPILE)$(CC) $(CFLAGS) $(CPPFLAGS) -o sample-raspi.o -c \
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o sample-raspi.o -c \
 		sample-linux.c -I. -I/student/cmpt332/pthreads
 
 raspi-lib.o: linux-lib.c lab1.h
-	$(CROSS_COMPILE)$(CC) $(CFLAGS) $(CPPFLAGS) -o raspi-lib.o -c \
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o raspi-lib.o -c \
 		linux-lib.c -I. -I/student/cmpt332/pthreads
 
 libraspi-lib.a: raspi-lib.o sample-raspi.o
