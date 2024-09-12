@@ -1,4 +1,7 @@
 #!/bin/bash
+#Zach Sousa
+#ZSS473
+#11302839
 
 OS=$(uname -s -m)
 
