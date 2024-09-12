@@ -1,4 +1,4 @@
-# Dami Adetula Ola746 11279065 CMPT 332
+# Dami Adetula Ola746 11279065 CMPT 332 Lab 1
 
 .PHONY: clean
 CC = gcc
@@ -31,16 +31,17 @@ liblinux-lib.a: linux-lib.o
 
 # Addtional architecture targets
 sample-x86_64: liblinux-lib.a sample-linux.o
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o x86_64 sample-linux.o \
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o sample-x86_64 sample-linux.o \
 		-L$(LIBDIR)/Linuxx86_64 -L. -lpthreads -llinux-lib \
 	       	-z noexecstack                                                     
 sample-arm: libraspi-lib.a sample-raspi.o
-	$(CROSS_COMPILE) $(CC) $(CFLAGS) $(CPPFLAGS) -o arm sample-raspi.o \
-		-L$(LIBDIR)/Linuxarmv7l -L. -lpthreads -lraspi-lib \
-	       	-z noexecstack                                                                                                                     
+	$(CROSS_COMPILE) $(CC) $(CFLAGS) $(CPPFLAGS) -o sample-arm \
+	       	sample-raspi.o -L$(LIBDIR)/Linuxarmv7l -L. -lpthreads \
+	       	-lraspi-lib -z noexecstack                                                                                                                     
 sample-ppc: libppc-lib.a sample-ppc.o
-	$(CROSS_COMPILE_PPC) $(CC) $(CFLAGS) $(CPPFLAGS) -o ppc sample-ppc.o \
-		-L$(LIBDIR)/Linuxppc -L. -lpthreads -lppc-lib -z noexecstack
+	$(CROSS_COMPILE_PPC) $(CC) $(CFLAGS) $(CPPFLAGS) -o sample-ppc \
+	       	sample-ppc.o -L$(LIBDIR)/Linuxppc -L. -lpthreads -lppc-lib \
+	       	-z noexecstack
 
 
 # Raspi
@@ -72,4 +73,4 @@ libppc-lib.a: ppc-lib.o sample-ppc.o
 
 
 clean:
-	rm -r *.o *.a $(EXECS)
+	rm -r *.o *.a $(EXES)
