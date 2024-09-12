@@ -1,0 +1,114 @@
+commit 9c283e7cd41585915f1563111ba48dacd93ea71f
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Sep 12 11:36:37 2024 -0600
+
+    "More ogranization so there's no merge conflicts later on in the course"
+
+commit b44aa4fb3eb085c3e852ae7051690ef700b3f18c
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 12 11:32:56 2024 -0600
+
+    .tar file added
+
+commit 37563302d043631483ba7f436ad18a02bacf07b3
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 20:52:12 2024 -0600
+
+    Made changes to makefile, completed bash script
+
+commit 9bc69c1947c91c647683f65e5a94e19bd917ae95
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 16:05:05 2024 -0600
+
+    Deleted incorrect file
+
+commit 126e6ff9c269396d101a7dc42ef88837783b5e9f
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 15:40:23 2024 -0600
+
+    Done with makefile for now, moving onto bash script
+
+commit 580b9208bf11998ed52c23020c1eed5390ac3e3d
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 15:02:48 2024 -0600
+
+    Making more changes to compile on different archs
+
+commit 62ac4f8556758e37f631c94451c163accc8d2214
+Merge: 88a0cb4 0f30030
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 14:39:11 2024 -0600
+
+    started on makefile
+
+commit 88a0cb446f5e72caac7b1f395c46f41f30ee5eec
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 14:31:05 2024 -0600
+
+    Started on Makefile
+
+commit 0f300307a9da38cb0eaf8e6804cdc2ec667687a8
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 11 13:35:46 2024 -0600
+
+    Organization of directories
+
+commit 8a19b19aa044d987361f6d241ef6fe98e65da500
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 11 13:35:04 2024 -0600
+
+    Add new directory
+
+commit ba7fe5fbf6eca70eb53acc955f5e65ab6c7c78b2
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 13:33:28 2024 -0600
+
+    Initial lab commit
+
+commit 3feb4b4b834eaebafbf02306c48845d801e28602
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 11:33:23 2024 -0600
+
+    Made object files and lib for the rest of the archs, debugging makefile for arm
+
+commit 56feaaba60f7470840dfe5c2f29dc4c0eccf3d0b
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 00:30:15 2024 -0600
+
+    Make for sample-linux complete
+
+commit bcb9a17c5e6e8277bd19c6d61b25a27d7d38c4c6
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 00:06:56 2024 -0600
+
+    Started on Makefile
+
+commit e51031b385ac02cedc95e579ac14c59780d23479
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 16:34:01 2024 -0600
+
+    Completed part 4, added python.txt
+
+commit f09b2b2934841f170978bfc5908ded567081de28
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 15:33:09 2024 -0600
+
+    Set up vm and added vm-verfication.txt
+
+commit 21004aa23ba0067d6f9b85d41e730b32be00a271
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 15:12:13 2024 -0600
+
+    Initial Commit for lab 1
+
+commit 24524bc89f2fbefb9cf853330f6bbedc61ebdee1
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 15:03:30 2024 -0600
+
+    Initial Commit
+
+commit 949baa438957164b667dfa43a425c57227531881
+Author: Dwight Makaroff (dwm138) <makaroff@cs.usask.ca>
+Date:   Tue Sep 10 13:36:20 2024 -0600
+
+    Initial commit
