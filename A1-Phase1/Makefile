@@ -23,17 +23,9 @@ partA1.o: partA1.c square.h
 
 square.o: square.c square.h
 	$(CC) -c square.c -o square.o -I.
-
-
-
-
-
-
-
-
 clean:
 ifeq ($(OS),Windows_NT)
-        del /Q *.o *.a partA1.exe mytestlist.exe
+	del /Q *.o *.a partA1.exe mytestlist.exe
 else
-        rm -f *.o *.a $(EXE)
+	rm -f *.o *.a $(EXE)
 endif
