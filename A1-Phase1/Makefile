@@ -6,26 +6,38 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
 EXE = mytestlist
+LIB = liblist.a
 
-
-ifeq ($(OS),Windows_NT)
-EXE += partA1
-else
-endif
-
+# Compile all programs
 all: $(EXE)
 
-partA1: partA1.o square.o
-	$(CC) -o partA1 partA1.o square.o
+# Compile the mytestlist program
+$(EXE): mytestlist.o $(LIB)
+	$(CC) $(CFLAGS) -o $(EXE) mytestlist.o -L. -llist
 
-partA1.o: partA1.c square.h
-	$(CC) -c partA1.c -o partA1.o -I.
+# Compile mytestlist.o
+mytestlist.o: mytestlist.c list.h
+	$(CC) $(CFLAGS) -c mytestlist.c -I. -o mytestlist.o
 
-square.o: square.c square.h
-	$(CC) -c square.c -o square.o -I.
+# Build the static list library
+$(LIB): list-adders.o list-movers.o list-removers.o
+	ar rcs $(LIB) list-adders.o list-movers.o list-removers.o
+
+# Compile each list function into object files
+list-adders.o: list-adders.c list.h
+	$(CC) $(CFLAGS) -c list-adders.c -I. -o list-adders.o
+
+list-movers.o: list-movers.c list.h
+	$(CC) $(CFLAGS) -c list-movers.c -I. -o list-movers.o
+
+list-removers.o: list-removers.c list.h
+	$(CC) $(CFLAGS) -c list-removers.c -I. -o list-removers.o
+
+# Clean up all object files and executables
 clean:
 ifeq ($(OS),Windows_NT)
 	del /Q *.o *.a partA1.exe mytestlist.exe
 else
 	rm -f *.o *.a $(EXE)
 endif
+
