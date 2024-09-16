@@ -1,3 +1,6 @@
-//
-// Created by zss473 on 13/09/24.
-//
+
+#include <stdio.h>
+
+int main(void) {
+    return 0;
+}
