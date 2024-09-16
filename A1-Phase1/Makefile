@@ -26,10 +26,10 @@ $(LIB): list_adders.o list_movers.o list_removers.o
 list_adders.o: list_adders.c list.h
 	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
 
-list_movers.o: list-movers.c list.h
+list_movers.o: list_movers.c list.h
 	$(CC) $(CFLAGS) -c list_movers.c -I. -o list_movers.o
 
-list_removers.o: list-removers.c list.h
+list_removers.o: list_removers.c list.h
 	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
 # Clean
