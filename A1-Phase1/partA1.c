@@ -14,12 +14,12 @@ DWORD dwTlsIndex;
 int keepRunning = 1;
 
 /* Error handling function */
-VOID errorExit (LPSTR lpszMessage) {
-    fprintf(stderr, "%s %d\n", lpszMessage, GetLastError());
+VOID errorExit (LPSTR message) {
+    fprintf(stderr, "%s %d\n", message, GetLastError());
     ExitProcess(0);
 }
 
-/* Skeleton threadMain function */
+/* threadMain function */
 DWORD WINAPI threadMain(LPVOID lpParam) {
     printf("Got to procedure threadMain\n");
     return EXIT_SUCCESS;
@@ -90,30 +90,30 @@ int main(int argc, char* argv[]){
     printf("Creating threads\n");
     for ( i = 0; i < num_threads; ++i){
         thread_array[i] = CreateThread(
-                NULL,          /* security attributes */
-                2<<22,         /* Stack size placeholder */
-                Thread_Main,   /* thread function (skeleton) */
-                &size,         /* ptr to thread function argument */
-                0,             /* default creation flag */
-                NULL);         /* thread identifier */
+                NULL,
+                2<<22,
+                Thread_Main,
+                &size,
+                0,
+                NULL);
     }
 
     /* Sleep for the deadline */
     Sleep(1000 * deadline); /* Convert seconds to milliseconds */
-    keepRunning = 0; /* Placeholder for signaling threads to stop */
+    keepRunning = 0;
 
     /* Wait for threads to complete */
     if (WaitForMultipleObjects(
-            num_threads,                 /* number of threads in array */
-            thread_array,            /* pointer to array of object handles */
-            TRUE,                /* bWaitAll: TRUE to wait for all threads */
-            INFINITE) == WAIT_FAILED){   /* wait until all threads return */
+            num_threads,
+            thread_array,
+            TRUE,
+            INFINITE) == WAIT_FAILED){
         error_exit("WaitForMultipleObjects error.\n");
     }
 
     /* Clean up */
-    TlsFree(dwTlsIndex);        /* free allocated TLS memory */
-    free(thread_array);         /* free thread array */  
+    TlsFree(dwTlsIndex);
+    free(thread_array);  
 
     return EXIT_SUCCESS;
 }

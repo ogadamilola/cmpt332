@@ -3,35 +3,36 @@
 # Dami Adetula ola746 11279065
 # Zach Sousa zss473 11302839
 
-if [ "$#" -ne 2 ]; then
-        echo "Error: wrong number of arguments."
-        exit 1
+
+OS = `uname`
+PROG = part$1
+INT='^[1-9][0-9]*$'
+
+checkArgs() {
+    if ! [[ $# == 3 && $1 =~ $INT && $2 =~ $INT && $3 =~ $INT ]]; then
+        echo "Invalid arguments. Please provide 3 positive integers."
+        return 1
+    else
+        return 0
+    fi
+}
+
+invalidInput() {
+    echo "Error: invalid input. Exiting."
+    exit 1
+}
+
+if [ $# -eq 1 ]; then
+    # Check if the OS matches what part the user is trying to run
+    if [[ $OS =~ MINGW* && $1 == "A1" ]]; then
+        main
+    elif ! [[ $OS =~ MINGW* ]] && [[ $1 =~ A[2-4] ]]; then
+        main
+    else
+        invalidInput
+    fi
+else
+    invalidInput
 fi
 
-version="$1"
-inputFile="$2"
-
-while read -r threads deadline size; do
-    if ! [[ "$threads" =~ ^[0-9]+$ ]] || ! [[ "$deadline" =~ ^[0-9]+$ ]] || ! [[ "$size" =~ ^[0-9]+$ ]]; then
-            echo "Error: input must be integers"
-            exit 1
-    fi
-
-    if [ "$version" == "partA1" ]; then
-            if [[ "$(uname -s)" == "CYGWIN"* || "$(uname -s)" == "MINGW"* ]]; then
-            ./partA1 "$threads" "$deadline" "$size"
-        else
-            echo "partA1 is only for Windows."
-            echo "You are on $(uname -s)"
-        fi
-    elif [ "$version" == "partA2" ]; then
-        ./partA2 "$threads" "$deadline" "$size"
-    elif [ "$version" == "partA3" ]; then
-        ./partA3 "$threads" "$deadline" "$size"
-    elif [ "$version" == "partA4" ]; then
-        ./partA4 "$threads" "$deadline" "$size"
-    else
-        echo "Not a program"
-    fi
-
-done < "$inputFile"
+exit 0
