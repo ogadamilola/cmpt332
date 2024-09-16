@@ -17,6 +17,18 @@ checkArgs() {
     fi
 }
 
+main() {
+    while read -p "THREADS DEADLINE SIZE > " num_threads deadline size; do
+        # Call checkArgs to validate input
+        checkArgs $num_threads $deadline $size
+        if [ $? -eq 0 ]; then
+            # Placeholder for program execution
+            echo "Got to procedure $PROG with THREADS=$num_threads, \
+		    DEADLINE=$deadline, SIZE=$size"
+        fi
+    done
+}
+
 invalidInput() {
     echo "Error: invalid input. Exiting."
     exit 1
