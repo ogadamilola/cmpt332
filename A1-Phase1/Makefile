@@ -19,21 +19,20 @@ $(EXE): mytestlist.o $(LIB)
 mytestlist.o: mytestlist.c list.h
 	$(CC) $(CFLAGS) -c mytestlist.c -I. -o mytestlist.o
 
-# Build the static list library
-$(LIB): list-adders.o list-movers.o list-removers.o
-	ar rcs $(LIB) list-adders.o list-movers.o list-removers.o
+# Build the list library
+$(LIB): list_adders.o list_movers.o list_removers.o
+	ar rcs $(LIB) list_adders.o list_movers.o list_removers.o
 
-# Compile each list function into object files
-list-adders.o: list-adders.c list.h
-	$(CC) $(CFLAGS) -c list-adders.c -I. -o list-adders.o
+list_adders.o: list_adders.c list.h
+	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
 
-list-movers.o: list-movers.c list.h
-	$(CC) $(CFLAGS) -c list-movers.c -I. -o list-movers.o
+list_movers.o: list-movers.c list.h
+	$(CC) $(CFLAGS) -c list_movers.c -I. -o list_movers.o
 
-list-removers.o: list-removers.c list.h
-	$(CC) $(CFLAGS) -c list-removers.c -I. -o list-removers.o
+list_removers.o: list-removers.c list.h
+	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
-# Clean up all object files and executables
+# Clean
 clean:
 ifeq ($(OS),Windows_NT)
 	del /Q *.o *.a partA1.exe mytestlist.exe

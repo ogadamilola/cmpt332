@@ -15,9 +15,9 @@ void testListFunctions() {
     printf("Testing ListCreate:\n");
     list = ListCreate();
     if (list != NULL) {
-        printf("List created successfully!\n");
+        printf("List created successfully\n");
     } else {
-        printf("List creation failed!\n");
+        printf("List creation failed\n");
     }
 
     /* Test ListCount */
