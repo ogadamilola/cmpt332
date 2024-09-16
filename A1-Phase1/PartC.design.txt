@@ -1,0 +1,84 @@
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+Design Implementation
+We will split up the list functions into three .c files: list_adders, 
+list_movers, and list_removers.
+
+list_adders will contain the following functions:
+
+LIST *ListCreate()
+int ListCount(list)
+int ListAdd(list, item)
+int ListInsert(list, item)
+int ListAppend(list, item)
+int ListPrepend(list, item)
+void ListConcat(list1, list2)
+list_movers will contain:
+
+void *ListFirst(list)
+void *ListLast(list)
+void *ListNext(list)
+void *ListPrev(list)
+void *ListCurr(list)
+void *ListSearch(list, comparator, comparisonArg)
+list_removers will contain:
+
+void *ListRemove(list)
+void ListFree(list, itemFree)
+void *ListTrim(list)
+Data Structures:
+We will define two types: LIST and NODE. The list will be implemented as a 
+doubly linked list to enable forward and backward traversal. To avoid 
+dynamic memory allocation, we will define a fixed size for the lists and nodes.
+
+
+#define MAX_LIST 10
+#define MAX_NODE 50
+
+typedef struct NODE {
+    void *item;
+    struct NODE *next;
+    struct NODE *prev;
+} NODE;
+
+typedef struct LIST {
+    NODE nodes[MAX_NODE]; /* Preallocated static array of nodes */
+    NODE *head;
+    NODE *tail;
+    NODE *current;
+    int count;
+} LIST;
+
+
+List Creation:
+Since dynamic memory allocation is not allowed, we will create the LIST 
+structure using a static array of NODE structures, preallocating the memory 
+upfront. 
+The ListCreate() function will initialize the list with a fixed size.
+
+LIST *ListCreate() {
+    static LIST lists[MAX_LIST];  /* Preallocated lists */
+    static int initialized = 0;   /* Flag for tracking initialization */
+    static int available_list_index = 0;
+
+    
+    if (!initialized) {
+        for (int i = 0; i < MAX_LIST; i++) {
+            lists[i].head = NULL;
+            lists[i].tail = NULL;
+            lists[i].current = NULL;
+            lists[i].count = 0;
+        }
+        initialized = 1;
+    }
+
+    // Check if there are available lists
+    if (available_list_index < MAX_LIST) {
+        return &lists[available_list_index++];
+    } else {
+        printf("Error: No available list slots.\n");
+        return NULL;
+    }
+}
+
