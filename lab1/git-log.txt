@@ -1,0 +1,64 @@
+Zach Sousa
+ZSS473
+11302839
+
+commit 4b4391f7fb79020d98496d5edaaadc49bc968475
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 16:41:49 2024 -0600
+
+    Adjusted bash filename
+
+commit 08d4f12bf36572dfeb15e06d51a969a71c765baf
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 16:40:22 2024 -0600
+
+    Finished python3 install
+
+commit 98a854fd7f3ac102d8ae9cc19f42c09e5217f961
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 14:09:34 2024 -0600
+
+    Finished Bash File
+
+commit 6314ce05c74bbc06c9e2d20da0a53e2fddd9e9ec
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 13:47:10 2024 -0600
+
+    Finished Makefile
+
+commit 62ac4f8556758e37f631c94451c163accc8d2214
+Merge: 88a0cb4 0f30030
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 14:39:11 2024 -0600
+
+    started on makefile
+
+commit 88a0cb446f5e72caac7b1f395c46f41f30ee5eec
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 14:31:05 2024 -0600
+
+    Started on Makefile
+
+commit 0f300307a9da38cb0eaf8e6804cdc2ec667687a8
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 11 13:35:46 2024 -0600
+
+    Organization of directories
+
+commit 8a19b19aa044d987361f6d241ef6fe98e65da500
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 11 13:35:04 2024 -0600
+
+    Add new directory
+
+commit ba7fe5fbf6eca70eb53acc955f5e65ab6c7c78b2
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 13:33:28 2024 -0600
+
+    Initial lab commit
+
+commit 949baa438957164b667dfa43a425c57227531881
+Author: Dwight Makaroff (dwm138) <makaroff@cs.usask.ca>
+Date:   Tue Sep 10 13:36:20 2024 -0600
+
+    Initial commit
