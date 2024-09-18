@@ -5,7 +5,7 @@
  */
 
 #include <stdlib.h>
-
+#include <math.h>
 #include <qsort.h>
 
 /* returns -1 if first < second
@@ -27,10 +27,10 @@ int compareComplex(void *first, void *second)
 
   int sizeFirst, sizeSecond;
   
-  cFirst->real = strtod(first, &index, 10);
-  cFirst->imag = strtod(index, NULL, 10);
-  cSnd->real = strtod(second, &index, 10);
-  cSnd->imag = strtod(index, NULL, 10);
+  cFirst->real = strtol(first, &index, 10);
+  cFirst->imag = strtol(index, NULL, 10);
+  cSnd->real = strtol(second, &index, 10);
+  cSnd->imag = strtol(index, NULL, 10);
 
   sizeFirst = sqrt(cFirst->real * cFirst->real + cFirst->imag * cFirst->imag);
   sizeSecond = sqrt(cSnd->real * cSnd->real + cSnd->imag * cSnd->imag);
