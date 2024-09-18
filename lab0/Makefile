@@ -17,3 +17,15 @@ intComp.o: intComp.c qsort.h
 
 qsort.o: qsort.c qsort.h
 	$(CC) $(CFLAGS) -c qsort.c
+
+input-routines.o: input-routines.c qsort.h
+	$(CC) $(CFLAGS) -c input-routines.c
+
+sortMain.o: sortMain.c qsort.h
+	$(CC) $(CFLAGS) -c sortMain.c
+
+swap.o: swap.c qsort.h
+	$(CC) $(CFLAGS) -c swap.c
+
+clean:
+	rm -f myQsort *.o
