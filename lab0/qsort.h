@@ -1,3 +1,7 @@
+//Zach Sousa
+//ZSS473
+//11302839
+
 #ifndef QSORT_H
 #define QSORT_H
 
