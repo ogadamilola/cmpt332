@@ -29,14 +29,14 @@ int myGetline(char s[], int lim)
 
 int readlines(char *lineptr[], int maxlines)
 {
-  int len;
-  int nlines = 0;
+  int len, nlines;
   char *p, line[MAXLEN];
 
+  nlines=0;
   while ((len = myGetline(line, MAXLEN)) > 0)
     {
       if (nlines >= maxlines || (p = (char *)malloc(len)) == NULL)
-	return nlines;
+	return -1;
       else 
 	{
 	  line [len-1] = '\0';
@@ -54,5 +54,4 @@ void writelines(char *lineptr[], int nlines)
   while (nlines-- >0)
     printf("%s\n", *lineptr++);
 }
-
 

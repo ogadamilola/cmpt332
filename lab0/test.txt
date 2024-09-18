@@ -1,7 +1,6 @@
-1
-2
-8
-1
-9
-4
-6
+apple
+dog
+cat
+witch
+real
+hello

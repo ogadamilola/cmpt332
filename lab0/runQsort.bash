@@ -12,4 +12,3 @@ sortType=$1
 inputFileName=$2
 
 ./myQsort "$sortType" < "$inputFileName"
-
