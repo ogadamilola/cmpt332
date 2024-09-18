@@ -25,21 +25,21 @@ int myGetline(char s[], int lim)
 }
 
 
-int *readlines(char *lineptr[], int maxlines)
+int readlines(char *lineptr[], int maxlines)
 {
-  int len, *nlines;
+  int len;
+  int nlines = 0;
   char *p, line[MAXLEN];
 
-  *nlines=0;
   while ((len = myGetline(line, MAXLEN)) > 0)
     {
-      if (*nlines >= maxlines || (p = (char *)malloc(len)) == NULL)
-	return NULL;
+      if (nlines >= maxlines || (p = (char *)malloc(len)) == NULL)
+	return nlines;
       else 
 	{
 	  line [len-1] = '\0';
 	  memmove(p, line, len);
-	  lineptr[*nlines++] = p;
+	  lineptr[nlines++] = p;
 	}
     }
   
@@ -52,3 +52,4 @@ void writelines(char *lineptr[], int nlines)
   while (nlines-- >0)
     printf("%s\n", *lineptr++);
 }
+
