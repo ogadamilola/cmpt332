@@ -16,10 +16,13 @@
 
 int compareInt(void *first, void *second)
 {
+    int *a = (int *)first;
+    int *b = (int *)second;
 
- /* fill in details of comparing 2 integers */
- /* look at complexComp.c for the idea behind this solution */
-  
+    if (*a < *b)
+        return -1;
+    else if (*a > *b)
+        return 1;
+    else
+        return 0;
 }
-
-
