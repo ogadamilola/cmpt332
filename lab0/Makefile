@@ -1,3 +1,7 @@
+#Zach Sousa
+#ZSS473
+#11302839
+
 CC = gcc
 CFLAGS = -g -O -I.
 
