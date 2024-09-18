@@ -11,7 +11,16 @@
  */
 int compareDouble(void *first, void *second)
 {
-  /* fill in the details of comparing 2 doubles */
+    double *a = (double *)first;
+    double *b = (double *)second;
+    
+    if (*a < *b)
+        return -1;
+    else if (*a > *b)
+        return 1;
+    else
+        return 0;
 }
+
 
 
