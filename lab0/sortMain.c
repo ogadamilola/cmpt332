@@ -1,3 +1,7 @@
+/*Zach Sousa
+ZSS473
+11302839*/
+
 /* main program for qSort
  * @author: Kernighan/Ritchie
  * @date: 1978

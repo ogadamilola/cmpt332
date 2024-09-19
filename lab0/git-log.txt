@@ -1,0 +1,161 @@
+Zach Sousa
+ZSS473
+11302839
+
+commit 0a3cc244ea11d1483989995b302aa24ba6960870 (HEAD -> zachLab0)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 17:32:59 2024 -0600
+
+    Finally fixed input file and bash
+
+commit a8dfc39058cc0a56b171b5dd2bb55d63f32c0466 (origin/zachLab0)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 17:04:16 2024 -0600
+
+    Finished doubleCOmp func
+
+commit bfc3cd3723feab4defd01d1d3eee85886ca07bfd
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 17:00:39 2024 -0600
+
+    Finished intComp function
+
+commit 9fa9a2bda357303802e7effbde3aaece1b3b6de1
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 16:57:54 2024 -0600
+
+    Fixed if case in inputroutine
+
+commit e4a934988f7adb79973a5152e4c2f508227f58d6
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 16:52:43 2024 -0600
+
+    Fixed pointer error in input-routines
+
+commit 38c8c17e76477c07ee4e4eb02dd9b27195c8ef66
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:57:23 2024 -0600
+
+    Created test file and bash
+
+commit 3476570336e9030fd87586cfbd5fe48b83b8d148
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:51:25 2024 -0600
+
+    Fixed syntax errors in makefile
+
+commit dbff51ccfb9bbb15a482b2cafd55213b3c128a9e
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:42:07 2024 -0600
+
+    Changed comment design
+
+commit 0b192fcd4f7b0c8ee6fa6e9a6ac315875e34c3e7
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:37:30 2024 -0600
+
+    Included math fixed syntax error
+
+commit a586a442978d4081dee325b180aa45436beb1963
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:17:27 2024 -0600
+
+    Added student info to header
+
+commit 94bfe82212f53beaae996764a44c153c26dcdb65
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:15:18 2024 -0600
+
+    Finished function defs
+
+commit 8a45eaa155226b81a4fd510debf9d3a3d2455b11
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:11:44 2024 -0600
+
+    Defined Complex struct in header
+
+commit b6d60ef538b2234379f92d62520df307cdeb94e2
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:10:23 2024 -0600
+
+    Created qsort.h
+
+commit f368a3b02e626c3e7f2a69271920d14f2f159414
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:09:02 2024 -0600
+
+    Added student info to makefile
+
+commit d01b54ab5b8d0097787b9285a60a3cfffde585ef
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:07:43 2024 -0600
+
+    Finished objects and clean in Makefile
+
+commit 190be6b1bf9aad92460a749e456c2596945a7a9b
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:04:08 2024 -0600
+
+    Started on object creations
+
+commit d450711d88370cbe2e91f0287fccb016ac4ea308
+Merge: 024e524 f20bdeb
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:00:58 2024 -0600
+
+    Merge branch 'zachLab0' of https://git.cs.usask.ca/cmpt332-fall2024/cmpt332-2024-group70 into zachLab0
+
+commit 024e52458116dabe1a904e8d408285160737c69f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 13:00:30 2024 -0600
+
+    Finished executable in Makefile
+
+commit f20bdeb4c118d29a580c6ad2e53f7d83951f821b
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 18 12:57:09 2024 -0600
+
+    Added swap.c
+
+commit 739a4550f8350c57cc1cca30ccd65d0eb28a128f
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 18 12:56:51 2024 -0600
+
+    Added sortMain.c
+
+commit 70b3023b250cdbe322897492346ac91d1b468712
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 18 12:56:33 2024 -0600
+
+    Added doubleComp.c
+
+commit b3dbf5ab3a0a0e7cff2f4331f7e31cf195a11f09
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 18 12:56:14 2024 -0600
+
+    Added input-routines.c
+
+commit d51cf63e28a0d5bcd2bc6a518394f8a217808347
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 18 12:55:45 2024 -0600
+
+    Added qsort.c
+
+commit e87686288e0185d1f81dc37305b68cc21a09e688
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 18 12:55:26 2024 -0600
+
+    Added intComp.c
+
+commit da1cb7a467ec505e7d969671049f57b063f1eec4
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 18 12:55:06 2024 -0600
+
+    Added complexComp.c
+
+commit 458f2fb8953813445dbe631df8fbda3375e4f776
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 18 12:54:21 2024 -0600
+
+    Created Makefile
+

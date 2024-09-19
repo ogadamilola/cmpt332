@@ -1,3 +1,6 @@
+/*Zach Sousa
+ZSS473
+11302839*/
 /* complexComp.c
  * Implementation of comparison function
  * @author Dwight Makaroff

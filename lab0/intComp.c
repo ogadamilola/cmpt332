@@ -1,3 +1,7 @@
+/*Zach Sousa
+ZSS473
+11302839*/
+
 /* intComp.c
  * Implementation of comparison function
  * @author Dwight Makaroff

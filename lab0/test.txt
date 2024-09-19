@@ -1,6 +1,0 @@
-apple
-dog
-cat
-witch
-real
-hello

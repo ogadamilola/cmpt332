@@ -1,0 +1,275 @@
+Zach Sousa
+ZSS473
+11302839
+
+Starting program: /student/zss473/332/labs/lab0/myQsort 1 test.txt
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) y
+Debuginfod has been enabled.
+To make this setting permanent, add 'set debuginfod enabled on' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+Usage: perror. wrong number of arguments: Success
+
+Starting program: /student/zss473/332/labs/lab0/myQsort 2 test.txt
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) y
+Debuginfod has been enabled.
+To make this setting permanent, add 'set debuginfod enabled on' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+Usage: perror. wrong number of arguments: Success
+[Inferior 1 (process 297214) exited with code 0377]
+(gdb) run test.txt
+Starting program: /student/zss473/332/labs/lab0/myQsort test.txt
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x000000000040138a in readlines (lineptr=lineptr@entry=0x404060 <lineptr>,
+    maxlines=maxlines@entry=100) at input-routines.c:33
+33        *nlines=0;
+(gdb) wq
+Undefined command: "wq".  Try "help".
+(gdb) q
+A debugging session is active.
+
+        Inferior 1 [process 297467] will be killed.
+
+Program received signal SIGINT, Interrupt.
+Downloading source file /usr/src/debug/glibc-2.39-22.fc40.x86_64/io/../sysdeps/unix/sysv/linux/read.c
+0x00007ffff7ea6e11 in __GI___libc_read (fd=0, buf=0x4052a0, nbytes=1024)
+    at ../sysdeps/unix/sysv/linux/read.c:26
+26        return SYSCALL_CANCEL (read, fd, buf, nbytes);
+
+zss473@tux7:~/labs/lab0> gdb --args ./myQsort 1 test.txt
+GNU gdb (Fedora Linux) 15.1-1.fc40
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./myQsort...
+(gdb) run
+Starting program: /student/zss473/332/labs/lab0/myQsort 1 test.txt
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) y
+Debuginfod has been enabled.
+To make this setting permanent, add 'set debuginfod enabled on' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+Usage: perror. wrong number of arguments: Success
+[Inferior 1 (process 648807) exited with code 0377]
+
+(gdb) q
+zss473@tux7:~/labs/lab0> gdb --args ./myQsort 1
+GNU gdb (Fedora Linux) 15.1-1.fc40
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./myQsort...
+(gdb) run
+Starting program: /student/zss473/332/labs/lab0/myQsort 1
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) y
+Debuginfod has been enabled.
+To make this setting permanent, add 'set debuginfod enabled on' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+^C
+Program received signal SIGINT, Interrupt.
+0x00007ffff7ea6e11 in __GI___libc_read (fd=0, buf=0x4052a0, nbytes=1024)
+    at ../sysdeps/unix/sysv/linux/read.c:26
+26        return SYSCALL_CANCEL (read, fd, buf, nbytes);
+(gdb) run < test.txt
+The program being debugged has been started already.
+Start it from the beginning? (y or n) y
+Starting program: /student/zss473/332/labs/lab0/myQsort < test.txt
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+Usage: perror. wrong number of arguments: Success
+[Inferior 1 (process 662566) exited with code 0377]
+
+zss473@tux7:~/labs/lab0> gdb --args ./myQsort 1 < test.txt
+GNU gdb (Fedora Linux) 15.1-1.fc40
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./myQsort...
+(gdb) Undefined command: "1".  Try "help".
+(gdb) Undefined command: "2".  Try "help".
+(gdb) Undefined command: "8".  Try "help".
+(gdb) Undefined command: "1".  Try "help".
+(gdb) Undefined command: "9".  Try "help".
+(gdb) Undefined command: "4".  Try "help".
+(gdb) Undefined command: "6".  Try "help".
+(gdb) Undefined command: "6".  Try "help".
+
+zss473@tux7:~/labs/lab0> gdb -ex=r --args ./myQsort 1 < test.txt
+GNU gdb (Fedora Linux) 15.1-1.fc40
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./myQsort...
+Starting program: /student/zss473/332/labs/lab0/myQsort 1
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00000000004013cc in readlines (lineptr=lineptr@entry=0x404060 <lineptr>,
+    maxlines=maxlines@entry=100) at input-routines.c:35
+35        *nlines=0;
+Missing debuginfo, try: dnf debuginfo-install glibc-2.39-22.fc40.x86_64
+(gdb) Undefined command: "1".  Try "help".
+(gdb) Undefined command: "2".  Try "help".
+(gdb) Undefined command: "8".  Try "help".
+(gdb) Undefined command: "1".  Try "help".
+(gdb) Undefined command: "9".  Try "help".
+(gdb) Undefined command: "4".  Try "help".
+(gdb) Undefined command: "6".  Try "help".
+(gdb) Undefined command: "6".  Try "help".
+(gdb) A debugging session is active.
+
+zss473@tux7:~/labs/lab0> gdb -ex=r --args ./myQsort 1 < test.txt
+GNU gdb (Fedora Linux) 15.1-1.fc40
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./myQsort...
+Starting program: /student/zss473/332/labs/lab0/myQsort 1
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+UNSORTED ORDER
+1
+2
+8
+1
+9
+4
+6
+
+
+SORTED ORDER
+1
+1
+2
+6
+8
+4
+9
+
+
+zss473@tux7:~/labs/lab0> gdb -ex=r --args ./myQsort 2 < test.txt
+GNU gdb (Fedora Linux) 15.1-1.fc40
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./myQsort...
+Starting program: /student/zss473/332/labs/lab0/myQsort 2
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+UNSORTED ORDER
+apple
+dog
+cat
+witch
+real
+hello
+
+SORTED ORDER
+dog
+cat
+real
+apple
+witch
+hello

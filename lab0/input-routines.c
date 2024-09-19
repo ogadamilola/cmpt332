@@ -1,3 +1,7 @@
+/*Zach Sousa
+ZSS473
+11302839*/
+
 /* string input routines
  * @author: Kernighan/Ritchie
  * @date: 1978
