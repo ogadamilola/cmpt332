@@ -43,3 +43,14 @@ iPtr2 = 0x405318
 numbers = 0x4052a0
 heapNeighbour = 0x405370
 mallocBlk = 113
+
+A4:
+Pointer iPtr2 is pointing to heapNeighbour
+heapNeighbour starts at = 0x405370
+iPtr2 = 0x405390
+(gdb) print (iPtr2 - heapNeighbour)
+$20 = 8
+(gdb) print heapNeighbour[8]
+$21 = 170
+Index within heapNeighbour: 8
+Value pointed to by iPtr2: 170
