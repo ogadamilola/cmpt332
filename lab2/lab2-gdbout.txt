@@ -34,3 +34,34 @@ A4
 $1 = 5
 (gdb) print iPtr2
 $2 = (int *) 0x405390
+
+B1
+proc.c:
+404         acquire(&pp->lock);
+405
+406         havekids = 1;
+407         if(pp->state == ZOMBIE){
+408           /* Found one. */
+409           pid = pp->pid;
+410           if(addr != 0 && copyout(p->pagetable, addr, (char *)&pp->xstate,
+411                                   sizeof(pp->xstate)) < 0) {
+412             release(&pp->lock);
+413             release(&wait_lock);
+414             return -1;
+415           }
+416           freeproc(pp);
+417           release(&pp->lock);
+418           release(&wait_lock);
+419           return pid;
+420         }
+421         release(&pp->lock);
+422       }
+423     }
+424 
+425     /* No point waiting if we don't have any children. */
+426     if(!havekids || killed(p)){
+427       release(&wait_lock);
+428       return -1;
+429     }
+430                              
+
