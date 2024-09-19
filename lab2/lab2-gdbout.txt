@@ -1,0 +1,42 @@
+zss473@tux7:~/labs/lab2> gdb ./program
+GNU gdb (Fedora Linux) 15.1-1.fc40
+Copyright (C) 2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./program...
+(gdb) break 39
+Breakpoint 1 at 0x40122e: file program.c, line 39.
+(gdb) run
+Starting program: /student/zss473/332/labs/lab2/program
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.fedoraproject.org/>
+Enable debuginfod for this session? (y or [n]) y
+Debuginfod has been enabled.
+To make this setting permanent, add 'set debuginfod enabled on' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, main (argc=1, argv=0x7fffffffd9a8) at program.c:39
+39                      x = numbers[i];
+(gdb) info locals
+i = 0
+x = 0
+y = 0
+arrSize = 50
+iPtr1 = 0x0
+iPtr2 = 0x0
+numbers = 0x4052a0
+heapNeighbour = 0x405370
+mallocBlk = 113
