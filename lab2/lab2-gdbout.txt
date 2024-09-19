@@ -11,11 +11,9 @@ heapNeighbour = 0x405370
 mallocBlk = 113
 
 A2
-(gdb) break 42 if (int)iPtr2 > (int)(numbers + (arrSize - 1))
-Breakpoint 2 at 0x401270: file program.c, line 42.
-(gdb) run
-Breakpoint 2, main (argc=1, argv=0x7fffffffd9a8) at program.c:42
-42                      iPtr2 = &numbers[(y % arrSize)+20];
+(gdb) print (int)iPtr2
+$3 = 4215536
+so iPtr2 is larger with a value of 4215536
 
 A3
 Breakpoint 1, main (argc=1, argv=0x7fffffffd9a8) at program.c:42
@@ -30,3 +28,9 @@ iPtr2 = 0x405390
 numbers = 0x4052a0
 heapNeighbour = 0x405370
 mallocBlk = 113
+
+A4
+(gdb) print *iPtr2
+$1 = 5
+(gdb) print iPtr2
+$2 = (int *) 0x405390
