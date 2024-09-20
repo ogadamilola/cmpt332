@@ -1,0 +1,76 @@
+# Dami Adetula ola746 11279065
+# Zach Sousa zss473 11302839
+
+1. Naming Conventions:
+Variables: Use snake_case for variable names.
+Example: int counter_variable;
+
+Functions: Use CamelCase for function names.
+Example: void calculateSquare();
+
+Constants: Use UPPERCASE with underscores.
+Example: #define MAX_COUNT 100
+
+File Names: Preference is to use lowercase with dashes, however if the
+assignment specification calls for something else we'll go with that.
+
+Preferred Example:  list-adders.c, list-movers.c
+Example (Assignment 1 specs): list_adders.c, list_movers.c
+
+2. Indentation and Spacing:
+Use 4 spaces for indentation. Do not use tabs.
+Place spaces around operators.
+Example: int result = a + b;
+No spaces between function names and their opening parenthesis.
+Example: CalculateSquare(value);
+
+3. Braces:
+Use the K&R style for braces.
+        Example:
+                if (condition) {
+                    /* code */
+                } else {
+                   /* code */
+                }
+4. Comments:
+Use /* */ for multi-line comments.
+Every function should have a comment describing its purpose, input parameters, 
+and return value.
+        Example:
+                /**
+                * Calculates the square of a number.
+                * @param value The input number.
+                * @return The square of the input number.
+                */
+                int CalculateSquare(int value);
+
+5. Error Handling:
+Always check return values and handle errors appropriately.
+Avoid using exit() in library functions. Instead, return an error code or NULL.
+
+6. File Organization:
+Group related functions together within a file.
+Each file should have an associated header file with function prototypes and 
+necessary includes.
+
+7. Includes:
+System headers first, then local headers.
+        Example:
+                #include <stdio.h>
+                #include "list_movers.h"
+
+8. Avoid Magic Numbers:
+Use #define or const for any numbers other than 0 or 1.
+Example: #define MAX_THREADS 4
+
+9. Memory Management:
+Always check the return value of malloc or similar functions.
+Ensure every malloc or calloc has a corresponding free.
+
+10. Miscellaneous:
+Keep lines under 80 characters where possible.
+
+Avoid global variables. If necessary, keep their use to a minimum 
+and document them. 
+
+Use enums for sets of related constants.

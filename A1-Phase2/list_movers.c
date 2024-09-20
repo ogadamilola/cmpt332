@@ -1,0 +1,64 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <list.h>
+
+void *ListFirst(LIST* list) {
+    if (list == NULL) {
+        printf("Error: \"ListFirst\", null list acquired.\n");
+        return NULL;
+    }
+    printf("Got to procedure \"ListFirst\".\n");
+    return NULL;
+}
+
+void *ListLast(LIST* list) {
+    if (list == NULL) {
+        printf("Error: \"ListLast\", null list acquired.\n");
+        return NULL;
+    }
+    printf("Got to procedure \"ListLast\".\n");
+    return NULL;
+}
+
+void *ListNext(LIST* list) {
+    if (list == NULL) {
+        printf("Error: \"ListNext\", null list acquired.\n");
+        return NULL;
+    }
+    printf("Got to procedure \"ListNext\".\n");
+    return NULL;
+}
+
+void *ListPrev(LIST* list) {
+    if (list == NULL) {
+        printf("Error: \"ListPrev\", null list acquired.\n");
+        return NULL;
+    }
+    printf("Got to procedure \"ListPrev\".\n");
+    return NULL;
+}
+
+void *ListCurr(LIST* list) {
+    if (list == NULL) {
+        printf("Error: \"ListCurr\", null list acquired.\n");
+        return NULL;
+    }
+    printf("Got to procedure \"ListCurr\".\n");
+    return NULL;
+}
+
+void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2), 
+                 void* comparisonArg) {
+    (void)comparator;  /* parameter unused for now */
+    (void)comparisonArg;  /* parameter unused for now */
+    
+    if (list == NULL) {
+        printf("Error: \"ListSearch\", null list acquired.\n");
+        return NULL;
+    }
+    printf("Got to procedure \"ListSearch\".\n");
+    return NULL;
+}
