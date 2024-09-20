@@ -54,3 +54,8 @@ $20 = 8
 $21 = 170
 Index within heapNeighbour: 8
 Value pointed to by iPtr2: 170
+
+
+B1:
+
+kernel/main.c:44 scheduler();
