@@ -5,11 +5,17 @@
 
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
-EXE = mytestlist
+EXE = mytestlist partA2
 LIB = liblist.a
 
 # Compile all programs
 all: $(EXE)
+
+partA2: partA2.o square.o
+	$(CC) $(CFLAGS) -o partA2 partA2.o square.o
+
+partA2.o: partA2.c square.h
+	$(CC) $(CFLAGS) -c partA2.c -o partA2.o -I. -lpthread
 
 # Compile the mytestlist program
 $(EXE): mytestlist.o $(LIB)
