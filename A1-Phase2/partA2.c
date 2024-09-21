@@ -34,3 +34,29 @@ void printStats(ThreadInfo* info) {
     printf("\tNumber of Invocations of Square(): %d\n", info->counter);
 }
 
+
+/* Function to count invocations of Square
+ * increments counter for each invocation of Square
+ */
+int SquareCounter(int N, int* counter) {
+    (*counter)++;
+    return Square(N);  
+}
+
+
+/* Thread function */
+void* PThread(void* arg) {
+    ThreadInfo* info = (ThreadInfo*)arg;
+    int i;
+
+    info->counter = 0;
+
+    while (keepRunning) {
+        for (i = 1; i <= info->size; i++) {
+            SquareCounter(i, &info->counter);
+        }
+    }
+
+    info->finished = true;
+    return NULL;
+}
