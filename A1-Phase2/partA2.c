@@ -60,3 +60,75 @@ void* PThread(void* arg) {
     info->finished = true;
     return NULL;
 }
+
+
+/* Check if an argument is a valid positive integer */
+int validInt(const char* str) {
+    char* endptr;
+    long value = strtol(str, &endptr, 10);
+    if (*endptr != '\0' || value <= 0) {
+        return 0;
+    }
+    return 1;
+}
+
+int main(int argc, char *argv[]) {
+    int numThreads, deadline, size, i;
+    pthread_t* threads;
+    ThreadInfo* threadInfo;
+
+    /* Validate command-line arguments */
+    if (argc != 4) {
+        fprintf(stderr, "Usage: %s threads deadline size\n", argv[0]);
+        return 1;
+    }
+
+    /* Validate input arguments */
+    if (!validInt(argv[1]) || !validInt(argv[2]) || !validInt(argv[3])) {
+        fprintf(stderr, "Error: All arguments must be valid positive integers.
+			\n");
+        return 1;
+    }
+
+    numThreads = atoi(argv[1]);
+    deadline = atoi(argv[2]);
+    size = atoi(argv[3]);
+
+    /* Allocate memory for thread array and thread info */
+    threads = (pthread_t*)malloc(numThreads * sizeof(pthread_t));
+    threadInfo = (ThreadInfo*)malloc(numThreads * sizeof(ThreadInfo));
+
+    /* Initialize threads */
+    for (i = 0; i < numThreads; i++) {
+        threadInfo[i].index = i;
+        threadInfo[i].size = size;
+        threadInfo[i].finished = false;
+        gettimeofday(&threadInfo[i].startTime, NULL);
+
+        if (pthread_create(&threads[i], NULL, PThread, &threadInfo[i]) != 0) {
+            perror("Error creating thread");
+            free(threads);
+            free(threadInfo);
+            return 1;
+        }
+    }
+
+    /* Wait for the deadline */
+    sleep(deadline);
+    keepRunning = false;  /*  Signal threads to stop */
+
+    /* Cancel unfinished threads and print statistics */
+    for (i = 0; i < numThreads; i++) {
+        if (!threadInfo[i].finished) {
+            pthread_cancel(threads[i]);
+            printStats(&threadInfo[i]);
+        }
+    }
+
+    /* Clean up */
+    free(threads);
+    free(threadInfo);
+
+    printf("All threads have completed.\n");
+    return 0;
+}
