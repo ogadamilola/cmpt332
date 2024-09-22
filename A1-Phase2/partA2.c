@@ -104,6 +104,7 @@ int main(int argc, char *argv[]) {
         threadInfo[i].size = size;
         threadInfo[i].finished = false;
         gettimeofday(&threadInfo[i].start_time, NULL);
+	printf("Creating thread %d\n", i);
 
         if (pthread_create(&threads[i], NULL, PThread, &threadInfo[i]) != 0) {
             perror("Error creating thread");
@@ -117,12 +118,13 @@ int main(int argc, char *argv[]) {
     sleep(deadline);
     keepRunning = false;  /*  Signal threads to stop */
 
-    /* Cancel unfinished threads and print statistics */
+    /* Cancel unfinished threads and print stats */
     for (i = 0; i < numThreads; i++) {
         if (!threadInfo[i].finished) {
+	    printf("Canceling thread %d\n", i);
             pthread_cancel(threads[i]);
-            printStats(&threadInfo[i]);
         }
+	printStats(&threadInfo[i]);
     }
 
     /* Clean up */
