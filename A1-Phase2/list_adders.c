@@ -52,8 +52,33 @@ int ListAdd(LIST* list, void* item){
 	} 
 	
 	else{
-	    printf("Got to procedure \"Entering ListAdd argument(s)\" \n"); 
+	    printf("Got to procedure \"Entering ListAdd argument(s)\" \n");
 	}
+
+    if (list->count >= MAX_NODE) {
+        printf("Error in procedure \"ListCount\", Maximum number of nodes reached. \n");
+        return -1;
+    }
+
+    newNode->item = item;
+    newNode->next = NULL;
+    newNode->prev = list->current;
+
+    if (list->current != NULL) {
+        list->current->next = newNode;
+    }
+
+    list->current = newNode;
+
+    if (list->head == NULL) {
+        list->head = newNode;
+    }
+
+    if (list->tail == NULL) {
+        list->tail = newNode;
+    }
+
+    list->count++;
 	return 0;
 
 }
