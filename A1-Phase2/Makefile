@@ -5,17 +5,14 @@
 
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
-EXE = mytestlist partA2
+EXE = mytestlist
 LIB = liblist.a
 
 # Compile all programs
-all: $(EXE)
+all: $(EXE) partA2
 
 partA2: partA2.o square.o
-	$(CC) $(CFLAGS) -o partA2 partA2.o square.o
-
-partA2.o: partA2.c square.h
-	$(CC) $(CFLAGS) -c partA2.c -o partA2.o -I. -lpthread
+	$(CC) $(CFLAGS) -o partA2 partA2.o square.o -lpthread
 
 # Compile the mytestlist program
 $(EXE): mytestlist.o $(LIB)
@@ -38,11 +35,18 @@ list_movers.o: list_movers.c list.h
 list_removers.o: list_removers.c list.h
 	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
+
+partA2.o: partA2.c square.h
+	$(CC) $(CFLAGS) -c partA2.c -I. -o partA2.o
+
+square.o: square.c square.h
+	$(CC) $(CFLAGS) -c square.c -I. -o square.o
+
 # Clean
 clean:
 ifeq ($(OS),Windows_NT)
 	del /Q *.o *.a partA1.exe mytestlist.exe
 else
-	rm -f *.o *.a $(EXE)
+	rm -f *.o *.a $(EXE) partA2
 endif
 

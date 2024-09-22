@@ -85,8 +85,8 @@ int main(int argc, char *argv[]) {
 
     /* Validate input arguments */
     if (!validInt(argv[1]) || !validInt(argv[2]) || !validInt(argv[3])) {
-        fprintf(stderr, "Error: All arguments must be valid positive integers.
-			\n");
+        fprintf(stderr, "Error: All arguments must be valid positive integers.\
+		       	\n");
         return 1;
     }
 
@@ -103,7 +103,7 @@ int main(int argc, char *argv[]) {
         threadInfo[i].index = i;
         threadInfo[i].size = size;
         threadInfo[i].finished = false;
-        gettimeofday(&threadInfo[i].startTime, NULL);
+        gettimeofday(&threadInfo[i].start_time, NULL);
 
         if (pthread_create(&threads[i], NULL, PThread, &threadInfo[i]) != 0) {
             perror("Error creating thread");
