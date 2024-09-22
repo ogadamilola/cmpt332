@@ -56,7 +56,7 @@ int ListAdd(LIST* list, void* item){
 	}
 
 	if (list->count >= MAX_NODE) {
-	    printf("Error in procedure \"ListCount\", Maximum number \
+	    printf("Error in procedure \"ListCount\", Maximum number
 			    of nodes reached. \n");
             return -1;
     	}

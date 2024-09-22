@@ -82,3 +82,9 @@ LIST *ListCreate() {
     }
 }
 
+Adding Nodes to List:
+This process is quite simple but we will intialize a new node with its item,
+previous node, which is current node, and its next node will be the current 
+nodes original next node.
+
+
