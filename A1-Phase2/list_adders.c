@@ -62,7 +62,7 @@ int ListAdd(LIST* list, void* item){
     	}
 
 	newNode->item = item;
-	newNode->next = NULL;
+	newNode->next = list->current->next;
 	newNode->prev = list->current;
 
 	if (list->current != NULL) {
