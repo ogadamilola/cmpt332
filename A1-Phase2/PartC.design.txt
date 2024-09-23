@@ -82,3 +82,51 @@ LIST *ListCreate() {
     }
 }
 
+Adding Nodes to List:
+This process is quite simple but we will intialize a new node with an item,
+previous node, which is current node, and its next node will be the current 
+nodes original next node.
+
+int ListAdd(LIST* list, void* item) {
+    NODE *newNode;	
+
+    if (list == NULL) {
+        printf("Error in procedure \"ListAdd\", null list acquired.\n");
+        return -1;
+    }
+
+    if (item == NULL) {
+        printf("Error in procedure \"ListAdd\", null item acquired.\n");
+        return -1;
+    }
+
+    if (list->count >= MAX_NODE) {
+        printf("Error in procedure \"ListAdd\", Maximum number of nodes reached.\n");
+        return -1;
+    }
+
+    newNode = &list->nodes[list->count];
+
+    newNode->item = item;
+    newNode->next = (list->current != NULL) ? list->current->next : NULL;
+    newNode->prev = list->current;
+
+    if (list->current != NULL) {
+        list->current->next = newNode;
+    }
+
+    list->current = newNode;
+
+    if (list->head == NULL) {
+        list->head = newNode;
+    }
+
+    if (list->tail == NULL) {
+        list->tail = newNode;
+    }
+
+    list->count++;
+
+    return 0;
+}
+
