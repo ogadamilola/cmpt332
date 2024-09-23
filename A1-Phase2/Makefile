@@ -8,8 +8,11 @@ CFLAGS = -Wall -Wextra -pedantic -std=gnu90
 EXE = mytestlist
 LIB = liblist.a
 
-# Compile all programs
+ifeq ($(OS),Windows_NT)
+all: partA1
+else
 all: $(EXE) partA2 partA3
+endif
 
 partA2: partA2.o square.o
 	$(CC) $(CFLAGS) -o partA2 partA2.o square.o -lpthread
@@ -37,7 +40,7 @@ list_movers.o: list_movers.c list.h
 list_removers.o: list_removers.c list.h
 	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
-
+# Par A2-3 (maybe 4 eventually)
 partA2.o: partA2.c square.h
 	$(CC) $(CFLAGS) -c partA2.c -I. -o partA2.o
 

@@ -4,8 +4,8 @@
 # Zach Sousa zss473 11302839
 
 
-OS = `uname`
-PROG = part$1
+OS=`uname`
+PROG="part$1"
 INT='^[1-9][0-9]*$'
 
 checkArgs() {
@@ -38,7 +38,7 @@ if [ $# -eq 1 ]; then
     # Check if the OS matches what part the user is trying to run
     if [[ $OS =~ MINGW* && $1 == "A1" ]]; then
         main
-    elif ! [[ $OS =~ MINGW* ]] && [[ $1 =~ A[2-4] ]]; then
+    elif ! [[ $OS =~ "Linux" ]] && [[ $1 =~ A[2-4] ]]; then
         main
     else
         invalidInput
