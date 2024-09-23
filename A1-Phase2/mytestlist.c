@@ -84,7 +84,7 @@ void testListFunctions() {
 
 int main() {
     printf("Starting list function tests...\n");
-    testListFunctions();
+    testListFunctions(); 
     printf("Finished list function tests.\n");
     return 0;
 }
