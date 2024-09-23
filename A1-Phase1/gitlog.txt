@@ -1,0 +1,333 @@
+commit 13b1f41ba85dca8000623e1e4454613b633f62f3
+Merge: b84a95d 0951810
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Mon Sep 16 08:19:52 2024 -0600
+
+    Merge branch 'damiBranch' into 'main'
+    
+    A1-Phase 1 submit
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!3
+
+commit 095181041b5f0beaf9d6ba31a33180ffe48de0fc
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 08:15:24 2024 -0600
+
+    used wrong comment style in PartC design, fixed
+
+commit 07d07789999a281df006ff003f3c6d2aeb76dbaa
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 08:11:38 2024 -0600
+
+    Renaming changes, should be good for the mean time
+
+commit 3fcc47359a5fcdd7b3de35c293bc4bdf0eddc6fb
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 08:02:21 2024 -0600
+
+    Re-naming errors in makefile resolved
+
+commit 5c58d4f2a646dc559717891455c85db2e60db94b
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 07:59:34 2024 -0600
+
+    Added main() + placeholder stuff for bash script
+
+commit e052e087d9b0307dc6d0ea130878f2bb2500b065
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 07:49:33 2024 -0600
+
+    Debugged and all is well, for now...still need to finish that bash script
+
+commit 3768683b29cfe913ce6405e73a0252342996a9be
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 07:37:22 2024 -0600
+
+    Made stubs and mytestlist, debugging
+
+commit d1ff9cc9edacb738bc1de14d3800678efa937d02
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 07:01:15 2024 -0600
+
+    Added PartC design doc, modified list.h, +x partB.bash
+
+commit d7b64926e78f46a534a674b88656d4b496056a17
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 15 23:46:44 2024 -0600
+
+    Completed design for part a, modified bash scriptand part .c file
+
+commit 4af923b57ff1836a5701c903ca9b598d8bc670fe
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 15 23:19:12 2024 -0600
+
+    Modified partA1.c to match specs
+
+commit 25e7c26ff393ecce36ccf33d0e498cbdb55b92f0
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 15 21:38:50 2024 -0600
+
+    Added references to list header
+
+commit 95f63cd1edc30ad2d91ab46a4e96b9f90eda5011
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 15 21:32:30 2024 -0600
+
+    Added partner info to files
+
+commit 7750efc9b30c9827131415a9c9b4a7df0dd4ded8
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 15 21:25:46 2024 -0600
+
+    Corrected error in mytestlist.c
+
+commit 28bf72ceeaf2f557617fb0bc48744c551f3358d2
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 15 21:24:44 2024 -0600
+
+    Reverted file names + Created func skeletons
+
+commit 9c62fe86e02249eb295d6580b42ba8ae250504be
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 15 18:11:48 2024 -0600
+
+    Added Main() to c files to prevent errors
+
+commit 9a2f462c13b84c20c2460627b25924fb538b4d6c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 15 18:08:00 2024 -0600
+
+    Changed filenames for styleguide
+
+commit b38454ddfd30f12b6472f5b02cdf798ea2f11434
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 15 18:07:45 2024 -0600
+
+    Changed filenames for styleguide
+
+commit f89552195bdafc7be1232e3a4a57ebd87e093dd2
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 15 17:23:11 2024 -0600
+
+    Created and completed bash script, modifications to makefile
+
+commit 1208c528e3a12df1207aa65299b071187e26e7a8
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 15 16:41:19 2024 -0600
+
+    Added some placeholders for the Makefile, will complete soon
+
+commit 3b93a7148b85e136df12cc6a7d400529026043ca
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 15 16:06:12 2024 -0600
+
+    Added and completed square.c
+
+commit 355ea01f87dec8fcc1d2c51abe104e143ee620c9
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 15 16:03:02 2024 -0600
+
+    Created square.h
+
+commit 25914c3c29f3d9ea7b46c9bce1985bf1c11bf537
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 15 15:50:17 2024 -0600
+
+    Finished style guide
+
+commit 0d3af88dafbb44f5ca29417672b58c1fc2522b2d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Sep 13 15:51:36 2024 -0600
+
+    Removed extrenuous files
+
+commit 64c6e18dee7f088dd7da9e113fac7b4b559cb799
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Sep 13 15:50:46 2024 -0600
+
+    Created PartC files
+
+commit 9e21ab0383dc1b669722df4388f7cb8c77cc0a22
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Sep 13 15:39:51 2024 -0600
+
+    Created Makefile + list_adders.c
+
+commit b84a95df10b83bb980dbe839596a102c7b1d22f5
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Fri Sep 13 10:13:27 2024 -0600
+
+    Add new directory
+
+commit 3d5a622f7d3c56819545fe71f82b58a433f3dc97
+Merge: 7572e23 4b4391f
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Thu Sep 12 18:09:31 2024 -0600
+
+    Merge branch 'zachlabs' into 'main'
+    
+    Zachlabs
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!2
+
+commit 7572e23c692e2a659bc606fb80fde55f2dc47671
+Merge: 949baa4 b11685d
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Sep 12 17:42:42 2024 -0600
+
+    Merge branch 'damiLabs' into 'main'
+    
+    Dami labs into repo
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!1
+
+commit 4b4391f7fb79020d98496d5edaaadc49bc968475
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 16:41:49 2024 -0600
+
+    Adjusted bash filename
+
+commit 08d4f12bf36572dfeb15e06d51a969a71c765baf
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 16:40:22 2024 -0600
+
+    Finished python3 install
+
+commit 98a854fd7f3ac102d8ae9cc19f42c09e5217f961
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 14:09:34 2024 -0600
+
+    Finished Bash File
+
+commit 6314ce05c74bbc06c9e2d20da0a53e2fddd9e9ec
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Sep 12 13:47:10 2024 -0600
+
+    Finished Makefile
+
+commit b11685d5a54babd8d8da2e69607d3341037a682e
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 12 11:49:02 2024 -0600
+
+    Modified submission for correctness
+
+commit 94d36cee523a1054db4b5655d4bdd3be2e3d274f
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 12 11:46:42 2024 -0600
+
+    Almost forgot the git log lol
+
+commit 9c283e7cd41585915f1563111ba48dacd93ea71f
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Sep 12 11:36:37 2024 -0600
+
+    "More ogranization so there's no merge conflicts later on in the course"
+
+commit b44aa4fb3eb085c3e852ae7051690ef700b3f18c
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 12 11:32:56 2024 -0600
+
+    .tar file added
+
+commit 37563302d043631483ba7f436ad18a02bacf07b3
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 20:52:12 2024 -0600
+
+    Made changes to makefile, completed bash script
+
+commit 9bc69c1947c91c647683f65e5a94e19bd917ae95
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 16:05:05 2024 -0600
+
+    Deleted incorrect file
+
+commit 126e6ff9c269396d101a7dc42ef88837783b5e9f
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 15:40:23 2024 -0600
+
+    Done with makefile for now, moving onto bash script
+
+commit 580b9208bf11998ed52c23020c1eed5390ac3e3d
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 15:02:48 2024 -0600
+
+    Making more changes to compile on different archs
+
+commit 62ac4f8556758e37f631c94451c163accc8d2214
+Merge: 88a0cb4 0f30030
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 14:39:11 2024 -0600
+
+    started on makefile
+
+commit 88a0cb446f5e72caac7b1f395c46f41f30ee5eec
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 14:31:05 2024 -0600
+
+    Started on Makefile
+
+commit 0f300307a9da38cb0eaf8e6804cdc2ec667687a8
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 11 13:35:46 2024 -0600
+
+    Organization of directories
+
+commit 8a19b19aa044d987361f6d241ef6fe98e65da500
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Wed Sep 11 13:35:04 2024 -0600
+
+    Add new directory
+
+commit ba7fe5fbf6eca70eb53acc955f5e65ab6c7c78b2
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Sep 11 13:33:28 2024 -0600
+
+    Initial lab commit
+
+commit 3feb4b4b834eaebafbf02306c48845d801e28602
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 11:33:23 2024 -0600
+
+    Made object files and lib for the rest of the archs, debugging makefile for arm
+
+commit 56feaaba60f7470840dfe5c2f29dc4c0eccf3d0b
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 00:30:15 2024 -0600
+
+    Make for sample-linux complete
+
+commit bcb9a17c5e6e8277bd19c6d61b25a27d7d38c4c6
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 11 00:06:56 2024 -0600
+
+    Started on Makefile
+
+commit e51031b385ac02cedc95e579ac14c59780d23479
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 16:34:01 2024 -0600
+
+    Completed part 4, added python.txt
+
+commit f09b2b2934841f170978bfc5908ded567081de28
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 15:33:09 2024 -0600
+
+    Set up vm and added vm-verfication.txt
+
+commit 21004aa23ba0067d6f9b85d41e730b32be00a271
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 15:12:13 2024 -0600
+
+    Initial Commit for lab 1
+
+commit 24524bc89f2fbefb9cf853330f6bbedc61ebdee1
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 10 15:03:30 2024 -0600
+
+    Initial Commit
+
+commit 949baa438957164b667dfa43a425c57227531881
+Author: Dwight Makaroff (dwm138) <makaroff@cs.usask.ca>
+Date:   Tue Sep 10 13:36:20 2024 -0600
+
+    Initial commit

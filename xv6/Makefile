@@ -32,7 +32,7 @@ OBJS = \
 
 # riscv64-unknown-elf- or riscv64-linux-gnu-
 # perhaps in /opt/riscv/bin
-#TOOLPREFIX = 
+TOOLPREFIX = /student/cmpt332/xv6-2024/riscv/bin/riscv64-unknown-linux-gnu-
 
 # Try to infer the correct TOOLPREFIX if not set
 ifndef TOOLPREFIX
@@ -173,6 +173,14 @@ qemu: $K/kernel fs.img
 
 .gdbinit: .gdbinit.tmpl-riscv
 	sed "s/:1234/:$(GDBPORT)/" < $^ > $@
+.gdbinit.tmpl-riscv:
+	echo "set confirm off" > .gdbinit.tmpl-riscv
+	echo "set architecture riscv:rv64" >> .gdbinit.tmpl-riscv
+	echo "target remote 127.0.0.1:1234" >> .gdbinit.tmpl-riscv
+	echo "symbol-file kernel/kernel" >> .gdbinit.tmpl-riscv
+	echo "set disassemble-next-line auto" >> .gdbinit.tmpl-riscv
+	echo "set riscv use-compressed-breakpoints yes" >> .gdbinit.tmpl-riscv
+
 
 qemu-gdb: $K/kernel .gdbinit fs.img
 	@echo "*** Now run 'gdb' in another window." 1>&2

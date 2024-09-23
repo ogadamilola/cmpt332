@@ -1,0 +1,61 @@
+/* Dami Adetula ola746 11279065 */
+
+
+A1:
+Breakpoint 1, main (argc=1, argv=0x7fffffffd928)
+    at program.c:39
+39                      x = numbers[i];
+
+(gdb) info locals
+i = 0
+x = 0
+y = 0
+arrSize = 50
+iPtr1 = 0x0
+iPtr2 = 0x0
+numbers = 0x4052a0
+heapNeighbour = 0x405370
+mallocBlk = 113
+
+A2:
+(gdb) break 42 if (iPtr2 < numbers || iPtr2 > numbers + (arrSize-1))
+Breakpoint 1 at 0x401270: file program.c, line 42.
+(gdb) run
+
+Breakpoint 1, main (argc=1, argv=0x7fffffffd958)
+    at program.c:42
+42                      iPtr2 = &numbers[(y % arrSize)+20];
+(gdb)
+43                      *iPtr2 = x;
+(gdb) print iPtr2
+$5 = (int *) 0x405318
+
+iPtr2 is accessing outside of the array
+
+A3:
+(gdb) info locals
+i = 16
+x = 152
+y = 10
+arrSize = 50
+iPtr1 = 0x4052a8
+iPtr2 = 0x405318
+numbers = 0x4052a0
+heapNeighbour = 0x405370
+mallocBlk = 113
+
+A4:
+Pointer iPtr2 is pointing to heapNeighbour
+heapNeighbour starts at = 0x405370
+iPtr2 = 0x405390
+(gdb) print (iPtr2 - heapNeighbour)
+$20 = 8
+(gdb) print heapNeighbour[8]
+$21 = 170
+Index within heapNeighbour: 8
+Value pointed to by iPtr2: 170
+
+
+B1:
+
+kernel/main.c:44 scheduler();
