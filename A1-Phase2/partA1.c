@@ -1,9 +1,10 @@
-/* Dami Adetula ola746 111279065 */
+/* Dami Adetula ola746 11279065 */
 /* Zach Sousa zss473 11302839 */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
+#include <square.h>  
 
 #define MAX_THREADS 8
 #define MAX_DEADLINE 200
@@ -14,107 +15,122 @@ DWORD dwTlsIndex;
 int keepRunning = 1;
 
 /* Error handling function */
-VOID errorExit (LPSTR message) {
+VOID errorExit(LPSTR message) {
     fprintf(stderr, "%s %d\n", message, GetLastError());
     ExitProcess(0);
 }
 
 /* threadMain function */
 DWORD WINAPI threadMain(LPVOID lpParam) {
-    printf("Got to procedure threadMain\n");
+    int* counter;
+    int size = *(int*)lpParam;
+    int result;
+
+    /* Allocate thread-local storage for counter */
+    counter = (int*)malloc(sizeof(int));
+    if (counter == NULL) {
+        errorExit("Error: malloc failed for counter in threadMain\n");
+    }
+    
+    *counter = 0;
+
+    /* Set the TLS value */
+    if (!TlsSetValue(dwTlsIndex, counter)) {
+        errorExit("Error: TlsSetValue failed in threadMain\n");
+    }
+
+    /* Thread's work loop */
+    while (keepRunning) {
+        for (int i = 1; i <= size; i++) {
+            result = Square(i);
+            printf("Thread %d: Square(%d) = %d\n", GetCurrentThreadId(), i, result);
+            (*counter)++; 
+        }
+    }
+
+    printf("Thread %d completed with counter: %d\n", GetCurrentThreadId(), *counter);
+
+    /* Free the counter when done */
+    free(counter);
+    
     return EXIT_SUCCESS;
 }
 
-/* Increment function */
-void incrFunc(){
-    printf("Got to procedure incrFunc\n");
-}
-
 /* Argument parsing function */
-int parseArgs(int* num_threads, int* deadline, int* size, int argc,
-	       	char* argv[]) {
-    if (argc != 4){
+int parseArgs(int* num_threads, int* deadline, int* size, int argc, char* argv[]) {
+    if (argc != 4) {
         printf("Error: Invalid number of arguments\n");
         return -1;
     }
-    
+
     *num_threads = atoi(argv[1]);
     *deadline = atoi(argv[2]);
     *size = atoi(argv[3]);
-    
-    printf("Got to procedure parseArgs\n");
+
+    if (*num_threads <= 0 || *num_threads > MAX_THREADS) {
+        printf("Error: Number of threads must be between 1 and %d\n", MAX_THREADS);
+        return -1;
+    }
+
+    if (*deadline <= 0 || *deadline > MAX_DEADLINE) {
+        printf("Error: Deadline must be between 1 and %d seconds\n", MAX_DEADLINE);
+        return -1;
+    }
+
+    if (*size <= 0 || *size > MAX_SIZE) {
+        printf("Error: Size must be between 1 and %d\n", MAX_SIZE);
+        return -1;
+    }
+
     return 0;
 }
 
-/* Argument error function */
-void argError() {
-    printf("Got to procedure argError\n");
-}
-
-int main(int argc, char* argv[]){
+int main(int argc, char* argv[]) {
     HANDLE* thread_array;
     int num_threads, size, deadline;
     size_t i;
 
     /* Check argument parsing */
-    if (parseArgs(&num_threads, &deadline, &size, argc, argv) != 0 ){
-        argError();
+    if (parseArgs(&num_threads, &deadline, &size, argc, argv) != 0) {
         return EXIT_FAILURE;
     }
 
-    /* Check maximum values */
-    if (num_threads > MAX_THREADS)
-        error_exit("Error: Maximum number of threads arg too high. 
-			MAX_THREADS = 8\n");
-    if (deadline > MAX_DEADLINE)
-        error_exit("Error: Maximum deadline arg too high. 
-			MAX_DEADLINE = 200 s\n");
-    if (size > MAX_SIZE)
-        error_exit("Error: Maximum size arg is too high. MAX_SIZE = 1000\n");
-
     /* Print confirmation for argument validation */
-    printf("Arguments parsed: threads = %d, deadline = %d, size = %d\n", 
-		    num_threads, deadline, size);
+    printf("Arguments parsed: threads = %d, deadline = %d, size = %d\n", num_threads, deadline, size);
 
     /* Allocate space for thread array */
     thread_array = malloc(sizeof(HANDLE) * num_threads);
-    if (thread_array == NULL){
-        error_exit("Error: thread_array malloc error\n");
+    if (thread_array == NULL) {
+        errorExit("Error: thread_array malloc error\n");
     }
-    
+
     /* Allocate TLS index */
-    if ((dwTlsIndex = TlsAlloc()) == TLS_OUT_OF_INDEXES) 
-        error_exit("TlsAlloc error\n");
-    
+    if ((dwTlsIndex = TlsAlloc()) == TLS_OUT_OF_INDEXES)
+        errorExit("TlsAlloc error\n");
+
     /* Create threads */
     printf("Creating threads\n");
-    for ( i = 0; i < num_threads; ++i){
+    for (i = 0; i < num_threads; ++i) {
         thread_array[i] = CreateThread(
-                NULL,
-                2<<22,
-                Thread_Main,
-                &size,
-                0,
-                NULL);
+            NULL,
+            2 << 22,
+            threadMain,
+            &size,
+            0,
+            NULL
+        );
     }
 
     /* Sleep for the deadline */
-    Sleep(1000 * deadline); /* Convert seconds to milliseconds */
-    keepRunning = 0;
+    Sleep(1000 * deadline);
+    keepRunning = 0;  /* Signal threads to stop after deadline */
 
-    /* Wait for threads to complete */
-    if (WaitForMultipleObjects(
-            num_threads,
-            thread_array,
-            TRUE,
-            INFINITE) == WAIT_FAILED){
-        error_exit("WaitForMultipleObjects error.\n");
-    }
 
     /* Clean up */
     TlsFree(dwTlsIndex);
-    free(thread_array);  
+    free(thread_array);
+
+    printf("All threads have been signaled to stop. Program exiting.\n");
 
     return EXIT_SUCCESS;
 }
-

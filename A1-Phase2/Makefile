@@ -1,7 +1,7 @@
 # Dami Adetula ola746 11279065
 # Zach Sousa zss473 11302839
 
-.PHONY: clean
+.PHONY: all clean
 
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
@@ -14,6 +14,9 @@ else
 all: $(EXE) partA2 partA3
 endif
 
+# Executables
+partA1: partA1.o square.o
+	$(CC) $(CFLAGS) -o partA1 partA1.o square.o
 partA2: partA2.o square.o
 	$(CC) $(CFLAGS) -o partA2 partA2.o square.o -lpthread
 partA3: partA3.o square.o
@@ -23,9 +26,11 @@ partA3: partA3.o square.o
 $(EXE): mytestlist.o $(LIB)
 	$(CC) $(CFLAGS) -o $(EXE) mytestlist.o -L. -llist
 
+
 # Compile mytestlist.o
 mytestlist.o: mytestlist.c list.h
 	$(CC) $(CFLAGS) -c mytestlist.c -I. -o mytestlist.o
+
 
 # Build the list library
 $(LIB): list_adders.o list_movers.o list_removers.o
@@ -40,7 +45,11 @@ list_movers.o: list_movers.c list.h
 list_removers.o: list_removers.c list.h
 	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
-# Par A2-3 (maybe 4 eventually)
+
+# Part A1-3 (maybe 4 eventually)
+partA1.o: partA1.c square.h
+	$(CC) $(CFLAGS) -c partA1.c -I. -o partA1.o
+
 partA2.o: partA2.c square.h
 	$(CC) $(CFLAGS) -c partA2.c -I. -o partA2.o
 
