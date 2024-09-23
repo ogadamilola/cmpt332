@@ -43,12 +43,14 @@ DWORD WINAPI threadMain(LPVOID lpParam) {
     while (keepRunning) {
         for (int i = 1; i <= size; i++) {
             result = Square(i);
-            printf("Thread %d: Square(%d) = %d\n", GetCurrentThreadId(), i, result);
+            printf("Thread %d: Square(%d) = %d\n", GetCurrentThreadId(), i,
+			    result);
             (*counter)++; 
         }
     }
 
-    printf("Thread %d completed with counter: %d\n", GetCurrentThreadId(), *counter);
+    printf("Thread %d completed with counter: %d\n", GetCurrentThreadId(), 
+		    *counter);
 
     /* Free the counter when done */
     free(counter);
@@ -57,7 +59,8 @@ DWORD WINAPI threadMain(LPVOID lpParam) {
 }
 
 /* Argument parsing function */
-int parseArgs(int* num_threads, int* deadline, int* size, int argc, char* argv[]) {
+int parseArgs(int* num_threads, int* deadline, int* size, int argc, 
+		char* argv[]) {
     if (argc != 4) {
         printf("Error: Invalid number of arguments\n");
         return -1;
@@ -68,12 +71,14 @@ int parseArgs(int* num_threads, int* deadline, int* size, int argc, char* argv[]
     *size = atoi(argv[3]);
 
     if (*num_threads <= 0 || *num_threads > MAX_THREADS) {
-        printf("Error: Number of threads must be between 1 and %d\n", MAX_THREADS);
+        printf("Error: Number of threads must be between 1 and %d\n", 
+			MAX_THREADS);
         return -1;
     }
 
     if (*deadline <= 0 || *deadline > MAX_DEADLINE) {
-        printf("Error: Deadline must be between 1 and %d seconds\n", MAX_DEADLINE);
+        printf("Error: Deadline must be between 1 and %d seconds\n", 
+			MAX_DEADLINE);
         return -1;
     }
 
@@ -96,7 +101,8 @@ int main(int argc, char* argv[]) {
     }
 
     /* Print confirmation for argument validation */
-    printf("Arguments parsed: threads = %d, deadline = %d, size = %d\n", num_threads, deadline, size);
+    printf("Arguments parsed: threads = %d, deadline = %d, size = %d\n", 
+		    num_threads, deadline, size);
 
     /* Allocate space for thread array */
     thread_array = malloc(sizeof(HANDLE) * num_threads);
