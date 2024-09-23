@@ -12,7 +12,7 @@ LIST *ListCreate() {
     int i;
     int j;
 
-    /* Ensure lists are initialized only once */
+    /* Ensures lists are initialized only once */
     if (!initialized) {
         for (i = 0; i < MAX_LIST; i++) {
             lists[i].head = NULL;
