@@ -1,0 +1,43 @@
+# Dami Adetula ola746 11279065
+# Zach Sousa zss473 11302839
+
+
+Objective: Validate the correct creation of threads and their parallel 
+execution.
+Test Case: Run the program with varying numbers of threads and different 
+deadlines.
+Expected Result: Each thread should run in parallel and print the correct 
+statistics when the deadline is reached.
+
+Objective: Validate that threads finish their execution within the deadline.
+Test Case: Run the program with a long deadline to ensure all threads complete 
+their execution.
+Expected Result: All threads should complete their execution and print their 
+statistics before the deadline.
+
+Objective: Validate the correct termination of threads after the deadline.
+Test Case: Run the program with a short deadline to ensure not all threads 
+complete their execution.
+Expected Result: The program should terminate all threads correctly after the 
+deadline and print the statistics of each thread.
+
+
+/* Will be tested in the next phase */
+Objective: Validate the program's behavior with a large number of threads.
+Test Case: Run the program with a very large number of threads 
+(e.g., 1000 threads).
+Expected Result: The program should handle the large number of threads without 
+crashing or producing errors.
+
+/* Will be tested in the next phase */
+Objective: Validate the program's behavior with a very large size for 
+calculations.
+Test Case: Run the program with a very large size (e.g., size = 10000).
+Expected Result: The program should handle the large size without crashing or 
+producing errors.
+
+Objective: Validate the cross-platform functionality of the program.
+Test Case: Run the program on both Windows and Linux platforms with the same 
+number of threads and deadlines.
+Expected Result: The program should exhibit similar behavior and produce 
+similar results on both platforms.
