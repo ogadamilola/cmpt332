@@ -1,0 +1,56 @@
+# Dami Adetula ola746 11279065
+# Zach Sousa zss zss473 11302839
+
+***** Introduction *****
+        Part A aims to write a Windows program that creates multiple threads 
+that each perform the same function in parallel until a deadline without 
+synchronization between the processes/threads.
+
+This document outlines the decisions made during the development 
+of this Windows program.
+
+We developed the program for the Windows platform using the Win32 API. 
+The program creates multiple threads that calculate the square of integers 
+in parallel.
+
+***** Design decisions and changes made *****
+
+Thread Control Without Synchronization: 
+We removed the use of WaitForMultipleObjects to avoid explicit synchronization 
+since apparently we forgot how to read. Instead, the threads run independently, 
+checking a global variable to determine when to stop. 
+Also removed some useless functions.
+
+Thread Termination: 
+A global boolean variable, keepRunning, controls thread termination. 
+The main thread sets this variable to FALSE after the specified deadline has 
+passed, signaling the child threads to stop execution.
+
+Thread-Local Storage: 
+Each thread maintains a counter using Thread-Local Storage (TLS) to track how 
+many invocations of Square() it performs. This ensures each thread 
+independently tracks its progress without needing shared memory.
+
+Win32 API Functions: Key Win32 functions used include:
+
+CreateThread() for thread creation.
+Sleep() for making the main thread wait for the deadline.
+GetCurrentThreadId() to identify each thread during execution.
+
+***** Code Structure *****
+The main function creates M child threads and then sleeps until the specified
+deadline.
+Each child thread executes the Square() function in parallel, calculating 
+squares for positive integers.
+They continuously check the 'keepRunning' variable to ensure timely termination
+upon the parent's signal.
+Each thread has its own counter in TLS, which counts the number of times 
+Square() is invoked by that thread.
+
+***** Testing Strategy *****
+To validate the program's functionality, we plan to run several test cases, 
+including scenarios where the deadline is reached before all child threads 
+finish.
+We will measure and verify the elapsed real-time since each child began and the
+number of invocations of the Square() procedure to ensure correctness.
+
