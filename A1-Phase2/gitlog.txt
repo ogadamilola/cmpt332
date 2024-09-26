@@ -1,3 +1,238 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+commit ff7d59a6cb1263a4edeb6bf970eb2aadb0f22086
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 23 02:48:48 2024 -0600
+
+    Part C: testplan, testresults, design
+
+commit 550ac8377d8c251c90af068280ce8decb7a83364
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 23 02:24:20 2024 -0600
+
+    Fixed bug in ListAdd, works fine now
+
+commit 6096ccff85adf58bf87acb24c4507f806f0af3db
+Merge: c0339ea cbbc2b0
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Mon Sep 23 01:01:46 2024 -0600
+
+    Merge branch 'A1Phase2Zach' into 'main'
+    
+    A1 phase2 zach
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!5
+
+commit c0339eadd48d957cd08cf80d3129b643d9b48465
+Merge: 4c90307 bfcec1f
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Mon Sep 23 01:01:03 2024 -0600
+
+    Merge branch 'A1Phase2Dami' into 'main'
+    
+    A1 phase2 dami
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!4
+
+commit bfcec1f3c55f49f30d15b451eb5b89f42ceace86
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 23 00:55:48 2024 -0600
+
+    Modified design doc, added PartAtestplan/results
+
+commit e6568028397c3f36d63c96879c3d058994ebbaca
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 22 22:44:13 2024 -0600
+
+    Completed partA1, testing
+
+commit 26d38df7f12f1e83ac25df85c9a351c4a2cf8a77
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 22 20:33:50 2024 -0600
+
+    Makefile optimization and feedback mods for bash script
+
+commit 32eeb1fd1b3118297aa8a2b3a6283f491223915a
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 22 19:58:21 2024 -0600
+
+    Added lines to makefile to compile partA3
+
+commit b15a37346339a5ac1515b7e66b5374ab36a1b160
+Author: Dami <ola746@usask.ca>
+Date:   Sun Sep 22 19:30:08 2024 -0600
+
+    Completed partA3.c, testing
+
+commit cbbc2b0455c316f9d4ba2b6cbb3dc2bcb09ab90d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 22 15:47:39 2024 -0600
+
+    Fixed compilation errors
+
+commit 89914d39c0d6ed70e3982c5b23cf0c6955af2287
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 22 15:07:35 2024 -0600
+
+    Finished design for ListAdd
+
+commit e131806c9ad84616d4dc89c2f5e0e186ba84b75e
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 22 15:05:21 2024 -0600
+
+    Fixed oversight in ListAdd
+
+commit b1499efe60739ce793a2b78f46ffa4ed5193aa06
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 22 15:02:28 2024 -0600
+
+    Started on PartC design
+
+commit fb5da34d1411b966f1436da39921f55d7ec6caf8
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 22 14:43:12 2024 -0600
+
+    Finished non bonus ListAdd
+
+commit 578e1576845d03d3b1e47b63972afbb6cc903963
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sun Sep 22 13:49:13 2024 -0600
+
+    Started ListAdd func
+
+commit e4f01a8279d26cf764da3de520106f64f0898ef2
+Author: Dami <ola746@usask.ca>
+Date:   Sat Sep 21 23:10:07 2024 -0600
+
+    Fixed partA2.c to show all threads
+
+commit 37e934ab8a484745264d81ec3e9957c463d3b4ac
+Author: Dami <ola746@usask.ca>
+Date:   Sat Sep 21 23:01:41 2024 -0600
+
+    Changes to makefile to compile partA2, but only one thread printing
+
+commit 6520f1f5b88d3e1a5aa05d7568ea5451ad28abee
+Author: Dami <ola746@usask.ca>
+Date:   Sat Sep 21 22:38:04 2024 -0600
+
+    Implemented func to check for valid int and main, testing and debugging next
+
+commit 33ed408761f059b87b4bb056d2203054d41fd8d3
+Author: Dami <ola746@usask.ca>
+Date:   Sat Sep 21 16:05:22 2024 -0600
+
+    Implementing thread function as well as function to count invocations
+
+commit e2a311f97eddf6f309599f6176e72819c530a823
+Author: Dami <ola746@usask.ca>
+Date:   Sat Sep 21 15:54:55 2024 -0600
+
+    Implemented printStats in partA2.c
+
+commit a5c87bb23b645fff6c5af190f6946dd77f7dc608
+Author: Dami <ola746@usask.ca>
+Date:   Sat Sep 21 15:35:44 2024 -0600
+
+    Began adding necessary components for partA2.c
+
+commit 0b5de4a825565a9be12183abc54e585e2b75a4bd
+Author: Dami <ola746@usask.ca>
+Date:   Sat Sep 21 15:20:58 2024 -0600
+
+    Added statements in the makefile to compile partA2, gonna work on partA2.c next
+
+commit 137732f7f2919eaf3e6d8128c34bdc2e9827b7fa
+Author: Dami <ola746@usask.ca>
+Date:   Fri Sep 20 15:12:05 2024 -0600
+
+    Initial commit for phase 2
+
+commit 8419bf100bcfe10ddbe430227f7b1fe7bb3adf04
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Fri Sep 20 14:34:10 2024 -0600
+
+    Add new directory
+
+commit 41fe5fa0efdb60a4778d9d807b4eb06a74afbec9
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 18:18:32 2024 -0600
+
+    Added tasks.png
+
+commit 6140cb5f5c0e852ec06365d68c6ed8f7e3f2fd2e
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 18:09:44 2024 -0600
+
+    Finished part b of lab
+
+commit cf836eb274a05efb136d90504712e4bb674d552f
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 18:08:57 2024 -0600
+
+    Fixed makefile to create gdbinit.tmpl-riscv
+
+commit 5bbbd2eea5e9545d71d1bd4a7331784607f44a7a
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 16:36:22 2024 -0600
+
+    Finished A4
+
+commit 093a2416e8dea977aa979760f1830fb0183195e1
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 16:17:35 2024 -0600
+
+    Completed up to A3
+
+commit 3bea6448708a16feb719c2ae18cd8e6009ecd285
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 18 20:35:06 2024 -0600
+
+    Makefile compiles program now
+
+commit 37cb8e59fcd579ad6b39e286e5d0068b6b5ddfa3
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 17 11:23:46 2024 -0600
+
+    Made necessary changes to makefile to build xv6
+
+commit ef283c2a335713980e226ebfe77304b853144ed9
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 17 11:22:57 2024 -0600
+
+    Added xv6-qemu.png
+
+commit 4c90307626a80cfc3db94bc1b62b5ac0a0da538a
+Merge: 13b1f41 eb94345
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 16:05:40 2024 -0600
+
+    add xv6
+
+commit eb94345b9748650b6a60eb41f19b0b8566bbe88b
+Merge: 549edc2 b6e5edb
+Author: Jon Lovering (jal423) <jon.lovering@usask.ca>
+Date:   Mon Sep 16 10:59:29 2024 -0600
+
+    Merge branch 'plagiarism' into 'main'
+    
+    i wrote all this in 1 hour ez no bugs
+    
+    See merge request cmpt332/xv6-fall2024!1
+
+commit b6e5edb8e818fd024b785ff1e0ea0e83f41a9ba7
+Author: Troy Rosin <tjr760@usask.ca>
+Date:   Mon Sep 16 10:54:35 2024 -0600
+
+    i wrote all this in 1 hour ez no bugs
+
+commit 549edc29ac3de2914c173072ee44175d28dad942
+Author: Dwight Makaroff (dwm138) <makaroff@cs.usask.ca>
+Date:   Mon Sep 16 10:33:36 2024 -0600
+
+    Initial commit
+
 commit 13b1f41ba85dca8000623e1e4454613b633f62f3
 Merge: b84a95d 0951810
 Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
@@ -62,30 +297,6 @@ Author: Dami <ola746@usask.ca>
 Date:   Sun Sep 15 23:19:12 2024 -0600
 
     Modified partA1.c to match specs
-
-commit 25e7c26ff393ecce36ccf33d0e498cbdb55b92f0
-Author: Zach Sousa <zss473@usask.ca>
-Date:   Sun Sep 15 21:38:50 2024 -0600
-
-    Added references to list header
-
-commit 95f63cd1edc30ad2d91ab46a4e96b9f90eda5011
-Author: Zach Sousa <zss473@usask.ca>
-Date:   Sun Sep 15 21:32:30 2024 -0600
-
-    Added partner info to files
-
-commit 7750efc9b30c9827131415a9c9b4a7df0dd4ded8
-Author: Zach Sousa <zss473@usask.ca>
-Date:   Sun Sep 15 21:25:46 2024 -0600
-
-    Corrected error in mytestlist.c
-
-commit 28bf72ceeaf2f557617fb0bc48744c551f3358d2
-Author: Zach Sousa <zss473@usask.ca>
-Date:   Sun Sep 15 21:24:44 2024 -0600
-
-    Reverted file names + Created func skeletons
 
 commit 9c62fe86e02249eb295d6580b42ba8ae250504be
 Author: Zach Sousa <zss473@usask.ca>
