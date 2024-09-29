@@ -1,3 +1,6 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/types.h>
