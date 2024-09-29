@@ -17,6 +17,7 @@ void *ListFirst(LIST* list) {
     }
 
     list->current = list->head;
+    printf("Got to procedure \"ListFirst\".\n");
     return list->current->item;
 }
 
@@ -32,6 +33,7 @@ void *ListLast(LIST* list) {
     }
 
     list->current = list->tail;
+    printf("Got to procedure \"ListLast\".\n");
     return list->tail->item;
 }
 
@@ -46,12 +48,18 @@ void *ListNext(LIST* list) {
         return NULL;
     }
 
+    if (list->count == 0){
+        printf("Warning: \"ListNext\", list is empty.\n");
+        return NULL;
+    }
+
     list->current = list->current->next;
 
     if (list->current == NULL) {
         return NULL;
     }
 
+    printf("Got to procedure \"ListNext\".\n");
     return list->current->item;
 }
 
@@ -66,12 +74,18 @@ void *ListPrev(LIST* list) {
         return NULL;
     }
 
+    if (list->count == 0){
+        printf("Warning: \"ListPrev\", list is empty.\n");
+        return NULL;
+    }
+
     list->current = list->current->prev;
 
     if (list->current == NULL) {
         return NULL;
     }
 
+    printf("Got to procedure \"ListPrev\".\n");
     return list->current->item;
 }
 
@@ -86,6 +100,7 @@ void *ListCurr(LIST* list) {
         return NULL;
     }
 
+    printf("Got to procedure \"ListCurr\".\n");
     return list->current->item;
 }
 
@@ -94,6 +109,11 @@ void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2),
     
     if (list == NULL) {
         printf("Error: \"ListSearch\", null list acquired.\n");
+        return NULL;
+    }
+
+    if (list->count == 0){
+        printf("Warning: \"ListSearch\", list is empty.\n");
         return NULL;
     }
 
