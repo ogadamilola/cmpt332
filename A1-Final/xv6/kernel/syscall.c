@@ -53,10 +53,10 @@ argraw(int n)
 }
 
 /* Fetch the nth 32-bit system call argument. */
-void
-argint(int n, int *ip)
+int argint(int n, int *ip)
 {
   *ip = argraw(n);
+  return 0;
 }
 
 /* Retrieve an argument as a pointer. */
