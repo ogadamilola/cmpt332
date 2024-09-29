@@ -58,8 +58,13 @@ void *ListCurr(LIST* list) {
         printf("Error: \"ListCurr\", null list acquired.\n");
         return NULL;
     }
-    printf("Got to procedure \"ListCurr\".\n");
-    return NULL;
+
+    if (list->count == 0){
+        printf("Warning: \"ListCurr\", list is empty.\n");
+        return NULL;
+    }
+
+    return list->current->item;
 }
 
 void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2), 
