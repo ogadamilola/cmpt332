@@ -10,8 +10,14 @@ void *ListFirst(LIST* list) {
         printf("Error: \"ListFirst\", null list acquired.\n");
         return NULL;
     }
-    printf("Got to procedure \"ListFirst\".\n");
-    return NULL;
+
+    if (list->count == 0){
+        printf("Warning: \"ListFirst\", list is empty.\n");
+        return NULL;
+    }
+
+    list->current = list->head;
+    return list->current->item;
 }
 
 void *ListLast(LIST* list) {
