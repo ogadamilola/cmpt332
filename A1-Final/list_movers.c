@@ -25,8 +25,14 @@ void *ListLast(LIST* list) {
         printf("Error: \"ListLast\", null list acquired.\n");
         return NULL;
     }
-    printf("Got to procedure \"ListLast\".\n");
-    return NULL;
+
+    if (list->count == 0){
+        printf("Warning: \"ListLast\", list is empty.\n");
+        return NULL;
+    }
+
+    list->current = list->tail;
+    return list->tail->item;
 }
 
 void *ListNext(LIST* list) {
