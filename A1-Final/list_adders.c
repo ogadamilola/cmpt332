@@ -41,13 +41,11 @@ LIST *ListCreate() {
 int ListCount(LIST* list){
 	if (list == NULL){
 	    printf("Error in procedure \"ListCount\", null list acquired. \n"); 
+	} else {
+		return list->count;
 	}
-	
-	else{
-	    printf("Got to procedure \"Entering ListCount argument(s)\" \n");
-	}
+	printf("Got to procedure \"ListCount\".\n");
 	return 0;
-
 }
 
 int ListAdd(LIST* list, void* item) {
