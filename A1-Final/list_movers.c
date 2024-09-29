@@ -91,13 +91,21 @@ void *ListCurr(LIST* list) {
 
 void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2), 
                  void* comparisonArg) {
-    (void)comparator;  /* parameter unused for now */
-    (void)comparisonArg;  /* parameter unused for now */
     
     if (list == NULL) {
         printf("Error: \"ListSearch\", null list acquired.\n");
         return NULL;
     }
+
+    ListFirst(list);
+
+    void *item = NULL;
+    while ((item = ListNext(list)) != NULL) {
+        if (comparator(item, comparisonArg) == 1) {
+        return item;
+      }
+    }
+
     printf("Got to procedure \"ListSearch\".\n");
     return NULL;
 }
