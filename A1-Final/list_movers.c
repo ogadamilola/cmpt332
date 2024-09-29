@@ -40,8 +40,19 @@ void *ListNext(LIST* list) {
         printf("Error: \"ListNext\", null list acquired.\n");
         return NULL;
     }
-    printf("Got to procedure \"ListNext\".\n");
-    return NULL;
+
+    if (list->current == NULL) {
+        printf("Warning: \"ListNext\", current node is NULL.\n");
+        return NULL;
+    }
+
+    list->current = list->current->next;
+
+    if (list->current == NULL) {
+        return NULL;
+    }
+
+    return list->current->item;
 }
 
 void *ListPrev(LIST* list) {
@@ -49,8 +60,19 @@ void *ListPrev(LIST* list) {
         printf("Error: \"ListPrev\", null list acquired.\n");
         return NULL;
     }
-    printf("Got to procedure \"ListPrev\".\n");
-    return NULL;
+
+    if (list->current == NULL) {
+        printf("Warning: \"ListPrev\", current node is NULL.\n");
+        return NULL;
+    }
+
+    list->current = list->current->prev;
+
+    if (list->current == NULL) {
+        return NULL;
+    }
+
+    return list->current->item;
 }
 
 void *ListCurr(LIST* list) {
