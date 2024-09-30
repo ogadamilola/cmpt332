@@ -5,15 +5,19 @@
 
 
 OS=`uname`
-PROG="part$1"
+PROG="$1"
 INT='^[1-9][0-9]*$'
+
+MAX_THREADS=8
+MAX_DEADLINE=200
+MAX_SIZE=10000
 
 checkArgs() {
     if ! [[ $# == 3 && $1 =~ $INT && $2 =~ $INT && $3 =~ $INT ]]; then
         echo "Invalid arguments. Please provide 3 positive integers."
         return 1
-    elif [ $1 -gt $MAX_THREADS ] || [ $2 -gt $MAX_DEADLINE ] || \ 
-	 [ $3 -gt $MAX_SIZE ]; then
+    elif [[ $1 -gt $MAX_THREADS || $2 -gt $MAX_DEADLINE || \
+	    $3 -gt $MAX_SIZE ]]; then
         echo "Error: Arguments exceed allowed upper bounds."
         return 1
     else
@@ -26,7 +30,6 @@ main() {
         # Call checkArgs to validate input
         checkArgs $num_threads $deadline $size
         if [ $? -eq 0 ]; then
-            # Placeholder for program execution
             ./$PROG $num_threads $deadline $size
         fi
     done
