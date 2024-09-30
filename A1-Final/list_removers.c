@@ -60,8 +60,13 @@ void ListFree(LIST* list,void(*itemFree) (void*itemFree)){
 		current = nextNode;
 	}
 
-	printf("Got to procedure \"ListFree\".\n");
+	list->head = NULL;
+	list->tail = NULL;
+	list->count = 0;
+
 	free(list);
+
+	printf("Got to procedure \"ListFree\".\n");
 }
 
 void *ListTrim(LIST* list) {

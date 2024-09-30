@@ -220,7 +220,7 @@ int ListPrepend(LIST* list, void* item){
 		list->head = new_node;
 		list->tail = new_node;
 	} else {
-		new_node->next = list->head;
+		new_node->next = list->tail;
 
 		list->head->prev = new_node;
 		list->head = new_node;
@@ -263,6 +263,18 @@ void ListConcat(LIST* list1, LIST* list2){
 		list1->count += list2->count;
 	}
 
-	/* TODO finish list deletion */
+	NODE* current = list2->head;
+	NODE* next;
+	while (current != NULL) {
+		next = current->next;
+		free(current);
+		current = next;
+	}
 
+	list2->head = NULL;
+	list2->tail = NULL;
+	list2->count = 0;
+	free(list2);
+
+	printf("Got to procedure \"ListConcat\".\n");
 }
