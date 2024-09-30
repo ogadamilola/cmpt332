@@ -39,6 +39,7 @@ LIST *ListCreate() {
 }
 
 int ListCount(LIST* list){
+	/* Checks if null else returns count */
 	if (list == NULL){
 	    printf("Error in procedure \"ListCount\", null list acquired. \n"); 
 	} else {
@@ -49,49 +50,56 @@ int ListCount(LIST* list){
 
 int ListAdd(LIST* list, void* item) {
 	NODE *new_node;
-    if (list == NULL) {
-        printf("Error in procedure \"ListAdd\", null list acquired.\n");
-        return -1;
-    }
 
-    if (item == NULL) {
-        printf("Error in procedure \"ListAdd\", null item acquired.\n");
-        return -1;
-    }
-
-	if (list->count >= MAX_NODE) {
-		printf("Error in procedure \"ListAdd\", Max number of nodes "
-                "reached.\n");
+	if (list == NULL) {
+		printf("Error in procedure \"ListAdd\", null list acquired.\n");
 		return -1;
 	}
 
-    /* Allocate new node from the node pool in the list */
-    new_node = &list->nodes[list->count];
+	if (item == NULL) {
+		printf("Error in procedure \"ListAdd\", null item acquired.\n");
+		return -1;
+	}
 
-    new_node->item = item;
-    new_node->next = (list->current != NULL) ? list->current->next : NULL;
-    new_node->prev = list->current;
+	if (list->count >= MAX_NODE) {
+		printf("Error in procedure \"ListAdd\", Max number of nodes reached.\n");
+		return -1;
+	}
 
-    if (list->current != NULL) {
-        list->current->next = new_node;
-    }
+	/* Allocate new node from the node pool in the list */
+	new_node = &list->nodes[list->count];
+	new_node->item = item;
 
-    list->current = new_node;
+	/* If pointer is at head or list is empty insert at head */
+	if (list->count == 0) {
+		new_node->next = NULL;
+		new_node->prev = NULL;
 
-    /* If the list is empty, set the head */
-    if (list->head == NULL) {
-        list->head = new_node;
-    }
+		list->head = new_node;
+		list->tail = new_node;
 
-    /* If adding to the end, update the tail */
-    if (new_node->next == NULL) {
-        list->tail = new_node;
-    }
+	} else if (list->current == list->tail) {
+		new_node->next = NULL;
+		new_node->prev = list->current;
 
-    list->count++;
+		list->current->next = new_node;
+		list->tail = new_node;
 
-    return 0;
+	} else {
+		new_node->prev = list->current;
+		new_node->next = list->current->next;
+
+		list->current->next->prev = new_node;
+		list->current->next = new_node;
+	}
+
+	list->current = new_node;
+
+	list->count++;
+
+	return 0;
 }
+
 
 
 int ListInsert(LIST* list, void* item){
@@ -128,16 +136,14 @@ int ListInsert(LIST* list, void* item){
     	new_node->next = list->head;
     	new_node->prev = NULL;
 
-    	list->head->prev = new_node;
+    	list->current->prev = new_node;
     	list->head = new_node;
 
     } else {
     	new_node->next = list->current;
     	new_node->prev = list->current->prev;
 
-    	if (list->current->prev != NULL) {
-    		list->current->prev->next = new_node;
-    	}
+    	list->current->prev->next = new_node;
     	list->current->prev = new_node;
     }
 
