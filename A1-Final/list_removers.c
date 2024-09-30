@@ -49,12 +49,19 @@ void ListFree(LIST* list,void(*itemFree) (void*itemFree)){
 	
 	if (itemFree == NULL){
 	    printf("Error in procedure \"ListFree\", null item acquired. \n" ); 
-	} 	
-
-	else{
-	    printf("Got to procedure \"Entering ListFree argument(s)\" \n"); 
 	}
 
+	NODE* current = list->head;
+	NODE* nextNode;
+
+	while (current != NULL) {
+		nextNode = current->next;
+		(*itemFree)(current->item);
+		current = nextNode;
+	}
+
+	printf("Got to procedure \"ListFree\".\n");
+	free(list);
 }
 
 void *ListTrim(LIST* list) {
