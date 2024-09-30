@@ -36,37 +36,39 @@ void *ListRemove(LIST* list) {
 
     list->count--;
 
-    printf("Got to procedure \"ListRemove\".\n");
 	return itemToReturn;
 }
 
 
-void ListFree(LIST* list,void(*itemFree) (void*itemFree)){
-	NODE* current = list->head;
-	NODE* nextNode;
-	if (list == NULL){
-	    printf("Error in procedure \"ListFree\", null list acquired. \n" ); 
-	}
-	
-	if (itemFree == NULL){
-	    printf("Error in procedure \"ListFree\", null item acquired. \n" ); 
+void ListFree(LIST *list, void (*itemFree)(void *)) {
+	NODE *current = list->head;
+	NODE *next;
+	if (!list) {
+		printf("Error: List is NULL.\n");
+		return;
 	}
 
-
+	/* Traverse and free each node */
 	while (current != NULL) {
-		nextNode = current->next;
-		(*itemFree)(current->item);
-		current = nextNode;
+		next = current->next;
+
+		/* Free the item using the provided function if it's not NULL */
+		if (current->item && itemFree) {
+			(*itemFree)(current->item);
+		}
+
+		/* Safely move to the next node */
+		current = next;
 	}
 
+	/* Reset the list pointers */
 	list->head = NULL;
 	list->tail = NULL;
+	list->current = NULL;
 	list->count = 0;
 
-	free(list);
-
-	printf("Got to procedure \"ListFree\".\n");
 }
+
 
 void *ListTrim(LIST* list) {
 	void* itemToReturn = list->tail->item;
@@ -94,7 +96,6 @@ void *ListTrim(LIST* list) {
 
 	list->count--;
 
-    printf("Got to procedure \"ListTrim\".\n");
     return itemToReturn;
 }
 

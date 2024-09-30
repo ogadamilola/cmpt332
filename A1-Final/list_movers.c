@@ -17,7 +17,6 @@ void *ListFirst(LIST* list) {
     }
 
     list->current = list->head;
-    printf("Got to procedure \"ListFirst\".\n");
     return list->current->item;
 }
 
@@ -33,7 +32,6 @@ void *ListLast(LIST* list) {
     }
 
     list->current = list->tail;
-    printf("Got to procedure \"ListLast\".\n");
     return list->tail->item;
 }
 
@@ -59,7 +57,6 @@ void *ListNext(LIST* list) {
         return NULL;
     }
 
-    printf("Got to procedure \"ListNext\".\n");
     return list->current->item;
 }
 
@@ -85,7 +82,6 @@ void *ListPrev(LIST* list) {
         return NULL;
     }
 
-    printf("Got to procedure \"ListPrev\".\n");
     return list->current->item;
 }
 
@@ -100,7 +96,6 @@ void *ListCurr(LIST* list) {
         return NULL;
     }
 
-    printf("Got to procedure \"ListCurr\".\n");
     return list->current->item;
 }
 
@@ -129,6 +124,5 @@ void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2),
 
     list->current = NULL;
 
-    printf("Got to procedure \"ListSearch\".\n");
     return NULL;
 }

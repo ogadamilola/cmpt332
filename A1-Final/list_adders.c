@@ -44,7 +44,6 @@ int ListCount(LIST* list){
 	} else {
 		return list->count;
 	}
-	printf("Got to procedure \"ListCount\".\n");
 	return 0;
 }
 
@@ -90,7 +89,6 @@ int ListAdd(LIST* list, void* item) {
     }
 
     list->count++;
-    printf("Added item: %p, List count is now: %d\n", item, list->count);
 
     return 0;
 }
@@ -147,7 +145,6 @@ int ListInsert(LIST* list, void* item){
 
     list->count++;
 
-    printf("Got to procedure \"ListInsert\".\n");
 	return 0;
 }
 
@@ -187,7 +184,6 @@ int ListAppend(LIST* list, void* item){
 	list->count++;
 	list->current = new_node;
 
-	printf("Got to procedure \"ListAppend\".\n");
 	return 0;
 }
 
@@ -229,53 +225,37 @@ int ListPrepend(LIST* list, void* item){
 	list->count++;
 	list->current = new_node;
 
-	printf("Got to procedure \"ListPrepend\".\n");
 	return 0;
 }
 
 
-void ListConcat(LIST* list1, LIST* list2){
-	NODE* current = list2->head;
-	NODE* next;
-	if (list1 == NULL){
-	    printf("Error in procedure \"ListConcat\", null list acquired. \
-			    \n"); 
-	}		
-	if (list2 == NULL){
-	    printf("Error in procedure \"ListConcat\", null list acquired. \
-			    \n"); 
+void ListConcat(LIST* list1, LIST* list2) {
+	if (list1 == NULL || list2 == NULL) {
+		printf("Error in procedure \"ListConcat\", null list acquired.\n");
+		return;
 	}
-	
+
 	if (list2->count == 0) {
 		printf("List2 is empty, nothing to concatenate.\n");
 		return;
 	}
 
-	/* If list1 is empty convert list2 to list1 */
+	/* If list1 is empty, copy list2 to list1 */
 	if (list1->count == 0) {
 		list1->head = list2->head;
 		list1->tail = list2->tail;
 		list1->count = list2->count;
 	} else {
+		/* Connect the tail of list1 to the head of list2 */
 		list1->tail->next = list2->head;
 		list2->head->prev = list1->tail;
-
 		list1->tail = list2->tail;
-
 		list1->count += list2->count;
 	}
 
-
-	while (current != NULL) {
-		next = current->next;
-		free(current);
-		current = next;
-	}
-
+	/* Reset list2 without freeing nodes or the list itself */
 	list2->head = NULL;
 	list2->tail = NULL;
 	list2->count = 0;
-	free(list2);
 
-	printf("Got to procedure \"ListConcat\".\n");
 }
