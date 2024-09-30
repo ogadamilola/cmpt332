@@ -177,10 +177,10 @@ int ListPrepend(LIST* list, void* item){
 			    \n"); 
 	}
 	
-	else{
-	    printf("Got to procedure \"Entering ListPrepend argument(s)\" \n"); 
-	}
-	return 0;	
+	ListFirst(list);
+
+	printf("Got to procedure \"ListPrepend\".\n");
+	return ListInsert(list, item);
 
 }
 
@@ -195,7 +195,25 @@ void ListConcat(LIST* list1, LIST* list2){
 			    \n"); 
 	}
 	
-	else{
-	    printf("Got to procedure \"Entering ListConcat argument(s)\"\n "); 
+	if (list2->count == 0) {
+		printf("List2 is empty, nothing to concatenate.\n");
+		return;
 	}
+
+	/* If list1 is empty convert list2 to list1 */
+	if (list1->count == 0) {
+		list1->head = list2->head;
+		list1->tail = list2->tail;
+		list1->count = list2->count;
+	} else {
+		list1->tail->next = list2->head;
+		list2->head->prev = list1->tail;
+
+		list1->tail = list2->tail;
+
+		list1->count += list2->count;
+	}
+
+	/* TODO finish list deletion */
+
 }
