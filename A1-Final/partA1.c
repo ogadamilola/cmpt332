@@ -9,6 +9,7 @@
 #define MAX_THREADS 8
 #define MAX_DEADLINE 200
 #define MAX_SIZE 1000
+#define STACK_SIZE (2 << 22)
 
 /* Global variables */
 DWORD dwTlsIndex;
@@ -16,8 +17,9 @@ int keepRunning = 1;
 
 /* Error handling function */
 VOID errorExit(LPSTR message) {
-    fprintf(stderr, "%s %d\n", message, GetLastError());
-    ExitProcess(0);
+    DWORD errorCode = GetLastError();
+    fprintf(stderr, "%s 0x%x\n", message, errorCode);
+    ExitProcess(errorCode);
 }
 
 /* threadMain function */
@@ -25,27 +27,30 @@ DWORD WINAPI threadMain(LPVOID lpParam) {
     int* counter;
     int size = *(int*)lpParam;
     int result;
+    int i;
 
-    /* Allocate thread-local storage for counter */
-    counter = (int*)malloc(sizeof(int));
+    /* Retrieve the TLS value (counter) */
+    counter = (int*)TlsGetValue(dwTlsIndex);
     if (counter == NULL) {
-        errorExit("Error: malloc failed for counter in threadMain\n");
-    }
-    
-    *counter = 0;
+        counter = (int*)malloc(sizeof(int));
+        if (counter == NULL) {
+            errorExit("Error: malloc failed for counter in threadMain\n");
+        }
+        *counter = 0;
 
-    /* Set the TLS value */
-    if (!TlsSetValue(dwTlsIndex, counter)) {
-        errorExit("Error: TlsSetValue failed in threadMain\n");
+        /* Set the TLS value */
+        if (!TlsSetValue(dwTlsIndex, counter)) {
+            errorExit("Error: TlsSetValue failed in threadMain\n");
+        }
     }
 
     /* Thread's work loop */
     while (keepRunning) {
-        for (int i = 1; i <= size; i++) {
+        for (i = 1; i <= size; i++) {
             result = Square(i);
             printf("Thread %d: Square(%d) = %d\n", GetCurrentThreadId(), i,
 			    result);
-            (*counter)++; 
+            (*counter)++;
         }
     }
 
@@ -54,7 +59,7 @@ DWORD WINAPI threadMain(LPVOID lpParam) {
 
     /* Free the counter when done */
     free(counter);
-    
+
     return EXIT_SUCCESS;
 }
 
@@ -119,12 +124,16 @@ int main(int argc, char* argv[]) {
     for (i = 0; i < num_threads; ++i) {
         thread_array[i] = CreateThread(
             NULL,
-            2 << 22,
+            STACK_SIZE,
             threadMain,
             &size,
             0,
             NULL
         );
+
+	if (thread_array[i] == NULL) {
+	    errorExit("Error: Thread creation failed\n");
+	}
     }
 
     /* Sleep for the deadline */
