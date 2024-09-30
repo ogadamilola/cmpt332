@@ -31,23 +31,38 @@ void testBasicListCreationAndAddition() {
     LIST *list = ListCreate();
     int items[3];
     int i;
+    int prependItem = 5;
+    int appendItem = 40;
+    int insertItem = 25;
 
     if (list != NULL) {
         printf("Test Case 1: List created successfully.\n");
         items[0] = 10; items[1] = 20; items[2] = 30;
+
         for (i = 0; i < 3; i++) {
             ListAdd(list, &items[i]);
             printf("Added %d to the list.\n", items[i]);
         }
-        printf("List count after additions: %d (Expected: 3)\n", ListCount(list));
+
+        ListPrepend(list, &prependItem);
+        printf("Prepended %d to the list.\n", prependItem);
+
+        ListAppend(list, &appendItem);
+        printf("Appended %d to the list.\n", appendItem);
+
+        ListInsert(list, &insertItem);
+        printf("Inserted %d to the list before the current item.\n", insertItem);
+
+        printf("List count after additions: %d (Expected: 6)\n", ListCount(list));
         printListState(list);
-        printf("(Expected: 10 20 30)\n");
+        printf("(Expected: 5 10 20 30 25 40)\n");
     } else {
         printf("Test Case 1: List creation failed.\n");
     }
     ListFree(list, NULL);
     printf("\n");
 }
+
 
 /***** Test Case 2: Maximum Node Limit *****/
 void testMaximumNodeLimit() {
@@ -133,17 +148,28 @@ void testListDeletion() {
     LIST *list = ListCreate();
     int items[5];
     int i;
+    void *trimmedItem = NULL;
+    int currentCount = 0;
+    void *removedItem = NULL;
 
     items[0] = 10; items[1] = 20; items[2] = 30; items[3] = 40; items[4] = 50;
 
     for (i = 0; i < 5; i++) {
         ListAdd(list, &items[i]);
     }
-    printf("Test Case 4: Deletion tests\n");
+    printf("Test Case 4: Deletion and Trim tests\n");
 
+    trimmedItem = ListTrim(list);
+    if (trimmedItem != NULL) {
+        printf("Trimmed item: %d (Expected: 50)\n", *(int *)trimmedItem);
+    } else {
+        printf("Error: No item was trimmed.\n");
+    }
+
+    ListFirst(list);
     while (ListCount(list) > 0) {
-        int currentCount = ListCount(list);
-        void *removedItem = ListRemove(list);
+        currentCount = ListCount(list);
+        removedItem = ListRemove(list);
         if (removedItem != NULL) {
             printf("Removed item: %d\n", *(int *)removedItem);
         } else {
@@ -152,13 +178,14 @@ void testListDeletion() {
 
         printf("List count after removal: %d (Expected: %d)\n", ListCount(list), currentCount - 1);
 
-        list->current = list->head;
+        if (ListCount(list) > 0) {
+            ListFirst(list);
+        }
     }
 
     ListFree(list, NULL);
     printf("\n");
 }
-
 
 
 /***** Test Case 5: List Concatenation *****/

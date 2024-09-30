@@ -216,7 +216,7 @@ int ListPrepend(LIST* list, void* item){
 		list->head = new_node;
 		list->tail = new_node;
 	} else {
-		new_node->next = list->tail;
+		new_node->next = list->head;
 
 		list->head->prev = new_node;
 		list->head = new_node;
