@@ -97,33 +97,74 @@ int ListAdd(LIST* list, void* item) {
 
 
 int ListInsert(LIST* list, void* item){
-	if (list == NULL){
-	    printf("Error in procedure \"ListInsert\", null list acquired. \n"); 
-	}		
-	if (item == NULL){
-	    printf("Error in procedure \"ListInsert\", null item acquired. \n"); 
-	}
-	
-	else{
-	    printf("Got to procedure \"Entering ListInsert argument(s)\" \n"); 
-	}
-	return 0;
+	NODE *new_node;
 
+	if (list == NULL) {
+		printf("Error in procedure \"ListInsert\", null list acquired.\n");
+		return -1;
+	}
+
+	if (item == NULL) {
+		printf("Error in procedure \"ListInsert\", null item acquired.\n");
+		return -1;
+	}
+
+	if (list->count >= MAX_NODE) {
+		printf("Error in procedure \"ListInsert\", Max number of nodes reached.\n");
+		return -1;
+	}
+
+	/* Allocate new node from the node pool in the list */
+	new_node = &list->nodes[list->count];
+	new_node->item = item;
+
+    /* If pointer is at head or list is empty insert at head */
+    if (list->count == 0) {
+        new_node->next = NULL;
+        new_node->prev = NULL;
+
+        list->head = new_node;
+        list->tail = new_node;
+
+    } else if (list->current == list->head) {
+    	new_node->next = list->head;
+    	new_node->prev = NULL;
+
+    	list->head->prev = new_node;
+    	list->head = new_node;
+
+    } else {
+    	new_node->next = list->current;
+    	new_node->prev = list->current->prev;
+
+    	if (list->current->prev != NULL) {
+    		list->current->prev->next = new_node;
+    	}
+    	list->current->prev = new_node;
+    }
+
+    list->current = new_node;
+
+    list->count++;
+
+    printf("Got to procedure \"ListInsert\".\n");
+	return 0;
 }
 
 int ListAppend(LIST* list, void* item){
 	if (list == NULL){
-	    printf("Error in procedure \"ListAppend\", null list acquired. \n"); 
+	    printf("Error in procedure \"ListAppend\", null list acquired. \n");
+        return -1;
 	}		
 	if (item == NULL){
-	    printf("Error in procedure \"ListAppend\", null item acquired. \n"); 
+        printf("Error in procedure \"ListAppend\", null item acquired. \n"); \
+        return -1;
 	}
-	
-	else{
-	    printf("Got to procedure \"Entering ListAppend argument(s)\" \n"); 
-	}
-	return 0;	
 
+	ListLast(list);
+
+	printf("Got to procedure \"ListAppend\".\n");
+	return ListAdd(list, item);
 }
 
 int ListPrepend(LIST* list, void* item){
