@@ -51,11 +51,11 @@ void *ListNext(LIST* list) {
         return NULL;
     }
 
-    list->current = list->current->next;
-
-    if (list->current == NULL) {
+    if (list->current->next == NULL) {
         return NULL;
     }
+
+    list->current = list->current->next;
 
     return list->current->item;
 }
@@ -76,11 +76,11 @@ void *ListPrev(LIST* list) {
         return NULL;
     }
 
-    list->current = list->current->prev;
-
-    if (list->current == NULL) {
+    if (list->current->prev == NULL) {
         return NULL;
     }
+
+    list->current = list->current->prev;
 
     return list->current->item;
 }

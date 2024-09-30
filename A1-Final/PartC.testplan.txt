@@ -60,8 +60,7 @@ Expected Output:
 
 ***** Test Case 7: Error Handling *****
 Test the error handling for invalid operations.
-Input: Attempt to perform invalid operations such as adding items to a full 
-list or calling functions on a NULL list.
+Input: Attempt to perform invalid operations such as testing empty list or calling functions on a NULL list.
 Expected Output:
      - Appropriate error messages or return values are returned for invalid 
 operations.

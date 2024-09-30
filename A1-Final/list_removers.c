@@ -7,8 +7,8 @@
 
 
 void *ListRemove(LIST* list) {
-	NODE* nodeToRemove = list->current;
-	void* itemToReturn = list->current->item;
+	NODE* nodeToRemove = NULL;
+	void* itemToReturn = NULL;
     if (list == NULL) {
         printf("Error: \"ListRemove\", null list acquired.\n");
         return NULL;
@@ -19,6 +19,8 @@ void *ListRemove(LIST* list) {
 		return NULL;
 	}
 
+	nodeToRemove = list->current;
+	itemToReturn = list->current->item;
 
 	if (nodeToRemove->prev != NULL) {
 		nodeToRemove->prev->next = nodeToRemove->next;
@@ -41,12 +43,14 @@ void *ListRemove(LIST* list) {
 
 
 void ListFree(LIST *list, void (*itemFree)(void *)) {
-	NODE *current = list->head;
+	NODE *current = NULL;
 	NODE *next;
-	if (!list) {
-		printf("Error: List is NULL.\n");
+	if (list == NULL) {
+		printf("Error: \"ListFree\", null list acquired.\n");
 		return;
 	}
+
+	current = list->head;
 
 	/* Traverse and free each node */
 	while (current != NULL) {
@@ -71,8 +75,8 @@ void ListFree(LIST *list, void (*itemFree)(void *)) {
 
 
 void *ListTrim(LIST* list) {
-	void* itemToReturn = list->tail->item;
-	NODE* nodeToRemove = list->tail;
+	void* itemToReturn = NULL;
+	NODE* nodeToRemove = NULL;
     if (list == NULL) {
         printf("Error: \"ListTrim\", null list acquired.\n");
         return NULL;
@@ -82,6 +86,9 @@ void *ListTrim(LIST* list) {
 		printf("Error: \"ListTrim\", the list is empty.\n");
 		return NULL;
 	}
+
+	itemToReturn = list->tail->item;
+	nodeToRemove = list->tail;
 
 
 	if (list->count == 1) {

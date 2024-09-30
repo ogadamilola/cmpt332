@@ -60,8 +60,8 @@ int ListAdd(LIST* list, void* item) {
     }
 
 	if (list->count >= MAX_NODE) {
-		printf("Error in procedure \"ListAdd\", Max number of nodes \
-                reached.\n");
+		printf("Error in procedure \"ListAdd\", Max number of nodes "
+                "reached.\n");
 		return -1;
 	}
 
@@ -107,8 +107,8 @@ int ListInsert(LIST* list, void* item){
 	}
 
 	if (list->count >= MAX_NODE) {
-		printf("Error in procedure \"ListAdd\", Max number of nodes \
-                reached.\n");
+		printf("Error in procedure \"ListAdd\", Max number of nodes "
+                "reached.\n");
 		return -1;
 	}
 
@@ -155,13 +155,13 @@ int ListAppend(LIST* list, void* item){
         return -1;
 	}		
 	if (item == NULL){
-        printf("Error in procedure \"ListAppend\", null item acquired. \n"); \
+        printf("Error in procedure \"ListAppend\", null item acquired. \n");
         return -1;
 	}
 
 	if (list->count >= MAX_NODE) {
-		printf("Error in procedure \"ListAdd\", Max number of nodes \
-                reached.\n");
+		printf("Error in procedure \"ListAdd\", Max number of nodes "
+			   "reached.\n");
 		return -1;
 	}
 
@@ -190,19 +190,19 @@ int ListAppend(LIST* list, void* item){
 int ListPrepend(LIST* list, void* item){
 	NODE *new_node;
 	if (list == NULL){
-	    printf("Error in procedure \"ListPrepend\", null list acquired. \
-			    \n");
+	    printf("Error in procedure \"ListPrepend\", null list acquired. "
+			    "\n");
         return -1;
 	}		
 	if (item == NULL){
-	    printf("Error in procedure \"ListPrepend\", null item acquired. \
-			    \n");
+	    printf("Error in procedure \"ListPrepend\", null item acquired. "
+			    "\n");
         return -1;
 	}
 
 	if (list->count >= MAX_NODE) {
-		printf("Error in procedure \"ListAdd\", Max number of nodes \
-                reached.\n");
+		printf("Error in procedure \"ListAdd\", Max number of nodes "
+                "reached.\n");
 		return -1;
 	}
 

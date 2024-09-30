@@ -12,210 +12,288 @@ int compareInt(void* item1, void* item2) {
     return (*(int*)item1 == *(int*)item2) ? 1 : 0;
 }
 
-void testListFunctions() {
-    LIST *list;
-    LIST *list2;
-    LIST *singleItemList;
-    LIST *emptyList;
-    int result;
+/* Helper function to print the current state of the list */
+void printListState(LIST *list) {
     void *item;
-    int numbers[] = {10, 20, 30, 40, 50};
-    int searchValue = 30;
+    printf("Current list contents: ");
+    ListFirst(list);
+    do {
+        item = ListCurr(list);
+        if (item != NULL) {
+            printf("%d ", *(int *)item);
+        }
+    } while (ListNext(list) != NULL);
+    printf("\n");
+}
+
+/***** Test Case 1: Basic List Creation and Addition *****/
+void testBasicListCreationAndAddition() {
+    LIST *list = ListCreate();
+    int items[3];
     int i;
-    int newItem = 25;
-    int appendItem = 60;
-    int prependItem = 5;
-    int numbers2[] = {70, 80, 90};
-    int singleItem = 100;
 
-    /* Test ListCreate */
-    printf("Testing ListCreate:\n");
-    list = ListCreate();
     if (list != NULL) {
-        printf("List created successfully.\n");
+        printf("Test Case 1: List created successfully.\n");
+        items[0] = 10; items[1] = 20; items[2] = 30;
+        for (i = 0; i < 3; i++) {
+            ListAdd(list, &items[i]);
+            printf("Added %d to the list.\n", items[i]);
+        }
+        printf("List count after additions: %d (Expected: 3)\n", ListCount(list));
+        printListState(list);
+        printf("(Expected: 10 20 30)\n");
     } else {
-        printf("List creation failed.\n");
-        return;
+        printf("Test Case 1: List creation failed.\n");
     }
-
-    /* Test ListCount on empty list */
-    printf("\nTesting ListCount on empty list:\n");
-    result = ListCount(list);
-    printf("List count: %d (Expected: 0)\n", result);
-
-    /* Test ListAdd */
-    printf("\nTesting ListAdd:\n");
-    for (i = 0; i < 5; i++) {
-        result = ListAdd(list, &numbers[i]);
-        printf("Added %d to the list, result: %d\n", numbers[i], result);
-    }
-
-    /* Test ListCount after adding items */
-    result = ListCount(list);
-    printf("List count after adding items: %d (Expected: 5)\n", result);
-
-    /* Test ListFirst */
-    printf("\nTesting ListFirst:\n");
-    item = ListFirst(list);
-    if (item) {
-        printf("First item: %d\n", *(int*)item);
-    } else {
-        printf("List is empty, no first item.\n");
-    }
-
-    /* Test ListLast */
-    printf("\nTesting ListLast:\n");
-    item = ListLast(list);
-    if (item) {
-        printf("Last item: %d\n", *(int*)item);
-    } else {
-        printf("List is empty, no last item.\n");
-    }
-
-    /* Test ListNext */
-    printf("\nTesting ListNext:\n");
-    ListFirst(list);
-    item = ListNext(list);
-    if (item) {
-        printf("Next item: %d\n", *(int*)item);
-    } else {
-        printf("No next item available.\n");
-    }
-
-    /* Test ListPrev */
-    printf("\nTesting ListPrev:\n");
-    item = ListPrev(list);
-    if (item) {
-        printf("Previous item: %d\n", *(int*)item);
-    } else {
-        printf("No previous item available.\n");
-    }
-
-    /* Test ListCurr */
-    printf("\nTesting ListCurr:\n");
-    item = ListCurr(list);
-    if (item) {
-        printf("Current item: %d\n", *(int*)item);
-    } else {
-        printf("No current item available.\n");
-    }
-
-    /* Test ListSearch */
-    printf("\nTesting ListSearch for value %d:\n", searchValue);
-    item = ListSearch(list, compareInt, &searchValue);
-    if (item != NULL) {
-        printf("Found item: %d\n", *(int*)item);
-    } else {
-        printf("Item %d not found.\n", searchValue);
-    }
-
-    /* Test ListRemove */
-    printf("\nTesting ListRemove:\n");
-    item = ListRemove(list);
-    if (item != NULL) {
-        printf("Removed item: %d\n", *(int*)item);
-    } else {
-        printf("Remove failed.\n");
-    }
-    printf("List count after remove: %d (Expected: 4)\n", ListCount(list));
-
-    /* Test ListInsert */
-    printf("\nTesting ListInsert:\n");
-    result = ListInsert(list, &newItem);
-    printf("Inserted %d into the list, result: %d\n", newItem, result);
-
-    /* Test ListAppend */
-    printf("\nTesting ListAppend:\n");
-    result = ListAppend(list, &appendItem);
-    printf("Appended %d to the list, result: %d\n", appendItem, result);
-
-    /* Test ListPrepend */
-    printf("\nTesting ListPrepend:\n");
-    result = ListPrepend(list, &prependItem);
-    printf("Prepended %d to the list, result: %d\n", prependItem, result);
-
-    /* Print the list */
-    printf("\nCurrent list contents: ");
-    ListFirst(list);
-    do {
-        printInt(ListCurr(list));
-    } while (ListNext(list) != NULL);
-    printf("\n");
-
-    /* Test ListTrim */
-    printf("\nTesting ListTrim:\n");
-    item = ListTrim(list);
-    if (item != NULL) {
-        printf("Trimmed item: %d\n", *(int*)item);
-    } else {
-        printf("Trim failed.\n");
-    }
-
-    /* Test ListConcat */
-    printf("\nTesting ListConcat:\n");
-    list2 = ListCreate();
-    for (i = 0; i < 3; i++) {
-        ListAdd(list2, &numbers2[i]);
-    }
-    ListConcat(list, list2);
-    printf("Concatenated list. New count: %d\n", ListCount(list));
-
-    /* Print the final list */
-    printf("\nFinal list contents: ");
-    ListFirst(list);
-    do {
-        printInt(ListCurr(list));
-    } while (ListNext(list) != NULL);
-    printf("\n");
-
-    /* Edge Case 1: Remove from a single-item list */
-    printf("\nTesting remove on a single-item list:\n");
-    singleItemList = ListCreate();
-    ListAdd(singleItemList, &singleItem);
-    item = ListRemove(singleItemList);
-    if (item != NULL) {
-        printf("Removed item: %d\n", *(int*)item);
-    }
-    printf("List count after single remove: %d (Expected: 0)\n", ListCount(singleItemList));
-    ListFree(singleItemList, NULL);
-
-    /* Edge Case 2: Inserting into an empty list */
-    printf("\nTesting insertion into an empty list:\n");
-    emptyList = ListCreate();
-    result = ListInsert(emptyList, &newItem);
-    printf("Inserted %d into the empty list, result: %d\n", newItem, result);
-    ListFree(emptyList, NULL);
-
-    /* Edge Case 3: Prepend to empty list */
-    printf("\nTesting prepend to an empty list:\n");
-    emptyList = ListCreate();
-    result = ListPrepend(emptyList, &prependItem);
-    printf("Prepended %d to the empty list, result: %d\n", prependItem, result);
-    ListFree(emptyList, NULL);
-
-    /* Edge Case 4: Append to empty list */
-    printf("\nTesting append to an empty list:\n");
-    emptyList = ListCreate();
-    result = ListAppend(emptyList, &appendItem);
-    printf("Appended %d to the empty list, result: %d\n", appendItem, result);
-    ListFree(emptyList, NULL);
-
-    /* Test ListFree */
-    printf("\nTesting ListFree:\n");
     ListFree(list, NULL);
-    printf("List freed successfully.\n");
+    printf("\n");
+}
 
-    /* Test operations on freed list */
-    printf("\nTesting operations on freed list:\n");
-    result = ListCount(list);
-    printf("Count on freed list: %d (Expected: 0)\n", result);
-    item = ListFirst(list);
-    printf("First item on freed list: %p\n", item);
+/***** Test Case 2: Maximum Node Limit *****/
+void testMaximumNodeLimit() {
+    LIST *list = ListCreate();
+    int i;
+    int overflowItem = 100;
+    int result;
+
+    if (list != NULL) {
+        for (i = 0; i < MAX_NODE; i++) {
+            int itemValue = i;
+            ListAdd(list, &itemValue);
+        }
+        printf("Test Case 2: List count after reaching MAX_NODE: %d (Expected: %d)\n", ListCount(list), MAX_NODE);
+
+        result = ListAdd(list, &overflowItem);
+        if (result != 0) {
+            printf("Adding item beyond MAX_NODE failed as expected.\n");
+        }
+    }
+    ListFree(list, NULL);
+    printf("\n");
+}
+
+/***** Test Case 3: List Traversal *****/
+void testListTraversal() {
+    LIST *list = ListCreate();
+    int items[5];
+    int i;
+    void *firstItem;
+    void *lastItem;
+    void *nextItem;
+    void *prevItem;
+
+    items[0] = 10; items[1] = 20; items[2] = 30; items[3] = 40; items[4] = 50;
+
+    for (i = 0; i < 5; i++) {
+        ListAdd(list, &items[i]);
+    }
+
+    printf("Test Case 3: Traversal tests\n");
+
+    firstItem = ListFirst(list);
+    printf("First item: %d (Expected: 10)\n", *(int *)firstItem);
+
+    prevItem = ListPrev(list);
+    if (prevItem != NULL) {
+        printf("Previous item: %d (Expected: NULL)\n", *(int *)prevItem);
+    } else {
+        printf("Previous item: NULL (Expected: NULL)\n");
+    }
+
+    nextItem = ListNext(list);
+    if (nextItem != NULL) {
+        printf("Next item: %d (Expected: 20)\n", *(int *)nextItem);
+    } else {
+        printf("Next item: NULL (Expected: 20)\n");
+    }
+
+    lastItem = ListLast(list);
+    printf("Last item: %d (Expected: 50)\n", *(int *)lastItem);
+
+    nextItem = ListNext(list);
+    if (nextItem != NULL) {
+        printf("Next item: %d (Expected: NULL)\n", *(int *)nextItem);
+    } else {
+        printf("Next item: NULL (Expected: NULL)\n");
+    }
+
+    prevItem = ListPrev(list);
+    if (prevItem != NULL) {
+        printf("Previous item: %d (Expected: 40)\n", *(int *)prevItem);
+    } else {
+        printf("Previous item: NULL (Expected: 40)\n");
+    }
+
+    ListFree(list, NULL);
+    printf("\n");
+}
+
+/***** Test Case 4: List Deletion *****/
+void testListDeletion() {
+    LIST *list = ListCreate();
+    int items[5];
+    int i;
+
+    items[0] = 10; items[1] = 20; items[2] = 30; items[3] = 40; items[4] = 50;
+
+    for (i = 0; i < 5; i++) {
+        ListAdd(list, &items[i]);
+    }
+    printf("Test Case 4: Deletion tests\n");
+
+    while (ListCount(list) > 0) {
+        int currentCount = ListCount(list);
+        void *removedItem = ListRemove(list);
+        if (removedItem != NULL) {
+            printf("Removed item: %d\n", *(int *)removedItem);
+        } else {
+            printf("Error: No item was removed.\n");
+        }
+
+        printf("List count after removal: %d (Expected: %d)\n", ListCount(list), currentCount - 1);
+
+        list->current = list->head;
+    }
+
+    ListFree(list, NULL);
+    printf("\n");
+}
+
+
+
+/***** Test Case 5: List Concatenation *****/
+void testListConcatenation() {
+    LIST *list1 = ListCreate();
+    LIST *list2 = ListCreate();
+    int items1[3];
+    int items2[2];
+    int i;
+
+    items1[0] = 10; items1[1] = 20; items1[2] = 30;
+    items2[0] = 40; items2[1] = 50;
+
+    for (i = 0; i < 3; i++) {
+        ListAdd(list1, &items1[i]);
+    }
+    for (i = 0; i < 2; i++) {
+        ListAdd(list2, &items2[i]);
+    }
+
+    printf("Test Case 5: Concatenation tests\n");
+    ListConcat(list1, list2);
+    printf("List count after concatenation: %d\n", ListCount(list1));
+    printf("List count of second list (should be 0): %d\n", ListCount(list2));
+
+    printListState(list1);
+    printf("(Expected: 10 20 30 40 50)\n");
+
+    ListFree(list1, NULL);
+    ListFree(list2, NULL);
+    printf("\n");
+}
+
+/***** Test Case 6: List Search *****/
+void testListSearch() {
+    LIST *list = ListCreate();
+    int items[5];
+    int i;
+    int searchValue = 20;
+    void *foundItem;
+    items[0] = 10; items[1] = 20; items[2] = 30; items[3] = 40; items[4] = 50;
+
+    for (i = 0; i < 5; i++) {
+        ListAdd(list, &items[i]);
+    }
+    printf("Test Case 6: Search tests\n");
+
+    list->current = list->head;
+
+    foundItem = ListSearch(list, compareInt, &searchValue);
+    if (foundItem) {
+        printf("Found item: %d (Expected: %d)\n", *(int *)foundItem, searchValue);
+    } else {
+        printf("Item %d not found. (Expected: %d)\n", searchValue, searchValue);
+    }
+
+    list->current = list->current->next;
+
+    foundItem = ListSearch(list, compareInt, &searchValue);
+    if (foundItem) {
+        printf("Found item: %d (Expected: %d)\n", *(int *)foundItem, searchValue);
+    } else {
+        printf("Item %d not found. (Expected: Not found)\n", searchValue);
+    }
+
+    ListFree(list, NULL);
+    printf("\n");
+}
+
+/***** Test Case 7: Error Handling *****/
+void testErrorHandling() {
+    LIST *nullList = NULL;
+    LIST *emptyList = ListCreate();
+    LIST *singleItemList = ListCreate();
+    int singleItem = 10;
+
+    ListAppend(singleItemList, &singleItem);
+
+    printf("Test Case 7: Error handling tests\n");
+
+    printf("Testing ListCount on NULL list: ");
+    printf("%s (Expected: Error)\n", ListCount(nullList) == -1 ? "Error" : "No Error");
+
+    printf("Testing ListAdd on NULL list: ");
+    printf("%d (Expected: -1)\n", ListAdd(nullList, NULL));
+
+    printf("Testing ListRemove on NULL list: ");
+    printf("%s (Expected: NULL)\n", ListRemove(nullList) == NULL ? "NULL returned" : "Item removed");
+
+    printf("Testing ListFirst on NULL list: ");
+    printf("%s (Expected: NULL)\n", ListFirst(nullList) == NULL ? "NULL returned" : "Item found");
+
+    printf("Testing ListCount on empty list: ");
+    printf("%d (Expected: 0)\n", ListCount(emptyList));
+
+    printf("Testing ListFirst on empty list: ");
+    printf("%s (Expected: NULL)\n", ListFirst(emptyList) == NULL ? "NULL returned" : "Item found");
+
+    printf("Testing ListLast on empty list: ");
+    printf("%s (Expected: NULL)\n", ListLast(emptyList) == NULL ? "NULL returned" : "Item found");
+
+    printf("Testing ListRemove on empty list: ");
+    printf("%s (Expected: NULL)\n", ListRemove(emptyList) == NULL ? "NULL returned" : "Item removed");
+
+    printf("Testing ListNext on empty list: ");
+    printf("%s (Expected: NULL)\n", ListNext(emptyList) == NULL ? "NULL returned" : "Item found");
+
+    printf("Testing ListPrev on empty list: ");
+    printf("%s (Expected: NULL)\n", ListPrev(emptyList) == NULL ? "NULL returned" : "Item found");
+
+    printf("Testing ListNext on single item list: ");
+    printf("%s (Expected: NULL)\n", ListNext(singleItemList) == NULL ? "NULL returned" : "Item found");
+
+    printf("Testing ListPrev on single item list: ");
+    printf("%s (Expected: NULL)\n", ListPrev(singleItemList) == NULL ? "NULL returned" : "Item found");
+
+    printf("Testing ListRemove on single item list: ");
+    printf("%d (Expected: 10)\n", *(int *)ListRemove(singleItemList));
+
+    printf("Testing ListCount after removal on single item list: ");
+    printf("%d (Expected: 0)\n", ListCount(singleItemList));
+
+    ListFree(emptyList, NULL);
+    ListFree(singleItemList, NULL);
 }
 
 int main() {
-    printf("Starting list function tests...\n");
-    testListFunctions();
-    printf("Finished list function tests.\n");
+    printf("Starting test cases...\n");
+    testBasicListCreationAndAddition();
+    testMaximumNodeLimit();
+    testListTraversal();
+    testListDeletion();
+    testListConcatenation();
+    testListSearch();
+    testErrorHandling();
+    printf("Finished test cases.\n");
     return 0;
 }
