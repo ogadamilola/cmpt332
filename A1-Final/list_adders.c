@@ -49,6 +49,7 @@ int ListCount(LIST* list){
 }
 
 int ListAdd(LIST* list, void* item) {
+	NODE *new_node;
     if (list == NULL) {
         printf("Error in procedure \"ListAdd\", null list acquired.\n");
         return -1;
@@ -66,7 +67,6 @@ int ListAdd(LIST* list, void* item) {
 	}
 
     /* Allocate new node from the node pool in the list */
-	NODE *new_node;
     new_node = &list->nodes[list->count];
 
     new_node->item = item;
@@ -97,6 +97,7 @@ int ListAdd(LIST* list, void* item) {
 
 
 int ListInsert(LIST* list, void* item){
+	NODE *new_node;
 	if (list == NULL) {
 		printf("Error in procedure \"ListInsert\", null list acquired.\n");
 		return -1;
@@ -114,7 +115,6 @@ int ListInsert(LIST* list, void* item){
 	}
 
 	/* Allocate new node from the node pool in the list */
-	NODE *new_node;
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
 
@@ -152,6 +152,7 @@ int ListInsert(LIST* list, void* item){
 }
 
 int ListAppend(LIST* list, void* item){
+	NODE *new_node;
 	if (list == NULL){
 	    printf("Error in procedure \"ListAppend\", null list acquired. \n");
         return -1;
@@ -167,7 +168,6 @@ int ListAppend(LIST* list, void* item){
 		return -1;
 	}
 
-	NODE *new_node;
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
 	new_node->next = NULL;
@@ -192,6 +192,7 @@ int ListAppend(LIST* list, void* item){
 }
 
 int ListPrepend(LIST* list, void* item){
+	NODE *new_node;
 	if (list == NULL){
 	    printf("Error in procedure \"ListPrepend\", null list acquired. \
 			    \n");
@@ -209,7 +210,6 @@ int ListPrepend(LIST* list, void* item){
 		return -1;
 	}
 
-	NODE *new_node;
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
 	new_node->prev = NULL;
@@ -235,6 +235,8 @@ int ListPrepend(LIST* list, void* item){
 
 
 void ListConcat(LIST* list1, LIST* list2){
+	NODE* current = list2->head;
+	NODE* next;
 	if (list1 == NULL){
 	    printf("Error in procedure \"ListConcat\", null list acquired. \
 			    \n"); 
@@ -263,8 +265,7 @@ void ListConcat(LIST* list1, LIST* list2){
 		list1->count += list2->count;
 	}
 
-	NODE* current = list2->head;
-	NODE* next;
+
 	while (current != NULL) {
 		next = current->next;
 		free(current);

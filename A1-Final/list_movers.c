@@ -106,6 +106,7 @@ void *ListCurr(LIST* list) {
 
 void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2), 
                  void* comparisonArg) {
+    NODE *current = list->current;
     
     if (list == NULL) {
         printf("Error: \"ListSearch\", null list acquired.\n");
@@ -117,7 +118,6 @@ void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2),
         return NULL;
     }
 
-    NODE *current = list->current;
 
     while (current != NULL) {
         if (comparator(current->item, comparisonArg) == 1) {
