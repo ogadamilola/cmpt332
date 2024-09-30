@@ -117,14 +117,17 @@ void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2),
         return NULL;
     }
 
-    ListFirst(list);
+    NODE *current = list->current;
 
-    void *item = NULL;
-    while ((item = ListNext(list)) != NULL) {
-        if (comparator(item, comparisonArg) == 1) {
-        return item;
-      }
+    while (current != NULL) {
+        if (comparator(current->item, comparisonArg) == 1) {
+            list->current = current;
+            return current->item;
+        }
+        current = current->next;
     }
+
+    list->current = NULL;
 
     printf("Got to procedure \"ListSearch\".\n");
     return NULL;

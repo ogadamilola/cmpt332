@@ -49,8 +49,6 @@ int ListCount(LIST* list){
 }
 
 int ListAdd(LIST* list, void* item) {
-    NODE *new_node;
-
     if (list == NULL) {
         printf("Error in procedure \"ListAdd\", null list acquired.\n");
         return -1;
@@ -61,12 +59,14 @@ int ListAdd(LIST* list, void* item) {
         return -1;
     }
 
-    if (list->count >= MAX_NODE) {
-        printf("Error in procedure \"ListAdd\", Max number of nodes reached.\n");
-        return -1;
-    }
+	if (list->count >= MAX_NODE) {
+		printf("Error in procedure \"ListAdd\", Max number of nodes \
+                reached.\n");
+		return -1;
+	}
 
     /* Allocate new node from the node pool in the list */
+	NODE *new_node;
     new_node = &list->nodes[list->count];
 
     new_node->item = item;
@@ -97,8 +97,6 @@ int ListAdd(LIST* list, void* item) {
 
 
 int ListInsert(LIST* list, void* item){
-	NODE *new_node;
-
 	if (list == NULL) {
 		printf("Error in procedure \"ListInsert\", null list acquired.\n");
 		return -1;
@@ -110,11 +108,13 @@ int ListInsert(LIST* list, void* item){
 	}
 
 	if (list->count >= MAX_NODE) {
-		printf("Error in procedure \"ListInsert\", Max number of nodes reached.\n");
+		printf("Error in procedure \"ListAdd\", Max number of nodes \
+                reached.\n");
 		return -1;
 	}
 
 	/* Allocate new node from the node pool in the list */
+	NODE *new_node;
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
 
@@ -161,27 +161,76 @@ int ListAppend(LIST* list, void* item){
         return -1;
 	}
 
-	ListLast(list);
+	if (list->count >= MAX_NODE) {
+		printf("Error in procedure \"ListAdd\", Max number of nodes \
+                reached.\n");
+		return -1;
+	}
+
+	NODE *new_node;
+	new_node = &list->nodes[list->count];
+	new_node->item = item;
+	new_node->next = NULL;
+
+	if (list->count == 0) {
+		new_node->prev = NULL;
+
+		list->head = new_node;
+        list->tail = new_node;
+	} else {
+		new_node->prev = list->tail;
+
+		list->tail->next = new_node;
+		list->tail = new_node;
+    }
+
+	list->count++;
+	list->current = new_node;
 
 	printf("Got to procedure \"ListAppend\".\n");
-	return ListAdd(list, item);
+	return 0;
 }
 
 int ListPrepend(LIST* list, void* item){
 	if (list == NULL){
 	    printf("Error in procedure \"ListPrepend\", null list acquired. \
-			    \n"); 
+			    \n");
+        return -1;
 	}		
 	if (item == NULL){
 	    printf("Error in procedure \"ListPrepend\", null item acquired. \
-			    \n"); 
+			    \n");
+        return -1;
 	}
-	
-	ListFirst(list);
+
+	if (list->count >= MAX_NODE) {
+		printf("Error in procedure \"ListAdd\", Max number of nodes \
+                reached.\n");
+		return -1;
+	}
+
+	NODE *new_node;
+	new_node = &list->nodes[list->count];
+	new_node->item = item;
+	new_node->prev = NULL;
+
+	if (list->count == 0) {
+		new_node->next = NULL;
+
+		list->head = new_node;
+		list->tail = new_node;
+	} else {
+		new_node->next = list->head;
+
+		list->head->prev = new_node;
+		list->head = new_node;
+	}
+
+	list->count++;
+	list->current = new_node;
 
 	printf("Got to procedure \"ListPrepend\".\n");
-	return ListInsert(list, item);
-
+	return 0;
 }
 
 
