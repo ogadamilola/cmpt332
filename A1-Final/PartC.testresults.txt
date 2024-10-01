@@ -1,3 +1,7 @@
+
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
 zss473@tux8:~/labs/A1-Final> ./mytestlist
 Starting test cases...
 Test Case 1: List created successfully.
