@@ -70,7 +70,7 @@ int ListAdd(LIST* list, void* item) {
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
 
-	/* If pointer is at head or list is empty insert at head */
+	/* If pointer is at tail or list is empty insert at tail */
 	if (list->count == 0) {
 		new_node->next = NULL;
 		new_node->prev = NULL;
@@ -85,6 +85,7 @@ int ListAdd(LIST* list, void* item) {
 		list->current->next = new_node;
 		list->tail = new_node;
 
+		/* Else set pointers as normal */
 	} else {
 		new_node->prev = list->current;
 		new_node->next = list->current->next;
@@ -139,6 +140,7 @@ int ListInsert(LIST* list, void* item){
     	list->current->prev = new_node;
     	list->head = new_node;
 
+    /* Else set pointers as normal */
     } else {
     	new_node->next = list->current;
     	new_node->prev = list->current->prev;
@@ -171,15 +173,19 @@ int ListAppend(LIST* list, void* item){
 		return -1;
 	}
 
+	/* Allocate new node from the node pool in the list */
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
 	new_node->next = NULL;
 
+	/* If list empty set as head and tail */
 	if (list->count == 0) {
 		new_node->prev = NULL;
 
 		list->head = new_node;
         list->tail = new_node;
+
+	/* Else set pointers for new tail */
 	} else {
 		new_node->prev = list->tail;
 
@@ -212,15 +218,19 @@ int ListPrepend(LIST* list, void* item){
 		return -1;
 	}
 
+	/* Allocate new node from the node pool in the list */
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
 	new_node->prev = NULL;
 
+	/* If list empty set as head and tail */
 	if (list->count == 0) {
 		new_node->next = NULL;
 
 		list->head = new_node;
 		list->tail = new_node;
+
+	/* Else set pointers for new head */
 	} else {
 		new_node->next = list->head;
 
