@@ -72,4 +72,31 @@ Testing ListNext on single item list: NULL returned (Expected: NULL)
 Testing ListPrev on single item list: NULL returned (Expected: NULL)
 Testing ListRemove on single item list: 10 (Expected: 10)
 Testing ListCount after removal on single item list: 0 (Expected: 0)
+
+Test Case 7: List created successfully.
+Added "laptop" to the list.
+Added "keys" to the list.
+Added "chips" to the list.
+Prepended "hello" to the list.
+Appended "cat" to the list.
+Inserted "bowl" to the list before the current item.
+List count after additions: 6 (Expected: 6)
+Current list contents: "hello" "laptop" "keys" "chips" "bowl" "cat"
+(Expected contents: "hello", "laptop", "keys", "bowl", "chips", "cat")
+Test Case 7: Search tests
+Item "laptop" not found. (Expected: "laptop")
+Item "notfound" not found. (Expected: Not found)
+Removed item: "hello"
+List count after removal: 5 (Expected: 5)
+Removed item: "laptop"
+List count after removal: 4 (Expected: 4)
+Removed item: "keys"
+List count after removal: 3 (Expected: 3)
+Removed item: "chips"
+List count after removal: 2 (Expected: 2)
+Removed item: "bowl"
+List count after removal: 1 (Expected: 1)
+Removed item: "cat"
+List count after removal: 0 (Expected: 0)
+
 Finished test cases.

@@ -3,26 +3,40 @@
 
 #include <stdio.h>
 #include <list.h>
+#include <string.h>
 
-/* Helper function to print items */
-void printInt(void* item) {
-    printf("%d ", *(int*)item);
-}
 
 /* Helper function to compare ints */
 int compareInt(void* item1, void* item2) {
     return (*(int*)item1 == *(int*)item2) ? 1 : 0;
 }
 
-/* Helper function to print the current state of the list */
-void printListState(LIST *list) {
+/* Helper function to compare strings */
+int compareString(void* item1, void* item2) {
+    return (strcmp((char*)item1, (char*)item2) == 0) ? 1 : 0;
+}
+
+typedef void (*PrintFunc)(void*);
+
+/* Helper function to print integers */
+void printInt(void* item) {
+    printf("%d ", *(int*)item);
+}
+
+/* Helper function to print strings */
+void printString(void* item) {
+    printf("\"%s\" ", (const char*)item);
+}
+
+/* Function to print the current state of the list */
+void printListState(LIST *list, PrintFunc printFunc) {
     void *item;
     printf("Current list contents: ");
     ListFirst(list);
     do {
         item = ListCurr(list);
         if (item != NULL) {
-            printf("%d ", *(int *)item);
+            printFunc(item);
         }
     } while (ListNext(list) != NULL);
     printf("\n");
@@ -60,7 +74,7 @@ void testBasicListCreationAndAddition() {
         printf("Inserted %d to the list before the current item.\n", insertItem);
 
         printf("List count after additions: %d (Expected: 6)\n", ListCount(list));
-        printListState(list);
+        printListState(list, printInt);
         printf("(Expected: 5 10 20 30 25 40)\n");
     } else {
         printf("Test Case 1: List creation failed.\n");
@@ -227,7 +241,7 @@ void testListConcatenation() {
     printf("List count after concatenation: %d\n", ListCount(list1));
     printf("List count of second list (should be 0): %d\n", ListCount(list2));
 
-    printListState(list1);
+    printListState(list1, printInt);
     printf("(Expected: 10 20 30 40 50)\n");
 
     ListFree(list1, NULL);
@@ -331,7 +345,88 @@ void testErrorHandling() {
 
     ListFree(emptyList, NULL);
     ListFree(singleItemList, NULL);
+    printf("\n");
 }
+
+/***** Test Case 7: String Handling *****/
+void testStringHandling() {
+    LIST *list = ListCreate();
+    const char* items[3] = {"laptop", "keys", "chips"};
+    const char* prependItem = "hello";
+    const char* appendItem = "cat";
+    const char* insertItem = "bowl";
+    void *foundItem;
+    const char* searchValue = "laptop";
+    int i = 0;
+    int currentCount = 0;
+    void *removedItem = NULL;
+
+    if (list != NULL) {
+        printf("Test Case 7: List created successfully.\n");
+
+        /* Adds initial items to the list */
+        for (i = 0; i < 3; i++) {
+            ListAdd(list, (void*)items[i]);
+            printf("Added \"%s\" to the list.\n", items[i]);
+        }
+
+        /* Prepend, append, and insert operations */
+        ListPrepend(list, (void*)prependItem);
+        printf("Prepended \"%s\" to the list.\n", prependItem);
+
+        ListAppend(list, (void*)appendItem);
+        printf("Appended \"%s\" to the list.\n", appendItem);
+
+        ListInsert(list, (void*)insertItem);
+        printf("Inserted \"%s\" to the list before the current item.\n", insertItem);
+
+        /* List count and contents */
+        printf("List count after additions: %d (Expected: 6)\n", ListCount(list));
+        printListState(list, printString);
+        printf("(Expected contents: \"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\")\n",
+               prependItem, items[0], items[1], insertItem, items[2], appendItem);
+
+        /* Search Tests */
+        printf("Test Case 7: Search tests\n");
+
+        foundItem = ListSearch(list, compareString, (void*)searchValue);
+        if (foundItem) {
+            printf("Found item: \"%s\" (Expected: \"%s\")\n", (const char *)foundItem, searchValue);
+        } else {
+            printf("Item \"%s\" not found. (Expected: \"%s\")\n", searchValue, searchValue);
+        }
+
+        searchValue = "notfound";
+        foundItem = ListSearch(list, compareString, (void*)searchValue);
+        if (foundItem) {
+            printf("Found item: \"%s\" (Expected: Not found)\n", (const char *)foundItem);
+        } else {
+            printf("Item \"%s\" not found. (Expected: Not found)\n", searchValue);
+        }
+
+        /* Removal Tests */
+        ListFirst(list);
+        while (ListCount(list) > 0) {
+            currentCount = ListCount(list);
+            removedItem = ListRemove(list);
+            if (removedItem != NULL) {
+                printf("Removed item: \"%s\"\n", (const char *)removedItem);
+            } else {
+                printf("Error: No item was removed.\n");
+            }
+            printf("List count after removal: %d (Expected: %d)\n", ListCount(list), currentCount - 1);
+        }
+
+    } else {
+        printf("Test Case 7: List creation failed.\n");
+    }
+
+    ListFree(list, NULL);
+    printf("\n");
+}
+
+
+
 
 int main() {
     /* Function calls for tests */
@@ -343,6 +438,7 @@ int main() {
     testListConcatenation();
     testListSearch();
     testErrorHandling();
+    testStringHandling();
     printf("Finished test cases.\n");
     return 0;
 }
