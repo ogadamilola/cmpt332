@@ -7,6 +7,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
 EXE = mytestlist
 LIB = liblist.a
+UBCPTHREADS = /student/cmpt332/pthreads
 
 ifeq ($(OS),Windows_NT)
 all: partA1

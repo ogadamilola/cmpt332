@@ -2,7 +2,8 @@
 # Zach Sousa zss zss473 11302839
 
 ***** Introduction *****
-        Part A aims to write a Windows program that creates multiple threads 
+
+Part A aims to write a Windows program that creates multiple threads 
 that each perform the same function in parallel until a deadline without 
 synchronization between the processes/threads.
 
@@ -15,6 +16,7 @@ in parallel.
 
 ***** Design decisions and changes made *****
 
+Part A1:
 Thread Control Without Synchronization: 
 We removed the use of WaitForMultipleObjects to avoid explicit synchronization 
 since apparently we forgot how to read. Instead, the threads run independently, 
@@ -37,7 +39,35 @@ CreateThread() for thread creation.
 Sleep() for making the main thread wait for the deadline.
 GetCurrentThreadId() to identify each thread during execution.
 
+
+PartA2:
+
+
+
+PartA3:
+Removal of keepRunning:
+The original design used a global boolean variable, keepRunning, to signal when
+threads should stop executing. However, this was replaced with pthread_cancel() 
+to cancel threads after the deadline. Each thread checks for cancellation 
+points explicitly using pthread_testcancel() to ensure proper termination 
+without synchronization.
+
+Thread Termination with pthread_cancel():
+Instead of relying on keepRunning, we now use pthread_cancel() to stop threads
+after the deadline. Each thread is canceled by the main thread once the 
+deadline is reached. This ensures that threads are stopped in a controlled 
+manner, and any unfinished threads are appropriately terminated by the parent 
+thread.
+
+Use of pthread_detach():
+Threads are now detached using pthread_detach() immediately after being 
+created. This ensures that threads do not need to be joined by the parent 
+thread and can exit cleanly when finished or canceled. This change eliminates 
+the need for explicit synchronization while handling thread lifecycle.
+
+
 ***** Code Structure *****
+
 The main function creates M child threads and then sleeps until the specified
 deadline.
 Each child thread executes the Square() function in parallel, calculating 

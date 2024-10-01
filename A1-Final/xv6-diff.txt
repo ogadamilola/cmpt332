@@ -1,0 +1,94 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+diff -r xv6-A1/kernel/defs.h /student/ola746/CMPT332/cmpt332-2024-group70/xv6/kernel/defs.h
+137c137
+< int            argint(int, int*);
+---
+> void            argint(int, int*);
+diff -r xv6-A1/kernel/proc.c /student/ola746/CMPT332/cmpt332-2024-group70/xv6/kernel/proc.c
+313,315d312
+<   /* Copy trace mask from parent to child. */
+<   np->trace_mask = p->trace_mask;
+< 
+diff -r xv6-A1/kernel/proc.h /student/ola746/CMPT332/cmpt332-2024-group70/xv6/kernel/proc.h
+94d93
+<   int trace_mask;
+diff -r xv6-A1/kernel/syscall.c /student/ola746/CMPT332/cmpt332-2024-group70/xv6/kernel/syscall.c
+56c56,57
+< int argint(int n, int *ip)
+---
+> void
+> argint(int n, int *ip)
+59d59
+<   return 0;
+105,107d104
+< /* A1-Trace */
+< extern uint64 sys_trace(void);
+< 
+132,158d128
+< /* A1 sys_trace */
+< [SYS_trace]   sys_trace,
+< };
+< 
+< static char* syscallNames[] = {
+< 	[SYS_fork] = "sys_fork",
+< 	[SYS_exit] = "sys_exit",
+< 	[SYS_wait] = "sys_wait",
+< 	[SYS_pipe] = "sys_pipe",
+< 	[SYS_read] = "sys_read",
+< 	[SYS_kill] = "sys_kill",
+< 	[SYS_exec] = "sys_exec",
+< 	[SYS_fstat] = "sys_fstat",
+< 	[SYS_chdir] = "sys_chdir",
+< 	[SYS_dup] = "sys_dup",
+< 	[SYS_getpid] = "sys_getpid",
+< 	[SYS_sbrk] = "sys_sbrk",
+< 	[SYS_sleep] = "sys_sleep",
+< 	[SYS_uptime] = "sys_uptime",
+< 	[SYS_open] = "sys_open",
+< 	[SYS_write] = "sys_write",
+< 	[SYS_mknod] = "sys_mknod",
+< 	[SYS_unlink] = "sys_unlink",
+< 	[SYS_link] = "sys_link",
+< 	[SYS_mkdir] = "sys_mkdir",
+< 	[SYS_close] = "sys_close",
+< 	[SYS_trace] = "sys_trace",
+161d130
+< 
+173,178d141
+< 
+<     /* Check if the trace mask for the system call is set */
+<     if(p->trace_mask & (1 << num)){
+< 	    printf("%d: syscall %s -> %ld\n", p->pid, syscallNames[num], \
+< 			    p->trapframe->a0);
+<     }
+diff -r xv6-A1/kernel/syscall.h /student/ola746/CMPT332/cmpt332-2024-group70/xv6/kernel/syscall.h
+23d22
+< #define SYS_trace  22
+diff -r xv6-A1/kernel/sysproc.c /student/ola746/CMPT332/cmpt332-2024-group70/xv6/kernel/sysproc.c
+8d7
+< #include "syscall.h"
+94,102d92
+< }
+< 
+< uint64 sys_trace(void){
+<     int mask;
+<     if(argint(0, &mask) < 0){
+<     	return -1;
+<     }
+<     myproc()->trace_mask = mask;
+<     return 0;
+diff -r xv6-A1/Makefile /student/ola746/CMPT332/cmpt332-2024-group70/xv6/Makefile
+135d134
+< 	$U/_pingpong\
+139d137
+< 	$U/_trace\
+Only in xv6-A1/user: pingpong.c
+Only in xv6-A1/user: trace.c
+diff -r xv6-A1/user/user.h /student/ola746/CMPT332/cmpt332-2024-group70/xv6/user/user.h
+25d24
+< int trace(int mask);
+diff -r xv6-A1/user/usys.pl /student/ola746/CMPT332/cmpt332-2024-group70/xv6/user/usys.pl
+39d38
+< entry("trace");
