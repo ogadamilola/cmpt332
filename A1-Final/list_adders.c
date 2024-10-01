@@ -38,15 +38,6 @@ LIST *ListCreate() {
     }
 }
 
-int ListCount(LIST* list){
-	/* Checks if null else returns count */
-	if (list == NULL){
-	    printf("Error in procedure \"ListCount\", null list acquired. \n"); 
-	} else {
-		return list->count;
-	}
-	return 0;
-}
 
 int ListAdd(LIST* list, void* item) {
 	NODE *new_node;

@@ -5,6 +5,16 @@
 #include <stdlib.h>
 #include <list.h>
 
+int ListCount(LIST* list){
+    /* Checks if null else returns count */
+    if (list == NULL){
+        printf("Error in procedure \"ListCount\", null list acquired. \n");
+    } else {
+        return list->count;
+    }
+    return 0;
+}
+
 void *ListFirst(LIST* list) {
     if (list == NULL) {
         printf("Error: \"ListFirst\", null list acquired.\n");
