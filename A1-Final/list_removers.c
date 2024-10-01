@@ -22,20 +22,24 @@ void *ListRemove(LIST* list) {
 	nodeToRemove = list->current;
 	itemToReturn = list->current->item;
 
+	/* Adjusting previous pointer of deleted node */
 	if (nodeToRemove->prev != NULL) {
 		nodeToRemove->prev->next = nodeToRemove->next;
 	} else {
 		list->head = nodeToRemove->next;
 	}
 
+	/* Adjusting next pointer of deleted node */
 	if (nodeToRemove->next != NULL) {
 		nodeToRemove->next->prev = nodeToRemove->prev;
 	} else {
 		list->tail = nodeToRemove->prev;
 	}
 
+	/* Setting new current node */
 	list->current = nodeToRemove->next;
 
+	/* Decrementing count */
     list->count--;
 
 	return itemToReturn;
@@ -52,16 +56,15 @@ void ListFree(LIST *list, void (*itemFree)(void *)) {
 
 	current = list->head;
 
-	/* Traverse and free each node */
+	/* Frees each node */
 	while (current != NULL) {
 		next = current->next;
 
-		/* Free the item using the provided function if it's not NULL */
+		/* Frees the item */
 		if (current->item && itemFree) {
 			(*itemFree)(current->item);
 		}
 
-		/* Safely move to the next node */
 		current = next;
 	}
 
@@ -90,17 +93,19 @@ void *ListTrim(LIST* list) {
 	itemToReturn = list->tail->item;
 	nodeToRemove = list->tail;
 
-
+	/* If list has one element sets params to null */
 	if (list->count == 1) {
 		list->head = NULL;
 		list->tail = NULL;
 		list->current = NULL;
+	/* Else adjusts pointers as usual */
 	} else {
 		list->tail = nodeToRemove->prev;
 		list->tail->next = NULL;
 		list->current = list->tail;
 	}
 
+	/* Decrementing count */
 	list->count--;
 
     return itemToReturn;
