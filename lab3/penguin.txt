@@ -1,18 +1,68 @@
+Zach Sousa
+Zss473
+11302839
+
 Script started on 2024-10-01 18:35:59+00:00 [TERM="linux" TTY="/dev/tty1" COLUMNS="100" LINES="37"]
 zss473@zss473vm:~$ apt-get [K[K[K[K[K install build-essential
 [1;31mE: [0mCould not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)[0m
 [1;31mE: [0mUnable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?[0m
-zss473@zss473vm:~$ apt install build-essential[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[17Ppython3 -Vapt install build-essential[1@s[1@u[1@d[1@o[1@ 
+zss473@zss473vm:~$ apt install build-essential
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[17Ppython3 -Vapt install build-essential          [1@s[1@u[1@d[1@o[1@ 
 [sudo] password for zss473: 
-Reading package lists... 0%Reading package lists... 100%Reading package lists... Done
-Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree       
-Reading state information... 0%Reading state information... 0%Reading state information... Done
+
+Reading package lists... 0%
+
+Reading package lists... 100%
+
+Reading package lists... Done
+
+
+Building dependency tree... 0%
+
+Building dependency tree... 0%
+
+Building dependency tree... 50%
+
+Building dependency tree... 50%
+
+Building dependency tree       
+
+
+Reading state information... 0%
+
+Reading state information... 0%
+
+Reading state information... Done
+
 build-essential is already the newest version (12.8ubuntu1.1).
 0 upgraded, 0 newly installed, 0 to remove and 67 not upgraded.
-zss473@zss473vm:~$ sudo apt install build-essential fakeroot ncurses-dev libssl-dev ccache bison fle x
-Reading package lists... 0%Reading package lists... 100%Reading package lists... Done
-Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree       
-Reading state information... 0%Reading state information... 0%Reading state information... Done
+zss473@zss473vm:~$ sudo apt install build-essential fakeroot ncurses-dev libssl-dev ccache bison fle 
+x
+
+Reading package lists... 0%
+
+Reading package lists... 100%
+
+Reading package lists... Done
+
+
+Building dependency tree... 0%
+
+Building dependency tree... 0%
+
+Building dependency tree... 50%
+
+Building dependency tree... 50%
+
+Building dependency tree       
+
+
+Reading state information... 0%
+
+Reading state information... 0%
+
+Reading state information... Done
+
 Note, selecting 'libncurses-dev' instead of 'ncurses-dev'
 build-essential is already the newest version (12.8ubuntu1.1).
 The following additional packages will be installed:
@@ -25,18 +75,82 @@ The following NEW packages will be installed:
 Need to get 3,114 kB of archives.
 After this operation, 14.3 MB of additional disk space will be used.
 Do you want to continue? [Y/n] y
-[33m0% [Working][0m            Get:1 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 flex amd64 2.6.4-6.2 [317 kB]
-[33m0% [1 flex 14.2 kB/317 kB 4%][0m[33m                             11% [Working][0m             Get:2 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 bison amd64 2:3.5.1+dfsg-1 [657 kB]
-[33m11% [2 bison 10.5 kB/657 kB 2%][0m[33m                               30% [Waiting for headers][0m                         Get:3 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 ccache amd64 3.7.7-1 [121 kB]
-[33m31% [3 ccache 28.7 kB/121 kB 24%][0m[33m                                 36% [Waiting for headers][0m                         Get:4 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 libfakeroot amd64 1.24-1 [25.7 kB]
-[33m36% [4 libfakeroot 19.0 kB/25.7 kB 74%][0m[33m                                       39% [Waiting for headers][0m                         Get:5 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 fakeroot amd64 1.24-1 [62.6 kB]
-[33m40% [5 fakeroot 58.5 kB/62.6 kB 93%][0m[33m                                    43% [Waiting for headers][0m                         Get:6 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 libfl-dev amd64 2.6.4-6.2 [6,316 B]
-[33m43% [6 libfl-dev 6,316 B/6,316 B 100%][0m[33m                                      46% [Waiting for headers][0m                         Get:7 http://ca.archive.ubuntu.com/ubuntu focal-updates/main amd64 libncurses-dev amd64 6.2-0ubuntu2.1 [340 kB]
-[33m46% [7 libncurses-dev 27.2 kB/340 kB 8%][0m[33m                                        57% [Waiting for headers][0m                         Get:8 http://ca.archive.ubuntu.com/ubuntu focal-updates/main amd64 libssl-dev amd64 1.1.1f-1ubuntu2.23 [1,586 kB]
-[33m57% [8 libssl-dev 0 B/1,586 kB 0%][0m[33m                                  100% [Working][0m              Fetched 3,114 kB in 1s (3,921 kB/s)
+[33m
+0% [Working][0m
+            
+Get:1 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 flex amd64 2.6.4-6.2 [317 kB]
+[33m
+0% [1 flex 14.2 kB/317 kB 4%][0m[33m
+                             
+11% [Working][0m
+             
+Get:2 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 bison amd64 2:3.5.1+dfsg-1 [657 kB]
+[33m
+11% [2 bison 10.5 kB/657 kB 2%][0m[33m
+                               
+30% [Waiting for headers][0m
+                         
+Get:3 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 ccache amd64 3.7.7-1 [121 kB]
+[33m
+31% [3 ccache 28.7 kB/121 kB 24%][0m[33m
+                                 
+36% [Waiting for headers][0m
+                         
+Get:4 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 libfakeroot amd64 1.24-1 [25.7 kB]
+[33m
+36% [4 libfakeroot 19.0 kB/25.7 kB 74%][0m[33m
+                                       
+39% [Waiting for headers][0m
+                         
+Get:5 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 fakeroot amd64 1.24-1 [62.6 kB]
+[33m
+40% [5 fakeroot 58.5 kB/62.6 kB 93%][0m[33m
+                                    
+43% [Waiting for headers][0m
+                         
+Get:6 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 libfl-dev amd64 2.6.4-6.2 [6,316 B]
+[33m
+43% [6 libfl-dev 6,316 B/6,316 B 100%][0m[33m
+                                      
+46% [Waiting for headers][0m
+                         
+Get:7 http://ca.archive.ubuntu.com/ubuntu focal-updates/main amd64 libncurses-dev amd64 6.2-0ubuntu2.1 [340 kB]
+[33m
+46% [7 libncurses-dev 27.2 kB/340 kB 8%][0m[33m
+                                        
+57% [Waiting for headers][0m
+                         
+Get:8 http://ca.archive.ubuntu.com/ubuntu focal-updates/main amd64 libssl-dev amd64 1.1.1f-1ubuntu2.23 [1,586 kB]
+[33m
+57% [8 libssl-dev 0 B/1,586 kB 0%][0m[33m
+                                  
+100% [Working][0m
+              
+Fetched 3,114 kB in 1s (3,921 kB/s)
 
 7[0;36r8[1ASelecting previously unselected package flex.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 115760 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 115760 files and directories currently installed.)
 Preparing to unpack .../0-flex_2.6.4-6.2_amd64.deb ...
 7[37;0f[42m[30mProgress: [  0%][49m[39m [..............................................................................] 87[37;0f[42m[30mProgress: [  3%][49m[39m [##............................................................................] 8Unpacking flex (2.6.4-6.2) ...
 7[37;0f[42m[30mProgress: [  6%][49m[39m [####..........................................................................] 8Selecting previously unselected package bison.
@@ -83,13 +197,22 @@ HTTP request sent, awaiting response... 200 OK
 Length: 126545380 (121M) [application/x-xz]
 Saving to: ‘linux-5.15.133.tar.xz’
 
-linux-5.15.133.tar.xz      0%[                                   ]       0  --.-KB/s               linux-5.15.133.tar.xz      5%[>                                  ]   6.36M  31.8MB/s               linux-5.15.133.tar.xz     22%[======>                            ]  26.57M  66.4MB/s               linux-5.15.133.tar.xz     39%[============>                      ]  47.21M  78.6MB/s               linux-5.15.133.tar.xz     56%[==================>                ]  68.47M  85.6MB/s               linux-5.15.133.tar.xz     71%[========================>          ]  86.55M  86.5MB/s               linux-5.15.133.tar.xz     84%[============================>      ] 102.18M  85.1MB/s               linux-5.15.133.tar.xz     96%[================================>  ] 116.86M  83.4MB/s               linux-5.15.133.tar.xz    100%[==================================>] 120.68M  83.5MB/s    in 1.4s    
+
+linux-5.15.133.tar.xz      0%[                                   ]       0  --.-KB/s               
+linux-5.15.133.tar.xz      5%[>                                  ]   6.36M  31.8MB/s               
+linux-5.15.133.tar.xz     22%[======>                            ]  26.57M  66.4MB/s               
+linux-5.15.133.tar.xz     39%[============>                      ]  47.21M  78.6MB/s               
+linux-5.15.133.tar.xz     56%[==================>                ]  68.47M  85.6MB/s               
+linux-5.15.133.tar.xz     71%[========================>          ]  86.55M  86.5MB/s               
+linux-5.15.133.tar.xz     84%[============================>      ] 102.18M  85.1MB/s               
+linux-5.15.133.tar.xz     96%[================================>  ] 116.86M  83.4MB/s               
+linux-5.15.133.tar.xz    100%[==================================>] 120.68M  83.5MB/s    in 1.4s    
 
 2024-10-01 18:40:49 (83.5 MB/s) - ‘linux-5.15.133.tar.xz’ saved [126545380/126545380]
 
 zss473@zss473vm:~$ ls
 [0m[01;34mcpython[0m  [01;31mlinux-5.15.133.tar.xz[0m  penguin.txt  python.txt  test.txt  vm-verification.txt
-zss473@zss473vm:~$ cd linnux-5[K[K[K[K[Kux-5.15.133.tar.xz
+zss473@zss473vm:~$ cd lin nux -5[K[K[K[K[Kux-5.15.133.tar.xz
 bash: cd: linux-5.15.133.tar.xz: Not a directory
 zss473@zss473vm:~$ ls
 [0m[01;34mcpython[0m  [01;31mlinux-5.15.133.tar.xz[0m  penguin.txt  python.txt  test.txt  vm-verification.txt
@@ -97,20 +220,31 @@ zss473@zss473vm:~$ cd /usr/src/linux-source-5.15.133
 bash: cd: /usr/src/linux-source-5.15.133: No such file or directory
 zss473@zss473vm:~$ cd /usr/src/linux-source-5.15.133
 bash: cd: /usr/src/linux-source-5.15.133: No such file or directory
-zss473@zss473vm:~$ cd /usr/src/linux-source-5.15.133[C[C[1P /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cp /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cl /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ci /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cn /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cu /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cx /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C- /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C5 /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C. /usr/src/linux-source-5.15.1331 /usr/src/linux-source-5.15.1335 /usr/src/linux-source-5.15.133. /usr/src/linux-source-5.15.1331 /usr/src/linux-source-5.15.1333 /usr/src/linux-source-5.15.1333 /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kls
+zss473@zss473vm:~$ cd /usr/src/linux-source-5.15.133     [C[C[1P /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cp /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cl /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ci /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cn /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cu /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cx /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C- /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C5 /usr/src/linux-source-5.15.133
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C. /usr/src/linux-source-5.15.1331 /usr/src/linux-source-5.15.1335 /usr/src/linux-source-5.15.133. /usr/src/linux-source-5.15.1331 /usr/src/linux-source-5.15.1333 /usr/src/linux-source-5.15.1333 /usr/src/linux-source-5.15.133[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K  ls
 [0m[01;34mcpython[0m  [01;31mlinux-5.15.133.tar.xz[0m  penguin.txt  python.txt  test.txt  vm-verification.txt
 zss473@zss473vm:~$ pwd
 /home/zss473
-zss473@zss473vm:~$ ls\[K[K[Kclear; ls
+zss473@zss473vm:~$ ls\[K[K[K clear; ls
 [H[J[3J[0m[01;34mcpython[0m  [01;31mlinux-5.15.133.tar.xz[0m  penguin.txt  python.txt  test.txt  vm-verification.txt
 zss473@zss473vm:~$ ls /usr/src/
 [0m[01;34mlinux-headers-5.4.0-195[0m          [01;34mlinux-headers-5.4.0-196[0m
 [01;34mlinux-headers-5.4.0-195-generic[0m  [01;34mlinux-headers-5.4.0-196-generic[0m
-zss473@zss473vm:~$ cp ./linux-5.15.133.tar.xz /usr/src/linux-headers-5.4.0-19[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kr.xz /usr/src/
+zss473@zss473vm:~$ cp ./linux-5.15.133.tar.xz /usr/src/ linux-headers-5.4.0-19[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kr.xz /usr/src/
 cp: cannot create regular file '/usr/src/linux-5.15.133.tar.xz': Permission denied
-zss473@zss473vm:~$ cp ./linux-5.15.133.tar.xz /usr/src/[1@s[1@u[1@d[1@o[1@ 
-zss473@zss473vm:~$ sudo cp ./linux-5.15.133.tar.xz /usr/src/[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Kcd /usr/src/
-zss473@zss473vm:/usr/src$ tar -xvfz linux-5.15.133.tar.xz[C[C[C[C[C[C[C[C[C[1@s[1@u[1@d[1@o[1@ [C[C[C[C[C[C[C[C[C[1P linux-5.15.133.tar.xz
+zss473@zss473vm:~$ cp ./linux-5.15.133.tar.xz /usr/src/                                   [1@s[1@u[1@d[1@o[1@ 
+zss473@zss473vm:~$ sudo cp ./linux-5.15.133.tar.xz /usr/src/[C
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Kcd /usr/src/
+zss473@zss473vm:/usr/src$ tar -xvfz lin ux          -5.15.133.tar.xz              [C[C[C[C[C[C[C[C[C [1@s[1@u[1@d[1@o[1@ [C[C[C[C[C[C[C[C[C[1P linux-5.15.133.tar.xz
 linux-5.15.133/
 linux-5.15.133/.clang-format
 linux-5.15.133/.cocciconfig
@@ -78650,10 +78784,10 @@ linux-5.15.133/virt/lib/Makefile
 linux-5.15.133/virt/lib/irqbypass.c
 zss473@zss473vm:/usr/src$ sud[Kdo defconfigmdefconfigadefconfigkdefconfigedefconfig defconfig
 make: *** No rule to make target 'defconfig'.  Stop.
-zss473@zss473vm:/usr/src$ vim [K[K[K[Knano Makefile[K[K[K[K[K[K[K[K[K[K[K[K[Kls
+zss473@zss473vm:/usr/src$ vim [K[K[K[Knano Makefile[K[K[K[K[K[K[K[K[K[K[K[K[K                                ls
 [0m[01;34mlinux-5.15.133[0m         [01;34mlinux-headers-5.4.0-195[0m          [01;34mlinux-headers-5.4.0-196[0m
 [01;31mlinux-5.15.133.tar.xz[0m  [01;34mlinux-headers-5.4.0-195-generic[0m  [01;34mlinux-headers-5.4.0-196-generic[0m
-zss473@zss473vm:/usr/src$ cd linux-5.15.133/[K
+zss473@zss473vm:/usr/src$ cd linu x-5.15.133/[K
 zss473@zss473vm:/usr/src/linux-5.15.133$ def make defconfig[C[C[C[1P[1P[1P[1@s[1@u[1@d[1@o
   HOSTCC  scripts/basic/fixdep
   HOSTCC  scripts/kconfig/conf.o
@@ -78860,7 +78994,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ du[K[Ksudo make menuconfig
 [15G[0;10;1m[37m[44m[*] 64-[33m[44mb[37m[44mit kernel[10;16H[m[39;49m[37m[40m[32;15H[34;23H[10;16H[30m[47m[*] 64-[0;10;1m[34m[47mb[0;10m[30m[47mit kernel[10;23H[m[39;49m[37m[40m[11;15H[0;10;1m[37m[44m    [33m[44mP[37m[44mrocessor type and features  --->[11;16H[m[39;49m[37m[40m[32;15H[34;23H[11;16H[30m[47m    [0;10;1m[34m[47mP[0;10m[30m[47mrocessor type and features  --->[11;20H[m[39;49m[37m[40m
 [15G[0;10;1m[37m[44m[*] M[33m[44mi[37m[44mtigations for speculative execution vulnerabilities  --->[12;16H[m[39;49m[37m[40m[32;15H[34;23H[12;16H[30m[47m[*] M[0;10;1m[34m[47mi[0;10m[30m[47mtigations for speculative execution vulnerabilities  --->[12;21H[m[39;49m[37m[40m[11;15H[0;10;1m[37m[44m    [33m[44mP[37m[44mrocessor type and features  --->[11;16H[m[39;49m[37m[40m[32;15H[34;23H[11;16H[30m[47m    [0;10;1m[34m[47mP[0;10m[30m[47mrocessor type and features  --->[11;20H[m[39;49m[37m[40m[10;15H[0;10;1m[37m[44m[*] 64-[33m[44mb[37m[44mit kernel[10;16H[m[39;49m[37m[40m[32;15H[34;23H[10;16H[30m[47m[*] 64-[0;10;1m[34m[47mb[0;10m[30m[47mit kernel[10;23H[m[39;49m[37m[40m[9;15H[0;10;1m[37m[44m    [33m[44mG[37m[44meneral setup  --->[9;16H[m[39;49m[37m[40m[32;15H[34;23H[9;16H[30m[47m    [0;10;1m[34m[47mG[0;10m[30m[47meneral setup  --->[9;20H[m[39;49m[37m[40m
 [15G[0;10;1m[37m[44m[*] 64-[33m[44mb[37m[44mit kernel[10;16H[m[39;49m[37m[40m[32;15H[34;23H[10;16H[30m[47m[*] 64-[0;10;1m[34m[47mb[0;10m[30m[47mit kernel[10;23H[m[39;49m[37m[40m[9;15H[0;10;1m[37m[44m    [33m[44mG[37m[44meneral setup  --->[9;16H[m[39;49m[37m[40m[32;15H[34;23H[9;16H[30m[47m    [0;10;1m[34m[47mG[0;10m[30m[47meneral setup  --->[9;20H[m[39;49m[37m[40m[15G[0;10;1m[37m[44m    [33m[44mG[37m[44meneral setup  --->[9;16H[m[39;49m[37m[40m[32;15H[34;23H[9;16H[30m[47m    [0;10;1m[34m[47mG[0;10m[30m[47meneral setup  --->[9;20H[m[39;49m[37m[40m
-[15G[0;10;1m[37m[44m[*] 64-[33m[44mb[37m[44mit kernel[10;16H[m[39;49m[37m[40m[32;15H[34;23H[10;16H[30m[47m[*] 64-[0;10;1m[34m[47mb[0;10m[30m[47mit kernel[10;23H[m[39;49m[37m[40m[9;15H[0;10;1m[37m[44m    [33m[44mG[37m[44meneral setup  --->[9;16H[m[39;49m[37m[40m[32;15H[34;23H[9;16H[25d[0;10;1m[36m[44m[J[3d[K
+[15G[0;10;1m[37m[44m[*] 64-[33m[44mb[37m[44mit kernel[10;16H[m[39;49m[37m[40m[32;15H[34;23H[10;16H[30m[47m[*] 64-[0;10;1m[34m[47mb[0;10m[30m[47mit kernel[10;23H[m[39;49m[37m[40m[9;15H[0;10;1m[37m[44m    [33m[44mG[37m[44meneral setup  --->[9;16H[m[39;49m[37m[40m[32;15H[34;23H[9;16H
+[25d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -78991,7 +79126,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ du[K[Ksudo make menuconfig
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m [0;10m[30m[47mm[0;10;1m[37m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10m[30m[47m [0;10m[30m[47mx[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m[93X[97G[0;10m[30m[47mx[m[39;49m[37m[40m
-[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[9;16H[25d[0;10;1m[36m[44m[J[3d[K
+[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[9;16H
+[25d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -79130,7 +79266,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ du[K[Ksudo make menuconfig
 [15G[0;10;1m[37m[44m    [33m[44mB[37m[44minary Emulations  --->[15;16H[m[39;49m[37m[40m[32;15H[34;23H[15;16H[30m[47m    [0;10;1m[34m[47mB[0;10m[30m[47minary Emulations  --->[15;20H[m[39;49m[37m[40m
 [15G[0;10;1m[37m[44m[*] [33m[44mV[37m[44mirtualization  --->[16;16H[m[39;49m[37m[40m[32;15H[34;23H[16;16H[30m[47m[*] [0;10;1m[34m[47mV[0;10m[30m[47mirtualization  --->[16;20H[m[39;49m[37m[40m
 [15G[0;10;1m[37m[44m    [33m[44mG[37m[44meneral architecture-dependent options  --->[17;16H[m[39;49m[37m[40m[32;15H[34;23H[17;16H[30m[47m    [0;10;1m[34m[47mG[0;10m[30m[47meneral architecture-dependent options  --->[17;20H[m[39;49m[37m[40m
-[15G[0;10;1m[37m[44m[*] [33m[44mE[37m[44mnable loadable module support  --->[18;16H[m[39;49m[37m[40m[32;15H[34;23H[18;16H[25d[0;10;1m[36m[44m[J[3d[K
+[15G[0;10;1m[37m[44m[*] [33m[44mE[37m[44mnable loadable module support  --->[18;16H[m[39;49m[37m[40m[32;15H[34;23H[18;16H
+[25d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -79261,7 +79398,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ du[K[Ksudo make menuconfig
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m [0;10m[30m[47mm[0;10;1m[37m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10m[30m[47m [0;10m[30m[47mx[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m[93X[97G[0;10m[30m[47mx[m[39;49m[37m[40m
-[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[18;16H[25d[0;10;1m[36m[44m[J[3d[K
+[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[18;16H
+[25d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -79392,7 +79530,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ du[K[Ksudo make menuconfig
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m [0;10m[30m[47mm[0;10;1m[37m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10m[30m[47m [0;10m[30m[47mx[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m[93X[97G[0;10m[30m[47mx[m[39;49m[37m[40m
-[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[18;16H[25d[0;10;1m[36m[44m[J[3d[K
+[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[18;16H
+[25d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -80993,7 +81132,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ du[K[Ksudo make menuconfig
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m[93X[97G[0;10m[30m[47mx[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[27;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[27;16H[H
 
-[0;10;1m[36m[44m[J[H[m[39;49m[37m[40m[39;49m[37d[K[37;1H
+[0;10;1m[36m[44m[J[H[m[39;49m[37m[40m[39;49m[37d[K[37;1H
+
 
 *** End of the configuration.
 *** Execute 'make' to start the build or try 'make help'.
@@ -81101,7 +81241,7 @@ make: *** Waiting for unfinished jobs....
   CC      arch/x86/kernel/asm-offsets.s
   UPD     include/generated/asm-offsets.h
   CALL    scripts/checksyscalls.sh
-zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make -j$(nproc)menuconfiglocalyesconfig[5Pdefconfig[2Pcd linux-5.15.133ls[Ksudo make defconfigtar -xvf linux-5.15.133.tar.xz[23Pcd /usr/src/[29@sudo cp ./linux-5.15.133.tar.xz[C[C[C[C[C[C[C[C[C[C[5P[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[24Pls[C[C[C[C[C[C[C[C[C[C[3Pclear; ls[6Ppwd[1Plscd /usr/src/linux-source-5.15.133ls[Kpwdclear; lsls /usr/src/[24@cp ./linux-5.15.133.tar.xz[C[C[C[C[C[C[C[C[C[C[5@sudo [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccd /usr/src/[Ksudo tar -xvf linux-5.15.133.tar.xz[16Pmake defconfigls[Kcd linux-5.15.133sudo make defconfiglocalyesconfig[4Pmenuconfig-j$(nproc)[Ksudo make modules_instra[K[Kall [K
+zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make -j$(nproc)menuconfiglocalyesconfig[5Pdefconfig[2Pcd linux-5.15.133ls[Ksudo make defconfigtar -xvf linux-5.15.133.tar.xz[23Pcd /usr/src/[29@sudo cp ./linux-5.15.133.tar.xz[C[C[C[C[C[C[C[C[C[C[5P[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[24Pls[C[C[C[C[C[C[C[C[C[C[3Pclear; ls[6Ppwd[1Plscd /usr/src/linux-source-5.15.133ls[Kpwdclear; lsls /usr/src/[24@cp ./linux-5.15.133.tar.xz[C[C[C[C[C[C[C[C[C[C[5@sudo [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccd /usr/src/[Ksudo tar -xvf linux-5.15.133.tar.xz[16Pmake defconfigls[Kcd linux-5.15.133sudo make defconfiglocalyesconfig[4Pmenuconfig-j$(nproc)[K  sudo make modules_instra[K[Kall [K
 sed: can't read modules.order: No such file or directory
 make: *** [Makefile:1544: __modinst_pre] Error 2
 zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make modules_install[5P-j$(nproc)
@@ -87199,7 +87339,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make -j$(nproc)modules_i
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m [0;10m[30m[47mm[0;10;1m[37m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10m[30m[47m [0;10m[30m[47mx[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m[93X[97G[0;10m[30m[47mx[m[39;49m[37m[40m
-[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[27;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[27;16H[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[27;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[27;16H[23d[0;10;1m[36m[44m[J[3d[K
+[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[27;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[27;16H[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[27;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[27;16H
+[23d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -87211,7 +87352,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make -j$(nproc)modules_i
 [K
 [K
 [K
-[K[16;20H[1K [0;10;1m[37m[47mlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mk[0;10;1m[36m[44m[K[17;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  Do you wish to save your new configuration?[17;79H [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[18;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  (Press <ESC><ESC> to continue kernel configuration.)    [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[19;20H[1K [0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[0;10;1m[30m[40m  [36m[44m[K[20;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m[19X[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;79H[30m[47m [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[21;20H[1K [0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10;1m[30m[40m  [36m[44m[K[22;22H[1K [30m[40m[58X[22;81H  [36m[44m[K[20;42H[m[39;49m[37m[40m[H[39;49m[37d[K[37;1Hconfiguration written to .config
+[K[16;20H[1K [0;10;1m[37m[47mlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mk[0;10;1m[36m[44m[K[17;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  Do you wish to save your new configuration?[17;79H [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[18;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  (Press <ESC><ESC> to continue kernel configuration.)    [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[19;20H[1K [0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[0;10;1m[30m[40m  [36m[44m[K[20;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m[19X[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;79H[30m[47m [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[21;20H[1K [0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10;1m[30m[40m  [36m[44m[K[22;22H[1K [30m[40m[58X[22;81H  [36m[44m[K[20;42H[m[39;49m[37m[40m[H[39;49m[37d[K[37;1H
+configuration written to .config
 
 *** End of the configuration.
 *** Execute 'make' to start the build or try 'make help'.
@@ -91712,7 +91854,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make mn[Kenuconfig
 [3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[24;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[24;16H[30m[47m    [0;10;1m[34m[47mD[0;10m[30m[47mevice Drivers  --->[24;20H[m[39;49m[37m[40m
 [15G[0;10;1m[37m[44m    [33m[44mF[37m[44mile systems  --->[25;16H[m[39;49m[37m[40m[32;15H[34;35H[25;16H[30m[47m    [0;10;1m[34m[47mF[0;10m[30m[47mile systems  --->[25;20H[m[39;49m[37m[40m
 [15G[0;10;1m[37m[44m    [33m[44mS[37m[44mecurity options  --->[26;16H[m[39;49m[37m[40m[32d[34;35H[26;16H[34;34H[30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mH[37m[44melp [37m[44m>[47G[m[39;49m[37m[40m[26;16H[30m[47m    [0;10;1m[34m[47mS[0;10m[30m[47mecurity options  --->[26;20H[m[39;49m[37m[40m
-[15G[0;10;1m[37m[44m-*- [33m[44mC[37m[44mryptographic API  --->[27;16H[m[39;49m[37m[40m[32d[34;47H[27;16H[34;34H[0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[34;35H[m[39;49m[37m[40m[27;16H[30m[47m-*- [0;10;1m[34m[47mC[0;10m[30m[47mryptographic API  --->[27;20H[m[39;49m[37m[40m[26;15H[0;10;1m[37m[44m    [33m[44mS[37m[44mecurity options  --->[26;16H[m[39;49m[37m[40m[32d[34;35H[26;16H[30m[47m    [0;10;1m[34m[47mS[0;10m[30m[47mecurity options  --->[26;20H[m[39;49m[37m[40m[25;15H[0;10;1m[37m[44m    [33m[44mF[37m[44mile systems  --->[25;16H[m[39;49m[37m[40m[32;15H[34;35H[25;16H[30m[47m    [0;10;1m[34m[47mF[0;10m[30m[47mile systems  --->[25;20H[m[39;49m[37m[40m[24;15H[0;10;1m[37m[44m    [33m[44mD[37m[44mevice Drivers  --->[24;16H[m[39;49m[37m[40m[32;15H[34;35H[24;16H[30m[47m    [0;10;1m[34m[47mD[0;10m[30m[47mevice Drivers  --->[24;20H[m[39;49m[37m[40m[23;15H[0;10;1m[37m[44m[*] N[33m[44me[37m[44mtworking support  --->[23;16H[m[39;49m[37m[40m[32;15H[34;35H[23;16H[30m[47m[*] N[0;10;1m[34m[47me[0;10m[30m[47mtworking support  --->[23;21H[m[39;49m[37m[40m[22;15H[0;10;1m[37m[44m    M[33m[44me[37m[44mmory Management options  --->[22;16H[m[39;49m[37m[40m[32;15H[34;35H[22;16H[30m[47m    M[0;10;1m[34m[47me[0;10m[30m[47mmory Management options  --->[22;21H[m[39;49m[37m[40m[21;15H[0;10;1m[37m[44m    [33m[44mE[37m[44mxecutable file formats  --->[21;16H[m[39;49m[37m[40m[32;15H[34;35H[21;16H[30m[47m    [0;10;1m[34m[47mE[0;10m[30m[47mxecutable file formats  --->[21;20H[m[39;49m[37m[40m[20;15H[0;10;1m[37m[44m    [33m[44mI[37m[44mO Schedulers  --->[20;16H[m[39;49m[37m[40m[32;15H[34;35H[20;16H[30m[47m    [0;10;1m[34m[47mI[0;10m[30m[47mO Schedulers  --->[20;20H[m[39;49m[37m[40m[19;15H[0;10;1m[37m[44m-*- [33m[44mE[37m[44mnable the block layer  --->[19;16H[m[39;49m[37m[40m[32;15H[34;35H[19;16H[30m[47m-*- [0;10;1m[34m[47mE[0;10m[30m[47mnable the block layer  --->[19;20H[m[39;49m[37m[40m[18;15H[0;10;1m[37m[44m[*] [33m[44mE[37m[44mnable loadable module support  --->[18;16H[m[39;49m[37m[40m[32;15H[34;35H[18;16H[30m[47m[*] [0;10;1m[34m[47mE[0;10m[30m[47mnable loadable module support  --->[18;20H[m[39;49m[37m[40m[17;15H[0;10;1m[37m[44m    [33m[44mG[37m[44meneral architecture-dependent options  --->[17;16H[m[39;49m[37m[40m[32;15H[34;35H[17;16H[30m[47m    [0;10;1m[34m[47mG[0;10m[30m[47meneral architecture-dependent options  --->[17;20H[m[39;49m[37m[40m[16;15H[0;10;1m[37m[44m[*] [33m[44mV[37m[44mirtualization  --->[16;16H[m[39;49m[37m[40m[32;15H[34;35H[16;16H[30m[47m[*] [0;10;1m[34m[47mV[0;10m[30m[47mirtualization  --->[16;20H[m[39;49m[37m[40m[15;15H[0;10;1m[37m[44m    [33m[44mB[37m[44minary Emulations  --->[15;16H[m[39;49m[37m[40m[32;15H[34;35H[15;16H[30m[47m    [0;10;1m[34m[47mB[0;10m[30m[47minary Emulations  --->[15;20H[m[39;49m[37m[40m[14;15H[0;10;1m[37m[44m    [33m[44mB[37m[44mus options (PCI etc.)  --->[14;16H[m[39;49m[37m[40m[32;15H[34;35H[14;16H[30m[47m    [0;10;1m[34m[47mB[0;10m[30m[47mus options (PCI etc.)  --->[14;20H[m[39;49m[37m[40m[13;15H[0;10;1m[37m[44m    [33m[44mP[37m[44mower management and ACPI options  --->[13;16H[m[39;49m[37m[40m[32;15H[34;35H[13;16H[30m[47m    [0;10;1m[34m[47mP[0;10m[30m[47mower management and ACPI options  --->[13;20H[m[39;49m[37m[40m[12;15H[0;10;1m[37m[44m[*] M[33m[44mi[37m[44mtigations for speculative execution vulnerabilities  --->[12;16H[m[39;49m[37m[40m[32;15H[34;35H[12;16H[30m[47m[*] M[0;10;1m[34m[47mi[0;10m[30m[47mtigations for speculative execution vulnerabilities  --->[12;21H[m[39;49m[37m[40m[11;15H[0;10;1m[37m[44m    [33m[44mP[37m[44mrocessor type and features  --->[11;16H[m[39;49m[37m[40m[32;15H[34;35H[11;16H[23d[0;10;1m[36m[44m[J[3d[K
+[15G[0;10;1m[37m[44m-*- [33m[44mC[37m[44mryptographic API  --->[27;16H[m[39;49m[37m[40m[32d[34;47H[27;16H[34;34H[0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[34;35H[m[39;49m[37m[40m[27;16H[30m[47m-*- [0;10;1m[34m[47mC[0;10m[30m[47mryptographic API  --->[27;20H[m[39;49m[37m[40m[26;15H[0;10;1m[37m[44m    [33m[44mS[37m[44mecurity options  --->[26;16H[m[39;49m[37m[40m[32d[34;35H[26;16H[30m[47m    [0;10;1m[34m[47mS[0;10m[30m[47mecurity options  --->[26;20H[m[39;49m[37m[40m[25;15H[0;10;1m[37m[44m    [33m[44mF[37m[44mile systems  --->[25;16H[m[39;49m[37m[40m[32;15H[34;35H[25;16H[30m[47m    [0;10;1m[34m[47mF[0;10m[30m[47mile systems  --->[25;20H[m[39;49m[37m[40m[24;15H[0;10;1m[37m[44m    [33m[44mD[37m[44mevice Drivers  --->[24;16H[m[39;49m[37m[40m[32;15H[34;35H[24;16H[30m[47m    [0;10;1m[34m[47mD[0;10m[30m[47mevice Drivers  --->[24;20H[m[39;49m[37m[40m[23;15H[0;10;1m[37m[44m[*] N[33m[44me[37m[44mtworking support  --->[23;16H[m[39;49m[37m[40m[32;15H[34;35H[23;16H[30m[47m[*] N[0;10;1m[34m[47me[0;10m[30m[47mtworking support  --->[23;21H[m[39;49m[37m[40m[22;15H[0;10;1m[37m[44m    M[33m[44me[37m[44mmory Management options  --->[22;16H[m[39;49m[37m[40m[32;15H[34;35H[22;16H[30m[47m    M[0;10;1m[34m[47me[0;10m[30m[47mmory Management options  --->[22;21H[m[39;49m[37m[40m[21;15H[0;10;1m[37m[44m    [33m[44mE[37m[44mxecutable file formats  --->[21;16H[m[39;49m[37m[40m[32;15H[34;35H[21;16H[30m[47m    [0;10;1m[34m[47mE[0;10m[30m[47mxecutable file formats  --->[21;20H[m[39;49m[37m[40m[20;15H[0;10;1m[37m[44m    [33m[44mI[37m[44mO Schedulers  --->[20;16H[m[39;49m[37m[40m[32;15H[34;35H[20;16H[30m[47m    [0;10;1m[34m[47mI[0;10m[30m[47mO Schedulers  --->[20;20H[m[39;49m[37m[40m[19;15H[0;10;1m[37m[44m-*- [33m[44mE[37m[44mnable the block layer  --->[19;16H[m[39;49m[37m[40m[32;15H[34;35H[19;16H[30m[47m-*- [0;10;1m[34m[47mE[0;10m[30m[47mnable the block layer  --->[19;20H[m[39;49m[37m[40m[18;15H[0;10;1m[37m[44m[*] [33m[44mE[37m[44mnable loadable module support  --->[18;16H[m[39;49m[37m[40m[32;15H[34;35H[18;16H[30m[47m[*] [0;10;1m[34m[47mE[0;10m[30m[47mnable loadable module support  --->[18;20H[m[39;49m[37m[40m[17;15H[0;10;1m[37m[44m    [33m[44mG[37m[44meneral architecture-dependent options  --->[17;16H[m[39;49m[37m[40m[32;15H[34;35H[17;16H[30m[47m    [0;10;1m[34m[47mG[0;10m[30m[47meneral architecture-dependent options  --->[17;20H[m[39;49m[37m[40m[16;15H[0;10;1m[37m[44m[*] [33m[44mV[37m[44mirtualization  --->[16;16H[m[39;49m[37m[40m[32;15H[34;35H[16;16H[30m[47m[*] [0;10;1m[34m[47mV[0;10m[30m[47mirtualization  --->[16;20H[m[39;49m[37m[40m[15;15H[0;10;1m[37m[44m    [33m[44mB[37m[44minary Emulations  --->[15;16H[m[39;49m[37m[40m[32;15H[34;35H[15;16H[30m[47m    [0;10;1m[34m[47mB[0;10m[30m[47minary Emulations  --->[15;20H[m[39;49m[37m[40m[14;15H[0;10;1m[37m[44m    [33m[44mB[37m[44mus options (PCI etc.)  --->[14;16H[m[39;49m[37m[40m[32;15H[34;35H[14;16H[30m[47m    [0;10;1m[34m[47mB[0;10m[30m[47mus options (PCI etc.)  --->[14;20H[m[39;49m[37m[40m[13;15H[0;10;1m[37m[44m    [33m[44mP[37m[44mower management and ACPI options  --->[13;16H[m[39;49m[37m[40m[32;15H[34;35H[13;16H[30m[47m    [0;10;1m[34m[47mP[0;10m[30m[47mower management and ACPI options  --->[13;20H[m[39;49m[37m[40m[12;15H[0;10;1m[37m[44m[*] M[33m[44mi[37m[44mtigations for speculative execution vulnerabilities  --->[12;16H[m[39;49m[37m[40m[32;15H[34;35H[12;16H[30m[47m[*] M[0;10;1m[34m[47mi[0;10m[30m[47mtigations for speculative execution vulnerabilities  --->[12;21H[m[39;49m[37m[40m[11;15H[0;10;1m[37m[44m    [33m[44mP[37m[44mrocessor type and features  --->[11;16H[m[39;49m[37m[40m[32;15H[34;35H[11;16H
+[23d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -91724,7 +91867,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make mn[Kenuconfig
 [K
 [K
 [K
-[K[16;20H[1K [0;10;1m[37m[47mlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mk[0;10;1m[36m[44m[K[17;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  Do you wish to save your new configuration?[17;79H [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[18;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  (Press <ESC><ESC> to continue kernel configuration.)    [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[19;20H[1K [0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[0;10;1m[30m[40m  [36m[44m[K[20;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m[19X[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;79H[30m[47m [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[21;20H[1K [0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10;1m[30m[40m  [36m[44m[K[22;22H[1K [30m[40m[58X[22;81H  [36m[44m[K[20;42H[m[39;49m[37m[40m[30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mY[0;10;1m[30m[47mes [0;10m[30m[47m>[54G[0;10;1m[37m[44m<[37m[44m  [33m[44mN[37m[44mo  [37m[44m>[55G[m[39;49m[37m[40m[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;42H[m[39;49m[37m[40m[H[39;49m[37d[K[37;1Hconfiguration written to .config
+[K[16;20H[1K [0;10;1m[37m[47mlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mk[0;10;1m[36m[44m[K[17;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  Do you wish to save your new configuration?[17;79H [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[18;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  (Press <ESC><ESC> to continue kernel configuration.)    [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[19;20H[1K [0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[0;10;1m[30m[40m  [36m[44m[K[20;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m[19X[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;79H[30m[47m [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[21;20H[1K [0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10;1m[30m[40m  [36m[44m[K[22;22H[1K [30m[40m[58X[22;81H  [36m[44m[K[20;42H[m[39;49m[37m[40m[30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mY[0;10;1m[30m[47mes [0;10m[30m[47m>[54G[0;10;1m[37m[44m<[37m[44m  [33m[44mN[37m[44mo  [37m[44m>[55G[m[39;49m[37m[40m[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;42H[m[39;49m[37m[40m[H[39;49m[37d[K[37;1H
+configuration written to .config
 
 *** End of the configuration.
 *** Execute 'make' to start the build or try 'make help'.
@@ -100539,7 +100683,8 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make menuconfig
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m [0;10m[30m[47mm[0;10;1m[37m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10m[30m[47m [0;10m[30m[47mx[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[m[39;49m[37m[40m
 [3G[0;10m[30m[47m[0;10;1m[37m[47mx[0;10m[30m[47m[93X[97G[0;10m[30m[47mx[m[39;49m[37m[40m
-[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[17;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[17;16H[23d[0;10;1m[36m[44m[J[3d[K
+[3G[0;10m[30m[47m[0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[m[39;49m[37m[40m[32;15H[0;10m[30m[47m[m[39;49m[37m[40m[96G[34;22H[0;10;1m[37m[44m<[33m[44mS[37m[44melect[37m[44m>[0;10m[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mE[0;10;1m[30m[47mxit [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mH[0;10;1m[30m[47melp [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mS[0;10;1m[30m[47mave [0;10m[30m[47m>[30m[47m    [30m[47m<[0;10;1m[30m[47m [0;10m[31m[47mL[0;10;1m[30m[47moad [0;10m[30m[47m>[34;23H[m[39;49m[37m[40m[17;16H[34;22H[30m[47m<[31m[47mS[0;10;1m[30m[47melect[0;10m[30m[47m>[30m[47m    [0;10;1m[37m[44m<[37m[44m [33m[44mE[37m[44mxit [37m[44m>[35G[m[39;49m[37m[40m[17;16H
+[23d[0;10;1m[36m[44m[J[3d[K
 [K
 [K
 [K
@@ -100551,12 +100696,13 @@ zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make menuconfig
 [K
 [K
 [K
-[K[16;20H[1K [0;10;1m[37m[47mlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mk[0;10;1m[36m[44m[K[17;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  Do you wish to save your new configuration?[17;79H [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[18;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  (Press <ESC><ESC> to continue kernel configuration.)    [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[19;20H[1K [0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[0;10;1m[30m[40m  [36m[44m[K[20;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m[19X[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;79H[30m[47m [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[21;20H[1K [0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10;1m[30m[40m  [36m[44m[K[22;22H[1K [30m[40m[58X[22;81H  [36m[44m[K[20;42H[m[39;49m[37m[40m[H[39;49m[37d[K[37;1Hconfiguration written to .config
+[K[16;20H[1K [0;10;1m[37m[47mlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mk[0;10;1m[36m[44m[K[17;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  Do you wish to save your new configuration?[17;79H [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[18;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m  (Press <ESC><ESC> to continue kernel configuration.)    [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[19;20H[1K [0;10;1m[37m[47mtqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq[0;10m[30m[47mu[0;10;1m[30m[40m  [36m[44m[K[20;20H[1K [0;10;1m[37m[47mx[0;10m[30m[47m[19X[20;41H[0;10;1m[37m[44m<[37m[44m [33m[44mY[37m[44mes [37m[44m>[54G[0;10m[30m[47m<[0;10;1m[30m[47m  [0;10m[31m[47mN[0;10;1m[30m[47mo  [0;10m[30m[47m>[20;79H[30m[47m [0;10m[30m[47mx[0;10;1m[30m[40m  [36m[44m[K[21;20H[1K [0;10;1m[37m[47mm[0;10m[30m[47mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj[0;10;1m[30m[40m  [36m[44m[K[22;22H[1K [30m[40m[58X[22;81H  [36m[44m[K[20;42H[m[39;49m[37m[40m[H[39;49m[37d[K[37;1H
+configuration written to .config
 
 *** End of the configuration.
 *** Execute 'make' to start the build or try 'make help'.
 
-zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make menuconfiglocalyesconfig[5Pdefconfig config[1Pconfiglocalyesconfig[4Pmenuconfig[Ksude apt install libdev[K[K[Kelf-dev
+zss473@zss473vm:/usr/src/linux-5.15.133$ sudo make menuconfiglocalyesconfig[5Pdefconfig config[1Pconfiglocalyesconfig[4Pmenuconfig[K  sude apt install libdev[K[K[Kelf-dev
 
 Command 'sude' not found, did you mean:
 
@@ -100566,19 +100712,70 @@ Command 'sude' not found, did you mean:
 Try: sudo apt install <deb name>
 
 zss473@zss473vm:/usr/src/linux-5.15.133$ sude apt install libelf-dev[1P[1@o
-Reading package lists... 0%Reading package lists... 100%Reading package lists... Done
-Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree       
-Reading state information... 0%Reading state information... 0%Reading state information... Done
+
+Reading package lists... 0%
+
+Reading package lists... 100%
+
+Reading package lists... Done
+
+
+Building dependency tree... 0%
+
+Building dependency tree... 0%
+
+Building dependency tree... 50%
+
+Building dependency tree... 50%
+
+Building dependency tree       
+
+
+Reading state information... 0%
+
+Reading state information... 0%
+
+Reading state information... Done
+
 The following NEW packages will be installed:
   libelf-dev
 0 upgraded, 1 newly installed, 0 to remove and 67 not upgraded.
 Need to get 57.1 kB of archives.
 After this operation, 382 kB of additional disk space will be used.
-[33m0% [Working][0m            Get:1 http://ca.archive.ubuntu.com/ubuntu focal-updates/main amd64 libelf-dev amd64 0.176-1.1ubuntu0.1 [57.1 kB]
-[33m20% [1 libelf-dev 14.2 kB/57.1 kB 25%][0m[33m                                      100% [Working][0m              Fetched 57.1 kB in 0s (187 kB/s)
+[33m
+0% [Working][0m
+            
+Get:1 http://ca.archive.ubuntu.com/ubuntu focal-updates/main amd64 libelf-dev amd64 0.176-1.1ubuntu0.1 [57.1 kB]
+[33m
+20% [1 libelf-dev 14.2 kB/57.1 kB 25%][0m[33m
+                                      
+100% [Working][0m
+              
+Fetched 57.1 kB in 0s (187 kB/s)
 
 7[0;36r8[1ASelecting previously unselected package libelf-dev:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 116210 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 116210 files and directories currently installed.)
 Preparing to unpack .../libelf-dev_0.176-1.1ubuntu0.1_amd64.deb ...
 7[37;0f[42m[30mProgress: [  0%][49m[39m [..............................................................................] 87[37;0f[42m[30mProgress: [ 20%][49m[39m [###############...............................................................] 8Unpacking libelf-dev:amd64 (0.176-1.1ubuntu0.1) ...
 7[37;0f[42m[30mProgress: [ 40%][49m[39m [###############################...............................................] 8Setting up libelf-dev:amd64 (0.176-1.1ubuntu0.1) ...
@@ -103607,9 +103804,62 @@ CREDITS        [01;34mio_uring[0m  MAINTAINERS  Module.symvers           Syste
 [01;34mcrypto[0m         [01;34mipc[0m       Makefile     [01;34mnet[0m                      [01;34mtools[0m
 [01;34mDocumentation[0m  Kbuild    [01;34mmm[0m           README                   [01;34musr[0m
 zss473@zss473vm:/usr/src/linux-5.15.133$ sudo cd [K[K[Knano /etc/default/grub.cfg
-[?2004h)0[1;37r[m[4l[?7h[39;49m[?25l[?1c[39;49m[m[H[J[35;45H[0;10;7m[ New File ][m[H[0;10;7m  GNU nano 4.8                           /etc/default/grub.cfg                                      [1;99H[m[36d[0;10;7m^G[m Get Help   [0;10;7m^O[m Write Out  [0;10;7m^W[m Where Is   [0;10;7m^K[m Cut Text   [0;10;7m^J[m Justify    [0;10;7m^C[m Cur Pos    [0;10;7mM-U[m Undo[37d[0;10;7m^X[m Exit[15G[0;10;7m^R[m Read File  [0;10;7m^\[m Replace    [0;10;7m^U[m Paste Text [0;10;7m^T[m To Spell   [0;10;7m^_[m Go To Line [0;10;7mM-E[m Redo[35d[2d[39;49m[m[?25h[?0c[?25l[?1c[35d[J[37d[?25h[?0c[37;1H[?2004lzss473@zss473vm:/usr/src/linux-5.15.133$ x[Ksudo nano /etc/default/grub.cfg[Ksudo nano etc[K[K[K/etc/default/grub
-[?2004h)0[1;37r[m[4l[?7h[39;49m[?25l[?1c[39;49m[m[H[J[35;44H[0;10;7m[ Reading... ][m[35;42H[0;10;7m[ Read 33 lines ][m[H[0;10;7m  GNU nano 4.8                             /etc/default/grub                                        [1;99H[m[36d[0;10;7m^G[m Get Help   [0;10;7m^O[m Write Out  [0;10;7m^W[m Where Is   [0;10;7m^K[m Cut Text   [0;10;7m^J[m Justify    [0;10;7m^C[m Cur Pos    [0;10;7mM-U[m Undo[37d[0;10;7m^X[m Exit[15G[0;10;7m^R[m Read File  [0;10;7m^\[m Replace    [0;10;7m^U[m Paste Text [0;10;7m^T[m To Spell   [0;10;7m^_[m Go To Line [0;10;7mM-E[m Redo[35d[2d[39;49m[36m# If you change this file, run 'update-grub' afterwards to update[3d# /boot/grub/grub.cfg.[4d# For full documentation of the options in this file, see:[5d#   info -f grub -n 'Simple configuration'[7d[39m[mGRUB_DEFAULT=0[8dGRUB_TIMEOUT_STYLE=hidden[9dGRUB_TIMEOUT=0[10dGRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`[11dGRUB_CMDLINE_LINUX_DEFAULT="maybe-ubiquity"[12dGRUB_CMDLINE_LINUX=""[14d[36m# Uncomment to enable BadRAM filtering, modify to suit your needs[15d# This works with Linux (no patch required) and with any kernel that obtains[16d# the memory map information from GRUB (GNU Mach, kernel of FreeBSD ...)[17d#GRUB_BADRAM="0x01234567,0xfefefefe,0x89abcdef,0xefefefef"[19d# Uncomment to disable graphical terminal (grub-pc only)[20d#GRUB_TERMINAL=console[22d# The resolution used on graphical terminal[23d# note that you can use only modes which your graphic card supports via VBE[24d# you can see them in real GRUB with the command `vbeinfo'[25d#GRUB_GFXMODE=640x480[27d# Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to Linux[28d#GRUB_DISABLE_LINUX_UUID=true[30d# Uncomment to disable generation of recovery mode menu entries[31d#GRUB_DISABLE_RECOVERY="true"[33d# Uncomment to get a beep at grub start[34d#GRUB_INIT_TUNE="480 440 1"[2d[39m[m[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[3d[?25h[?0c[?25l[?1c[4d[?25h[?0c[?25l[?1c[5d[?25h[?0c[?25l[?1c[6d[?25h[?0c[?25l[?1c[7d[?25h[?0c[?25l[?1cG[?25h[?0c[?25l[?1c[8d[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1cR[?25h[?0c[?25l[?1cU[?25h[?0c[?25l[?1cB[?25h[?0c[?25l[?1c_[?25h[?0c[?25l[?1cT[?25h[?0c[?25l[?1cI[?25h[?0c[?25l[?1cM[?25h[?0c[?25l[?1cE[?25h[?0c[?25l[?1cO[?25h[?0c[?25l[?1cU[?25h[?0c[?25l[?1cT[?25h[?0c[?25l[?1c=[?25h[?0c[?25l[?1c0[?25h[?0c[?25l[?1c[1;91H[0;10;7mModified[m[9;15Hi[?25h[?0c[?25l[?1c [?25h[?0c[?25l[?1c [?25h[?0c[?25l[?1c-[35d[K[9;15H[?25h[?0c[?25l[?1c1[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1c[10d[?25h[?0c[?25l[?1c[11d[?25h[?0c[?25l[?1c[12d[?25h[?0c[?25l[?1c[13d[?25h[?0c[?25l[?1c[14;16H[?25h[?0c[?25l[?1c[15d[?25h[?0c[?25l[?1c[16d[?25h[?0c[?25l[?1c[17d[?25h[?0c[?25l[?1c[18d[?25h[?0c[?25l[?1c[19;16H[?25h[?0c[?25l[?1c[20d[?25h[?0c[?25l[?1c[21d[?25h[?0c[?25l[?1c[22;16H[?25h[?0c[?25l[?1c[23d[?25h[?0c[?25l[?1c[24d[?25h[?0c[?25l[?1c[25d[?25h[?0c[?25l[?1c[26d[?25h[?0c[?25l[?1c[27;16H[?25h[?0c[?25l[?1c[28d[?25h[?0c[?25l[?1c[29d[?25h[?0c[?25l[?1c[30;16H[?25h[?0c[?25l[?1c[31d[?25h[?0c[?25l[?1c[32d[?25h[?0c[?25l[?1c[33;16H[?25h[?0c[?25l[?1c[34d[?25h[?0c[?25l[?1c7[2;35r8[35d
-[1;37r[34;1H[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[33;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[30;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[27;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[24;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[19;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[16;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[11;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[4;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c7[2;35r8M[1;37r[2;1H[36m# If you change this file, run 'update-grub' afterwards to update[2;16H[39m[m[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[3d[?25h[?0c[?25l[?1c[4d[?25h[?0c[?25l[?1c[5d[?25h[?0c[?25l[?1c[6d[?25h[?0c[?25l[?1c[7;15H[?25h[?0c[?25l[?1c[8dT[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1c[10d[?25h[?0c[?25l[?1c[11d[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1cY[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[8d[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[36m#GRUB_TIMEOUT_STYLE=hidden#[39m[m[?25h[?0c[?25l[?1c[36mSGRUB_TIMEOUT_STYLE=hidden#S[39m[m[?25h[?0c[?25l[?1c[1P[?25h[?0c[?25l[?1c[35;44H[0;10;7m[ Writing... ][m[1;91H[0;10;7m        [m[35;42H[0;10;7m[ Wrote 33 lines ][m[8;2H[?25h[?0c[?25l[?1c[35d[J[37d[?25h[?0c[37;1H[?2004lzss473@zss473vm:/usr/src/linux-5.15.133$ sudo update-grub
+[?2004h)0[1;37r[m[4l[?7h[39;49m[?25l[?1c[39;49m[m[H[J[35;45H[0;10;7m[ New File ][m[H[0;10;7m  GNU nano 4.8                           /etc/default/grub.cfg                                      [1;99H[m
+[36d[0;10;7m^G[m Get Help   [0;10;7m^O[m Write Out  [0;10;7m^W[m Where Is   [0;10;7m^K[m Cut Text   [0;10;7m^J[m Justify    [0;10;7m^C[m Cur Pos    [0;10;7mM-U[m Undo
+[37d[0;10;7m^X[m Exit[15G[0;10;7m^R[m Read File  [0;10;7m^\[m Replace    [0;10;7m^U[m Paste Text [0;10;7m^T[m To Spell   [0;10;7m^_[m Go To Line [0;10;7mM-E[m Redo
+[35d[2d[39;49m[m[?25h[?0c[?25l[?1c[35d[J[37d[?25h[?0c[37;1H
+[?2004lzss473@zss473vm:/usr/src/linux-5.15.133$ x[Ksudo nano /etc/default/grub.cfg[Ksudo nano etc[K[K[K/etc/default/grub
+[?2004h)0[1;37r[m[4l[?7h[39;49m[?25l[?1c[39;49m[m[H[J[35;44H[0;10;7m[ Reading... ][m[35;42H[0;10;7m[ Read 33 lines ][m[H[0;10;7m  GNU nano 4.8                             /etc/default/grub                                        [1;99H[m
+[36d[0;10;7m^G[m Get Help   [0;10;7m^O[m Write Out  [0;10;7m^W[m Where Is   [0;10;7m^K[m Cut Text   [0;10;7m^J[m Justify    [0;10;7m^C[m Cur Pos    [0;10;7mM-U[m Undo
+[37d[0;10;7m^X[m Exit[15G[0;10;7m^R[m Read File  [0;10;7m^\[m Replace    [0;10;7m^U[m Paste Text [0;10;7m^T[m To Spell   [0;10;7m^_[m Go To Line [0;10;7mM-E[m Redo
+[35d[2d[39;49m[36m# If you change this file, run 'update-grub' afterwards to update
+[3d# /boot/grub/grub.cfg.
+[4d# For full documentation of the options in this file, see:
+[5d#   info -f grub -n 'Simple configuration'
+[7d[39m[mGRUB_DEFAULT=0
+[8dGRUB_TIMEOUT_STYLE=hidden
+[9dGRUB_TIMEOUT=0
+[10dGRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+[11dGRUB_CMDLINE_LINUX_DEFAULT="maybe-ubiquity"
+[12dGRUB_CMDLINE_LINUX=""
+[14d[36m# Uncomment to enable BadRAM filtering, modify to suit your needs
+[15d# This works with Linux (no patch required) and with any kernel that obtains
+[16d# the memory map information from GRUB (GNU Mach, kernel of FreeBSD ...)
+[17d#GRUB_BADRAM="0x01234567,0xfefefefe,0x89abcdef,0xefefefef"
+[19d# Uncomment to disable graphical terminal (grub-pc only)
+[20d#GRUB_TERMINAL=console
+[22d# The resolution used on graphical terminal
+[23d# note that you can use only modes which your graphic card supports via VBE
+[24d# you can see them in real GRUB with the command `vbeinfo'
+[25d#GRUB_GFXMODE=640x480
+[27d# Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to Linux
+[28d#GRUB_DISABLE_LINUX_UUID=true
+[30d# Uncomment to disable generation of recovery mode menu entries
+[31d#GRUB_DISABLE_RECOVERY="true"
+[33d# Uncomment to get a beep at grub start
+[34d#GRUB_INIT_TUNE="480 440 1"
+[2d[39m[m[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[3d[?25h[?0c[?25l[?1c[4d[?25h[?0c[?25l[?1c[5d[?25h[?0c[?25l[?1c[6d[?25h[?0c[?25l[?1c[7d[?25h[?0c[?25l[?1cG[?25h[?0c[?25l[?1c[8d[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1cR[?25h[?0c[?25l[?1cU[?25h[?0c[?25l[?1cB[?25h[?0c[?25l[?1c_[?25h[?0c[?25l[?1cT[?25h[?0c[?25l[?1cI[?25h[?0c[?25l[?1cM[?25h[?0c[?25l[?1cE[?25h[?0c[?25l[?1cO[?25h[?0c[?25l[?1cU[?25h[?0c[?25l[?1cT[?25h[?0c[?25l[?1c=[?25h[?0c[?25l[?1c0[?25h[?0c[?25l[?1c[1;91H[0;10;7mModified[m[9;15Hi[?25h[?0c[?25l[?1c [?25h[?0c[?25l[?1c [?25h[?0c[?25l[?1c-
+[35d[K[9;15H[?25h[?0c[?25l[?1c1[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1c[10d[?25h[?0c[?25l[?1c[11d[?25h[?0c[?25l[?1c[12d[?25h[?0c[?25l[?1c
+[13d[?25h[?0c[?25l[?1c[14;16H[?25h[?0c[?25l[?1c[15d[?25h[?0c[?25l[?1c[16d[?25h[?0c[?25l[?1c[17d[?25h[?0c[?25l[?1c
+[18d[?25h[?0c[?25l[?1c[19;16H[?25h[?0c[?25l[?1c[20d[?25h[?0c[?25l[?1c
+[21d[?25h[?0c[?25l[?1c[22;16H[?25h[?0c[?25l[?1c[23d[?25h[?0c[?25l[?1c[24d[?25h[?0c[?25l[?1c[25d[?25h[?0c[?25l[?1c
+[26d[?25h[?0c[?25l[?1c[27;16H[?25h[?0c[?25l[?1c[28d[?25h[?0c[?25l[?1c
+[29d[?25h[?0c[?25l[?1c[30;16H[?25h[?0c[?25l[?1c[31d[?25h[?0c[?25l[?1c
+[32d[?25h[?0c[?25l[?1c[33;16H[?25h[?0c[?25l[?1c[34d[?25h[?0c[?25l[?1c7[2;35r8
+[35d
+[1;37r[34;1H[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[33;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c
+[A[?25h[?0c[?25l[?1c[30;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c
+[A[?25h[?0c[?25l[?1c[27;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c
+[A[?25h[?0c[?25l[?1c[24;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c
+[A[?25h[?0c[?25l[?1c[19;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c
+[A[?25h[?0c[?25l[?1c[16;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c
+[A[?25h[?0c[?25l[?1c[11;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c
+[A[?25h[?0c[?25l[?1c[4;16H[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c7[2;35r8
+M[1;37r[2;1H[36m# If you change this file, run 'update-grub' afterwards to update[2;16H[39m[m[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[3d[?25h[?0c[?25l[?1c[4d[?25h[?0c[?25l[?1c[5d[?25h[?0c[?25l[?1c
+[6d[?25h[?0c[?25l[?1c[7;15H[?25h[?0c[?25l[?1c[8dT[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1c[10d[?25h[?0c[?25l[?1c[11d[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1cY[?25h[?0c[?25l[?1c[9d[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[A[?25h[?0c[?25l[?1c[8d[?25h[?0c[?25l[?1c[?25h[?0c[?25l[?1c[36m#GRUB_TIMEOUT_STYLE=hidden
+#[39m[m[?25h[?0c[?25l[?1c[36mSGRUB_TIMEOUT_STYLE=hidden
+#S[39m[m[?25h[?0c[?25l[?1c[1P[?25h[?0c[?25l[?1c[35;44H[0;10;7m[ Writing... ][m[1;91H[0;10;7m        [m[35;42H[0;10;7m[ Wrote 33 lines ][m[8;2H[?25h[?0c[?25l[?1c[35d[J[37d[?25h[?0c[37;1H
+[?2004lzss473@zss473vm:/usr/src/linux-5.15.133$ sudo update-grub
 Sourcing file `/etc/default/grub'
 Sourcing file `/etc/default/grub.d/init-select.cfg'
 Generating grub configuration file ...
