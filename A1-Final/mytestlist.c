@@ -4,10 +4,12 @@
 #include <stdio.h>
 #include <list.h>
 
+/* Helper function to print items */
 void printInt(void* item) {
     printf("%d ", *(int*)item);
 }
 
+/* Helper function to compare ints */
 int compareInt(void* item1, void* item2) {
     return (*(int*)item1 == *(int*)item2) ? 1 : 0;
 }
@@ -39,10 +41,14 @@ void testBasicListCreationAndAddition() {
         printf("Test Case 1: List created successfully.\n");
         items[0] = 10; items[1] = 20; items[2] = 30;
 
+        /* Tests ListAdd by adding elements */
+
         for (i = 0; i < 3; i++) {
             ListAdd(list, &items[i]);
             printf("Added %d to the list.\n", items[i]);
         }
+
+        /* Tests for prepend, append and insert */
 
         ListPrepend(list, &prependItem);
         printf("Prepended %d to the list.\n", prependItem);
@@ -70,6 +76,8 @@ void testMaximumNodeLimit() {
     int i;
     int overflowItem = 100;
     int result;
+
+    /* Fills up list then tries to add one extra node */
 
     if (list != NULL) {
         for (i = 0; i < MAX_NODE; i++) {
@@ -102,6 +110,8 @@ void testListTraversal() {
     for (i = 0; i < 5; i++) {
         ListAdd(list, &items[i]);
     }
+
+    /* Various traversals to test item and NULL returns*/
 
     printf("Test Case 3: Traversal tests\n");
 
@@ -159,12 +169,16 @@ void testListDeletion() {
     }
     printf("Test Case 4: Deletion and Trim tests\n");
 
+    /* Tests trimming of list */
+
     trimmedItem = ListTrim(list);
     if (trimmedItem != NULL) {
         printf("Trimmed item: %d (Expected: 50)\n", *(int *)trimmedItem);
     } else {
         printf("Error: No item was trimmed.\n");
     }
+
+    /* Tests removal of items in list */
 
     ListFirst(list);
     while (ListCount(list) > 0) {
@@ -199,6 +213,7 @@ void testListConcatenation() {
     items1[0] = 10; items1[1] = 20; items1[2] = 30;
     items2[0] = 40; items2[1] = 50;
 
+    /* Loads vars into lists */
     for (i = 0; i < 3; i++) {
         ListAdd(list1, &items1[i]);
     }
@@ -206,6 +221,7 @@ void testListConcatenation() {
         ListAdd(list2, &items2[i]);
     }
 
+    /* Tests concatenation of lists */
     printf("Test Case 5: Concatenation tests\n");
     ListConcat(list1, list2);
     printf("List count after concatenation: %d\n", ListCount(list1));
@@ -235,6 +251,8 @@ void testListSearch() {
 
     list->current = list->head;
 
+    /* Tests search when item will be found */
+
     foundItem = ListSearch(list, compareInt, &searchValue);
     if (foundItem) {
         printf("Found item: %d (Expected: %d)\n", *(int *)foundItem, searchValue);
@@ -243,6 +261,8 @@ void testListSearch() {
     }
 
     list->current = list->current->next;
+
+    /* Tests search when item will not be found */
 
     foundItem = ListSearch(list, compareInt, &searchValue);
     if (foundItem) {
@@ -256,6 +276,7 @@ void testListSearch() {
 }
 
 /***** Test Case 7: Error Handling *****/
+/* Tests functions with empty and null lists */
 void testErrorHandling() {
     LIST *nullList = NULL;
     LIST *emptyList = ListCreate();
@@ -313,6 +334,7 @@ void testErrorHandling() {
 }
 
 int main() {
+    /* Function calls for tests */
     printf("Starting test cases...\n");
     testBasicListCreationAndAddition();
     testMaximumNodeLimit();
