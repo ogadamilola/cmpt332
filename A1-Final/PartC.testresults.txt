@@ -1,11 +1,15 @@
+zss473@tux8:~/labs/A1-Final> ./mytestlist
 Starting test cases...
 Test Case 1: List created successfully.
 Added 10 to the list.
 Added 20 to the list.
 Added 30 to the list.
-List count after additions: 3 (Expected: 3)
-Current list contents: 10 20 30
-(Expected: 10 20 30)
+Prepended 5 to the list.
+Appended 40 to the list.
+Inserted 25 to the list before the current item.
+List count after additions: 6 (Expected: 6)
+Current list contents: 5 10 20 30 25 40
+(Expected: 5 10 20 30 25 40)
 
 Test Case 2: List count after reaching MAX_NODE: 50 (Expected: 50)
 Error in procedure "ListAdd", Max number of nodes reached.
@@ -19,9 +23,8 @@ Last item: 50 (Expected: 50)
 Next item: NULL (Expected: NULL)
 Previous item: 40 (Expected: 40)
 
-Test Case 4: Deletion tests
-Removed item: 50
-List count after removal: 4 (Expected: 4)
+Test Case 4: Deletion and Trim tests
+Trimmed item: 50 (Expected: 50)
 Removed item: 10
 List count after removal: 3 (Expected: 3)
 Removed item: 20
