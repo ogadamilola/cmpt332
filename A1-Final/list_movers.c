@@ -16,6 +16,7 @@ void *ListFirst(LIST* list) {
         return NULL;
     }
 
+    /* Sets current to head of list */
     list->current = list->head;
     return list->current->item;
 }
@@ -31,6 +32,7 @@ void *ListLast(LIST* list) {
         return NULL;
     }
 
+    /* Sets current to tail of list */
     list->current = list->tail;
     return list->tail->item;
 }
@@ -55,6 +57,7 @@ void *ListNext(LIST* list) {
         return NULL;
     }
 
+    /* Sets current to next element in list */
     list->current = list->current->next;
 
     return list->current->item;
@@ -80,6 +83,7 @@ void *ListPrev(LIST* list) {
         return NULL;
     }
 
+    /* Sets current to previous element in list */
     list->current = list->current->prev;
 
     return list->current->item;
@@ -96,6 +100,7 @@ void *ListCurr(LIST* list) {
         return NULL;
     }
 
+    /* Returns current item in list */
     return list->current->item;
 }
 
@@ -113,15 +118,17 @@ void *ListSearch(LIST* list, int (*comparator) (void* item1, void* item2),
         return NULL;
     }
 
-
+    /* While not at end of list */
     while (current != NULL) {
         if (comparator(current->item, comparisonArg) == 1) {
+            /* Returns searched item if found */
             list->current = current;
             return current->item;
         }
         current = current->next;
     }
 
+    /* Else returns NULL */
     list->current = NULL;
 
     return NULL;
