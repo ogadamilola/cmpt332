@@ -39,17 +39,17 @@ DWORD WINAPI threadMain(LPVOID lpParam) {
     FILETIME end_time;
     ULARGE_INTEGER start, end;
     unsigned long elapsed;
+    result = 0;
 
     /* Get the start time for this thread */
     GetSystemTimeAsFileTime(&startTimes[threadId]);
 
     /* Thread's work loop */
-    while (keepRunning) {
+    /* while (keepRunning) { */
         for (i = 1; i <= size; i++) {
-            result = Square(i);
+            result += Square(i);
             counters[threadId]++;
-        }
-    }
+	}
 
     /* Calculate and print elapsed time */
     GetSystemTimeAsFileTime(&end_time);

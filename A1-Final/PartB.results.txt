@@ -28,3 +28,42 @@ THREADS DEADLINE SIZE > 4 3 200
 Arguments parsed: threads = 4, deadline = 3, size = 200
 Creating threads
 THREADS DEADLINE SIZE >
+
+
+
+
+$ ./partB.bash partA1
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
+Creating threads
+Thread 2: Elapsed Time: 3015 ms, Invocations of Square(): 16852200
+Thread 0: Elapsed Time: 3015 ms, Invocations of Square(): 16805400
+Thread 0: Elapsed Time: 3015 ms, Invocations of Square(): 16805400
+Thread 1: Elapsed Time: 3015 ms, Invocations of Square(): 16816800
+All threads have completed. Program exiting.
+THREADS DEADLINE SIZE >
+
+
+
+
+
+$ ./partB.bash partA1
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
+Creating threads
+Thread 0: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 1: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 2: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 200
+All threads have completed. Program exiting.
+THREADS DEADLINE SIZE > 4 3 1000
+Invalid arguments. Please provide 3 positive integers.
+THREADS DEADLINE SIZE > 4 3 1000
+Arguments parsed: threads = 4, deadline = 3, size = 1000
+Creating threads
+Thread 0: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 1: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 2: Elapsed Time: 0 ms, Invocations of Square(): 1000
+All threads have completed. Program exiting.
+THREADS DEADLINE SIZE >
