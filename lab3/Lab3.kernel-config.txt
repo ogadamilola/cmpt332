@@ -1,0 +1,33 @@
+Zach Sousa
+Zss473
+11302839
+
+-Miscellaneous filesystems. 
+We dont need options for varius filesystems from other operating systems.
+
+-Old Kconfig name for Kernel automounter support.  
+We wont use the old Kconfig name for automounter support.
+
+-Quota support.  
+We wont need to set disk usage limits per user.
+
+-Macintosh device drivers
+We won't be using macintosh devices.
+
+-Sound card support
+We wont be needing sound for a bsaic server.
+
+-Microsoft surface platform-specific device drivers
+We wont be using a microsoft surface.
+
+-/sys/bus/nvem/devices/*/nvem (sys interface).
+We wont need to read write directly into nvmem.
+
+-Watchdog Timer.
+We arent using a network machine that needs to reboot as fast as possible.
+
+-Dnotify support. 
+ We dont need to be notified id a directory or files in it change.
+
+-Expose power supply sensors as hwmon device.
+We wont have to monitor the current, voltage, temp of the power supply as its not our concern.
