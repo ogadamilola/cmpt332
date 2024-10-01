@@ -71,9 +71,11 @@ void testBasicListCreationAndAddition() {
         printf("Appended %d to the list.\n", appendItem);
 
         ListInsert(list, &insertItem);
-        printf("Inserted %d to the list before the current item.\n", insertItem);
+        printf("Inserted %d to the list before the current item.\n",\
+        insertItem);
 
-        printf("List count after additions: %d (Expected: 6)\n", ListCount(list));
+        printf("List count after additions: %d (Expected: 6)\n",\
+        ListCount(list));
         printListState(list, printInt);
         printf("(Expected: 5 10 20 30 25 40)\n");
     } else {
@@ -98,7 +100,8 @@ void testMaximumNodeLimit() {
             int itemValue = i;
             ListAdd(list, &itemValue);
         }
-        printf("Test Case 2: List count after reaching MAX_NODE: %d (Expected: %d)\n", ListCount(list), MAX_NODE);
+        printf("Test Case 2: List count after reaching MAX_NODE:"\
+        "%d (Expected: %d)\n", ListCount(list), MAX_NODE);
 
         result = ListAdd(list, &overflowItem);
         if (result != 0) {
@@ -204,7 +207,8 @@ void testListDeletion() {
             printf("Error: No item was removed.\n");
         }
 
-        printf("List count after removal: %d (Expected: %d)\n", ListCount(list), currentCount - 1);
+        printf("List count after removal: %d (Expected: %d)\n",\
+        ListCount(list), currentCount - 1);
 
         if (ListCount(list) > 0) {
             ListFirst(list);
@@ -269,9 +273,11 @@ void testListSearch() {
 
     foundItem = ListSearch(list, compareInt, &searchValue);
     if (foundItem) {
-        printf("Found item: %d (Expected: %d)\n", *(int *)foundItem, searchValue);
+        printf("Found item: %d (Expected: %d)\n",\
+        *(int *)foundItem, searchValue);
     } else {
-        printf("Item %d not found. (Expected: %d)\n", searchValue, searchValue);
+        printf("Item %d not found. (Expected: %d)\n",\
+        searchValue, searchValue);
     }
 
     list->current = list->current->next;
@@ -280,7 +286,8 @@ void testListSearch() {
 
     foundItem = ListSearch(list, compareInt, &searchValue);
     if (foundItem) {
-        printf("Found item: %d (Expected: %d)\n", *(int *)foundItem, searchValue);
+        printf("Found item: %d (Expected: %d)\n",\
+        *(int *)foundItem, searchValue);
     } else {
         printf("Item %d not found. (Expected: Not found)\n", searchValue);
     }
@@ -302,40 +309,50 @@ void testErrorHandling() {
     printf("Test Case 7: Error handling tests\n");
 
     printf("Testing ListCount on NULL list: ");
-    printf("%s (Expected: Error)\n", ListCount(nullList) == -1 ? "Error" : "No Error");
+    printf("%s (Expected: Error)\n", ListCount(nullList) == -1 ?\
+    "Error" : "No Error");
 
     printf("Testing ListAdd on NULL list: ");
     printf("%d (Expected: -1)\n", ListAdd(nullList, NULL));
 
     printf("Testing ListRemove on NULL list: ");
-    printf("%s (Expected: NULL)\n", ListRemove(nullList) == NULL ? "NULL returned" : "Item removed");
+    printf("%s (Expected: NULL)\n", ListRemove(nullList) == NULL ?\
+    "NULL returned" : "Item removed");
 
     printf("Testing ListFirst on NULL list: ");
-    printf("%s (Expected: NULL)\n", ListFirst(nullList) == NULL ? "NULL returned" : "Item found");
+    printf("%s (Expected: NULL)\n", ListFirst(nullList) == NULL ?\
+    "NULL returned" : "Item found");
 
     printf("Testing ListCount on empty list: ");
     printf("%d (Expected: 0)\n", ListCount(emptyList));
 
     printf("Testing ListFirst on empty list: ");
-    printf("%s (Expected: NULL)\n", ListFirst(emptyList) == NULL ? "NULL returned" : "Item found");
+    printf("%s (Expected: NULL)\n", ListFirst(emptyList) == NULL ?\
+    "NULL returned" : "Item found");
 
     printf("Testing ListLast on empty list: ");
-    printf("%s (Expected: NULL)\n", ListLast(emptyList) == NULL ? "NULL returned" : "Item found");
+    printf("%s (Expected: NULL)\n", ListLast(emptyList) == NULL ?\
+    "NULL returned" : "Item found");
 
     printf("Testing ListRemove on empty list: ");
-    printf("%s (Expected: NULL)\n", ListRemove(emptyList) == NULL ? "NULL returned" : "Item removed");
+    printf("%s (Expected: NULL)\n", ListRemove(emptyList) == NULL ?\
+    "NULL returned" : "Item removed");
 
     printf("Testing ListNext on empty list: ");
-    printf("%s (Expected: NULL)\n", ListNext(emptyList) == NULL ? "NULL returned" : "Item found");
+    printf("%s (Expected: NULL)\n", ListNext(emptyList) == NULL ?\
+    "NULL returned" : "Item found");
 
     printf("Testing ListPrev on empty list: ");
-    printf("%s (Expected: NULL)\n", ListPrev(emptyList) == NULL ? "NULL returned" : "Item found");
+    printf("%s (Expected: NULL)\n", ListPrev(emptyList) == NULL ?\
+    "NULL returned" : "Item found");
 
     printf("Testing ListNext on single item list: ");
-    printf("%s (Expected: NULL)\n", ListNext(singleItemList) == NULL ? "NULL returned" : "Item found");
+    printf("%s (Expected: NULL)\n", ListNext(singleItemList) == NULL ?\
+    "NULL returned" : "Item found");
 
     printf("Testing ListPrev on single item list: ");
-    printf("%s (Expected: NULL)\n", ListPrev(singleItemList) == NULL ? "NULL returned" : "Item found");
+    printf("%s (Expected: NULL)\n", ListPrev(singleItemList) == NULL ?\
+    "NULL returned" : "Item found");
 
     printf("Testing ListRemove on single item list: ");
     printf("%d (Expected: 10)\n", *(int *)ListRemove(singleItemList));
@@ -378,30 +395,38 @@ void testStringHandling() {
         printf("Appended \"%s\" to the list.\n", appendItem);
 
         ListInsert(list, (void*)insertItem);
-        printf("Inserted \"%s\" to the list before the current item.\n", insertItem);
+        printf("Inserted \"%s\" to the list before the current item.\n",\
+               insertItem);
 
         /* List count and contents */
-        printf("List count after additions: %d (Expected: 6)\n", ListCount(list));
+        printf("List count after additions: %d (Expected: 6)\n",\
+               ListCount(list));
         printListState(list, printString);
-        printf("(Expected contents: \"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\")\n",
-               prependItem, items[0], items[1], insertItem, items[2], appendItem);
+        printf("(Expected contents: \"%s\", \"%s\", \"%s\", \"%s\", "\
+               "\"%s\", \"%s\")\n",
+               prependItem, items[0], items[1], insertItem, items[2],\
+               appendItem);
 
         /* Search Tests */
         printf("Test Case 7: Search tests\n");
 
         foundItem = ListSearch(list, compareString, (void*)searchValue);
         if (foundItem) {
-            printf("Found item: \"%s\" (Expected: \"%s\")\n", (const char *)foundItem, searchValue);
+            printf("Found item: \"%s\" (Expected: \"%s\")\n", (const char *)\
+            foundItem, searchValue);
         } else {
-            printf("Item \"%s\" not found. (Expected: \"%s\")\n", searchValue, searchValue);
+            printf("Item \"%s\" not found. (Expected: \"%s\")\n",\
+                 searchValue, searchValue);
         }
 
         searchValue = "notfound";
         foundItem = ListSearch(list, compareString, (void*)searchValue);
         if (foundItem) {
-            printf("Found item: \"%s\" (Expected: Not found)\n", (const char *)foundItem);
+            printf("Found item: \"%s\" (Expected: Not found)\n",\
+            (const char *)foundItem);
         } else {
-            printf("Item \"%s\" not found. (Expected: Not found)\n", searchValue);
+            printf("Item \"%s\" not found. (Expected: Not found)\n",\
+            searchValue);
         }
 
         /* Removal Tests */
@@ -414,7 +439,8 @@ void testStringHandling() {
             } else {
                 printf("Error: No item was removed.\n");
             }
-            printf("List count after removal: %d (Expected: %d)\n", ListCount(list), currentCount - 1);
+            printf("List count after removal: %d (Expected: %d)\n",\
+            ListCount(list), currentCount - 1);
         }
 
     } else {

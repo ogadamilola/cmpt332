@@ -39,7 +39,8 @@ Expected Output:
 
 4. ***** Test Case 4: List Deletion *****
 Test removing items from the list and ensure the count decreases correctly.
-Add multiple items to the list, then remove them one by one using ListRemove().
+Add multiple items to the list, then remove them one by one using
+ListRemove().
 Expected Output:
      - Items are removed successfully.
      - The count decreases by 1 after each removal.
