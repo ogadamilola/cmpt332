@@ -1,13 +1,13 @@
 # Dami Adetula ola746 11279065
 # Zach Sousa zss473 11302839
 
-.PHONY: all clean
+.PHONY: clean
 
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
 EXE = mytestlist
 LIB = liblist.a
-UBCPTHREADS = /student/cmpt332/pthreads
+UBCPTHREADS = /student/cmpt332/pthreads/lib/Linuxx86_64 #-L # -I /student/cmpt332/pthreads
 
 ifeq ($(OS),Windows_NT)
 all: partA1
@@ -63,8 +63,8 @@ square.o: square.c square.h
 # Clean
 clean:
 ifeq ($(OS),Windows_NT)
-	del /Q *.o *.a partA1.exe mytestlist.exe
+	del /Q *.o *.a partA1.exe mytestlist.exe 
 else
-	rm -f *.o *.a $(EXE) partA2 partA3
+	rm -f *.o *.a $(EXE) partA1.exe partA2 partA3
 endif
 
