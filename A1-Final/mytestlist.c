@@ -348,7 +348,7 @@ void testErrorHandling() {
     printf("\n");
 }
 
-/***** Test Case 7: String Handling *****/
+/***** Test Case 8: String Handling *****/
 void testStringHandling() {
     LIST *list = ListCreate();
     const char* items[3] = {"laptop", "keys", "chips"};
