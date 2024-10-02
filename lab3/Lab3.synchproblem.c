@@ -11,24 +11,91 @@ klk808
 #include <stdlib.h>
 #include <stdio.h>
 
+int boarders;
+int unboarders;
+
+int boardQueue;
+int allAboard;
+int unboardQueue;
+int allAshore;
+int mutex1;
+int mutex2;
 
 void load(int value){
 
   }
 
-int main(int argc, char *argv[]) {
+void run(int value){
+
+}
+
+void unload(int value){
+
+}
+
+void board(int value){
+
+}
+
+void unboard(int value){
+
+}
+
+void init(int value){
+    Create(car, 3072, "car", (void*) &C, NORM, USR);
+
+    for (int i = 0; i < n; i++) {
+        Create(passenger, 3072, "passenger", (void*) &i, NORM, USR);
+    }
+
+    boardQueue = NewSem(C)
+    unboardQueue = NewSem(C)
+    allAboard = NewSem(1)
+    allAshore = NewSem(1)
+    mutex1 = NewSem(1)
+    mutex2 = NewSem(1)
+}
+
+void car(int value){
+    load();
+    boardQueue.V(C);
+    allAboard.P()
+
+    run()
+
+    unload()
+    unboardingQueue.V(C)
+    allAshore.P()
+}
+
+void passenger(int value){
+    boardQueue.P();
+    board();
+
+    mutex.P();
+        boarders += 1;
+        if (boarders == C) {
+            allAboard.V();
+            boarders = 0;
+        }
+    mutex.V();
+
+    unboardQueue.P();
+    unboard();
+
+    mutex2.P()
+        unboarders += 1;
+        if (unboarders == C) {
+            allAshore.V();
+            unboarders = 0;
+        }
+    mutex2.V();
+
+}
+
+int mainp(int argc, char *argv[]) {
     int C;
     int n;
-
-    int boarders;
-    int unboarders;
-
-    int boardQueue;
-    int allAboard;
-    int unboardQueue;
-    int allAshore;
-    int mutex1;
-    int mutex2;
 
     C = atoi(argv[0]);
     n = atoi(argv[0]);
@@ -42,12 +109,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    boardQueue = NewSem(C)
-    allAboard = NewSem(1)
-    unboardQueue = NewSem(2)
-    allAshore = NewSem(3)
-    mutex1 = NewSem(4)
-    mutex2 = NewSem(5)
+    Create(init, 3072, "init", (void) *argv[0], NORM, USR);
 
     return 0;
 }
