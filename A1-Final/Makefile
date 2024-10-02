@@ -7,7 +7,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
 EXE = mytestlist
 LIB = liblist.a
-UBCPTHREADS = /student/cmpt332/pthreads/lib/Linuxx86_64 #-L # -I /student/cmpt332/pthreads
+UBCPTHREADS = /student/cmpt332/pthreads
 
 ifeq ($(OS),Windows_NT)
 all: partA1
@@ -19,7 +19,7 @@ endif
 partA1: partA1.o square.o
 	$(CC) $(CFLAGS) -o partA1 partA1.o square.o
 partA2: partA2.o square.o
-	$(CC) $(CFLAGS) -o partA2 partA2.o square.o -lpthread
+	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64 -o partA2 partA2.o square.o -lpthreads
 partA3: partA3.o square.o
 	$(CC) $(CFLAGS) -o partA3 partA3.o square.o -lpthread
 
@@ -52,7 +52,7 @@ partA1.o: partA1.c square.h
 	$(CC) $(CFLAGS) -c partA1.c -I. -o partA1.o
 
 partA2.o: partA2.c square.h
-	$(CC) $(CFLAGS) -c partA2.c -I. -o partA2.o
+	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -c partA2.c -I. -o partA2.o
 
 partA3.o: partA3.c square.h
 	$(CC) $(CFLAGS) -c partA3.c -I. -o partA3.o
