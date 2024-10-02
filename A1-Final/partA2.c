@@ -2,10 +2,11 @@
 /* Zach Sousa zss473 11302839 */
 
 #include <stdio.h>
-#include <stdlib.h> 
-#include <square.h>    
-#include <ptime.h> 
-#include <os.h>     
+#include <stdlib.h>
+#include <stdbool.h>
+#include <square.h>     
+#include <os.h>
+
 
 typedef struct {
     int index;
@@ -35,11 +36,12 @@ int SquareCounter(int N, int* counter) {
 /* Thread function */
 void PThread(void* arg) {
     ThreadInfo* info = (ThreadInfo*)arg;
+    long elapsed;
     int i;
     info->counter = 0;
-
+    
     /* Start timer for this thread */
-    StartETimer();
+    StartETimer(0);
 
     /* Thread's work loop */
     while (keepRunning) {
@@ -49,7 +51,7 @@ void PThread(void* arg) {
     }
 
     /* Get elapsed time for the thread */
-    long elapsed = GetETimer();
+    elapsed = GetETimer(0);
 
     /* Print stats once the thread completes */
     printStats(info, elapsed);
@@ -69,9 +71,10 @@ int validInt(const char* str) {
 }
 
 int main(int argc, char *argv[]) {
-    ProcessId* threads;
+    PID* threads;
     ThreadInfo* threadInfo;
     int numThreads, deadline, size, i;
+    char stack[512];
 
     /* Validate command-line arguments */
     if (argc != 4) {
@@ -81,8 +84,8 @@ int main(int argc, char *argv[]) {
 
     /* Validate input arguments */
     if (!validInt(argv[1]) || !validInt(argv[2]) || !validInt(argv[3])) {
-        fprintf(stderr, "Error: All arguments must be valid positive integers.
-			\n");
+        fprintf(stderr, "Error: All arguments must be valid positive ints. \
+		       	\n");
         return 1;
     }
 
@@ -91,7 +94,7 @@ int main(int argc, char *argv[]) {
     size = atoi(argv[3]);
 
     /* Allocate memory for thread array and thread info */
-    threads = (ProcessId*)malloc(numThreads * sizeof(ProcessId));
+    threads = (PID*)malloc(numThreads * sizeof(PID));
     threadInfo = (ThreadInfo*)malloc(numThreads * sizeof(ThreadInfo));
 
     /* Initialize threads */
@@ -102,8 +105,8 @@ int main(int argc, char *argv[]) {
 
         printf("Creating thread %d\n", i);
 
-        /* Create thread using UBC Pthreads `Create()` function */
-        if (Create(&threads[i], PThread, &threadInfo[i]) != 0) {
+        /* Create thread using UBC Pthreads Create() function */
+        if (Create(PThread, 512, stack, &threadInfo[i], 0, 0) != 0) {
             perror("Error creating thread");
             free(threads);
             free(threadInfo);

@@ -19,7 +19,8 @@ endif
 partA1: partA1.o square.o
 	$(CC) $(CFLAGS) -o partA1 partA1.o square.o
 partA2: partA2.o square.o
-	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64 -o partA2 partA2.o square.o -lpthreads
+	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64 -o \
+	       	partA2 partA2.o square.o -lpthreads
 partA3: partA3.o square.o
 	$(CC) $(CFLAGS) -o partA3 partA3.o square.o -lpthread
 
