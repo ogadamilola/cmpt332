@@ -6,3 +6,28 @@ Keven Kelly
 klk808
 11243173
 
+Problem: 5.8 Roller Coaster Problem
+
+Description:
+There are n passenger threads and one car thread,
+The passengers want to ride in the car but it only holds
+C passengers where C < n.  The car can also only go around
+the tracks when it is full.
+
+Knowns:
+-Passengers invoke board and unboard.
+-The car invokes load, run, unload.
+-Passengers cannot unload until car has invoked load.
+-Car cannot leave until C passengers board.
+-Passenger cannot board until car has invoked unload.
+
+Implementation:
+Semaphore C starts at some n
+Car invokes load()
+Passengers invoke board()
+As passengers board it decrements to 0
+When C == 0 car should invoke run()
+When it is done car invokes unload
+Passengers invoke unboard()
+C will increment to some n
+And the process repeats
