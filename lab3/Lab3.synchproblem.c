@@ -10,17 +10,21 @@ klk808
 #include <os.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <synch.h>
 
-/* Globals */
-int boarders;
-int unboarders;
 
+int boarders = 0;
+int unboarders = 0;
 int boardQueue;
 int allAboard;
 int unboardQueue;
 int allAshore;
+
 int mutex1;
 int mutex2;
+
+int C;
+int n;
 
 void load(int value) {
     printf("Car is loading passengers.\n");
@@ -43,26 +47,20 @@ void unboard(int value) {
     printf("Passenger %d is unboarding the car.\n", value);
 }
 
-void init(int value){
-    Create(car, 3072, "car", (void*) &C, NORM, USR);
-
-    for (int i = 0; i < n; i++) {
-        Create(passenger, 3072, "passenger", (void*) &i, NORM, USR);
-    }
-
-    boardQueue = NewSem(C)
-    unboardQueue = NewSem(C)
-    allAboard = NewSem(1)
-    allAshore = NewSem(1)
-    mutex1 = NewSem(1)
-    mutex2 = NewSem(1)
+void init(int value) {
+    boardQueue = NewSem(C);
+    unboardQueue = NewSem(C);
+    allAboard = NewSem(1);
+    allAshore = NewSem(1);
+    mutex1 = NewSem(1);
+    mutex2 = NewSem(1);
 }
 
 void car(int value) {
+    int i;
     while (1) {
-        // Car load sequence
         load(value);
-        for (int i = 0; i < C; i++) {
+        for (i = 0; i < C; i++) {
             V(boardQueue);
         }
         P(allAboard);
@@ -70,46 +68,46 @@ void car(int value) {
         run(value);
 
         unload(value);
-        for (int i = 0; i < C; i++) {
+        for (i = 0; i < C; i++) {
             V(unboardQueue);
         }
         P(allAshore);
     }
 }
 
-void passenger(int value){
-    boardQueue.P();
-    board();
+void passenger(int value) {
+    P(boardQueue);
+    board(value);
 
-    mutex.P();
-        boarders += 1;
-        if (boarders == C) {
-            allAboard.V();
-            boarders = 0;
-        }
-    mutex.V();
+    P(mutex1);
+    boarders += 1;
+    if (boarders == C) {
+        V(allAboard);
+        boarders = 0;
+    }
+    V(mutex1);
 
-    unboardQueue.P();
-    unboard();
+    P(unboardQueue);
+    unboard(value);
 
-    mutex2.P()
-        unboarders += 1;
-        if (unboarders == C) {
-            allAshore.V();
-            unboarders = 0;
-        }
-    mutex2.V();
-
+    P(mutex2);
+    unboarders += 1;
+    if (unboarders == C) {
+        V(allAshore);
+        unboarders = 0;
+    }
+    V(mutex2);
 }
 
-nt mainp(int argc, char *argv[]) {
+int mainp(int argc, char *argv[]) {
+    int i;
     if (argc != 3) {
         printf("Usage: %s <C> <n>\n", argv[0]);
         return 1;
     }
 
-    int C = atoi(argv[1]);  // Capacity of the car
-    int n = atoi(argv[2]);  // Total number of passengers
+    C = atoi(argv[1]);
+    n = atoi(argv[2]);
 
     if (C >= n) {
         printf("C must be strictly smaller than n.\n");
@@ -119,8 +117,13 @@ nt mainp(int argc, char *argv[]) {
         return 1;
     }
 
-    // Initialize semaphores and create threads
     Create(init, 3072, "init", (void*) &C, NORM, USR);
+
+    Create(car, 3072, "car", (void*) &C, NORM, USR);
+
+    for (i = 0; i < n; i++) {
+        Create(passenger, 3072, "passenger", (void*) &i, NORM, USR);
+    }
 
     return 0;
 }
