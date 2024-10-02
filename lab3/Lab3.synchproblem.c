@@ -11,6 +11,7 @@ klk808
 #include <stdlib.h>
 #include <stdio.h>
 
+/* Globals */
 int boarders;
 int unboarders;
 
@@ -21,24 +22,25 @@ int allAshore;
 int mutex1;
 int mutex2;
 
-void load(int value){
-
-  }
-
-void run(int value){
-
+void load(int value) {
+    printf("Car is loading passengers.\n");
 }
 
-void unload(int value){
-
+void run(int value) {
+    printf("Car is running.\n");
+    sleep(2);
 }
 
-void board(int value){
-
+void unload(int value) {
+    printf("Car is unloading passengers.\n");
 }
 
-void unboard(int value){
+void board(int value) {
+    printf("Passenger %d is boarding the car.\n", value);
+}
 
+void unboard(int value) {
+    printf("Passenger %d is unboarding the car.\n", value);
 }
 
 void init(int value){
@@ -56,16 +58,23 @@ void init(int value){
     mutex2 = NewSem(1)
 }
 
-void car(int value){
-    load();
-    boardQueue.V(C);
-    allAboard.P()
+void car(int value) {
+    while (1) {
+        // Car load sequence
+        load(value);
+        for (int i = 0; i < C; i++) {
+            V(boardQueue);
+        }
+        P(allAboard);
 
-    run()
+        run(value);
 
-    unload()
-    unboardingQueue.V(C)
-    allAshore.P()
+        unload(value);
+        for (int i = 0; i < C; i++) {
+            V(unboardQueue);
+        }
+        P(allAshore);
+    }
 }
 
 void passenger(int value){
@@ -93,23 +102,25 @@ void passenger(int value){
 
 }
 
-int mainp(int argc, char *argv[]) {
-    int C;
-    int n;
+nt mainp(int argc, char *argv[]) {
+    if (argc != 3) {
+        printf("Usage: %s <C> <n>\n", argv[0]);
+        return 1;
+    }
 
-    C = atoi(argv[0]);
-    n = atoi(argv[0]);
+    int C = atoi(argv[1]);  // Capacity of the car
+    int n = atoi(argv[2]);  // Total number of passengers
 
     if (C >= n) {
-        printf("C must be strictly smaller then n")
+        printf("C must be strictly smaller than n.\n");
         return 1;
-    }
-    else if (c <= 0 || n <= 0) {
-        printf("C and n must both be greater then 0")
+    } else if (C <= 0 || n <= 0) {
+        printf("C and n must both be greater than 0.\n");
         return 1;
     }
 
-    Create(init, 3072, "init", (void) *argv[0], NORM, USR);
+    // Initialize semaphores and create threads
+    Create(init, 3072, "init", (void*) &C, NORM, USR);
 
     return 0;
 }
