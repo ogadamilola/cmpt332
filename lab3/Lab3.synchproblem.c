@@ -32,7 +32,7 @@ void load(int value) {
 
 void run(int value) {
     printf("Car is running.\n");
-    sleep(2);
+    Sleep(2);
 }
 
 void unload(int value) {
@@ -48,8 +48,8 @@ void unboard(int value) {
 }
 
 void init(int value) {
-    boardQueue = NewSem(C);
-    unboardQueue = NewSem(C);
+    boardQueue = NewSem(0);
+    unboardQueue = NewSem(0);
     allAboard = NewSem(1);
     allAshore = NewSem(1);
     mutex1 = NewSem(1);
@@ -117,12 +117,12 @@ int mainp(int argc, char *argv[]) {
         return 1;
     }
 
-    Create(init, 3072, "init", (void*) &C, NORM, USR);
+    Create(init, 3072, "init\n", (void*) &C, NORM, USR);
 
-    Create(car, 3072, "car", (void*) &C, NORM, USR);
+    Create(car, 3072, "car\n", (void*) &C, NORM, USR);
 
     for (i = 0; i < n; i++) {
-        Create(passenger, 3072, "passenger", (void*) &i, NORM, USR);
+        Create(passenger, 3072, "pass\n" , (void*) &i, NORM, USR);
     }
 
     return 0;
