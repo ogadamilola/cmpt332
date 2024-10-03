@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <synch.h>
+#define STACK_SIZE (2 << 22)
 
 int waiting = 0;
 int customers = 0;
@@ -55,20 +56,8 @@ void customer(int id) {
     }
 }
 
-int mainp(int argc, char *argv[]) {
-    int i;
-    if (argc != 3) {
-        printf("Usage: %s <number_of_chairs> <number_of_customers>\n", argv[0]);
-        return 1;
-    }
-
-    maxChairs = atoi(argv[1]);
-    int numCustomers = atoi(argv[2]);
-
-    if (maxChairs <= 0 || numCustomers <= 0) {
-        printf("Both number_of_chairs and number_of_customers must be greater than 0.\n");
-        return 1;
-    }
+void start(int numChairs, int numCustomers) {
+    maxChairs = numChairs;
 
     /* Initialize semaphores */
     mutex = NewSem(1);
@@ -77,18 +66,17 @@ int mainp(int argc, char *argv[]) {
     leaveShop = NewSem(0);
 
     /* Create the barber process */
-    Create(barber, 3072, "barber", NULL, NORM, USR);
+    Create(barber, STACK_SIZE, "barber", NULL, NORM, USR);
 
     /* Create customer processes */
-    for (i = 0; i < numCustomers; i++) {
+    for (int i = 0; i < numCustomers; i++) {
         int *customer_id = malloc(sizeof(int));
         if (customer_id == NULL) {
             printf("Error allocating memory.\n");
             exit(1);
         }
         *customer_id = i + 1;
-        Create(customer, 3072, "customer", (void*) customer_id, NORM, USR);
+        Create(customer, STACK_SIZE, "customer", (void*) customer_id, NORM, USR);
+        Sleep(1);
     }
-
-    return 0;
 }
