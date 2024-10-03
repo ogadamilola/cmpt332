@@ -10,7 +10,7 @@ INT='^[1-9][0-9]*$'
 
 MAX_THREADS=100
 MAX_DEADLINE=200
-MAX_SIZE=10000
+MAX_SIZE=100000
 
 checkArgs() {
     if ! [[ $# == 3 && $1 =~ $INT && $2 =~ $INT && $3 =~ $INT ]]; then

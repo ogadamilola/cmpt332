@@ -79,7 +79,8 @@ void parentThread(int* args) {
         square_counts[i] = 0;
 
         /* Create each child thread */
-        threads[i] = Create(childThread, STACK_SIZE, "childThread", &threadInfo[i], NORM, USR);
+        threads[i] = Create(childThread, STACK_SIZE,
+			"childThread", &threadInfo[i], NORM, USR);
         if (threads[i] == PNUL) {
             fprintf(stderr, "Error creating thread %d\n", i);
             free(threads);
@@ -136,7 +137,8 @@ int mainp(int argc, char *argv[]) {
     args[2] = size;
 
     /* Create the parent thread */
-    if (Create(parentThread, STACK_SIZE, "parent_thread", args, HIGH, USR) == PNUL) {
+    if (Create(parentThread, STACK_SIZE, "parent_thread", args, HIGH, USR) 
+		    == PNUL) {
         fprintf(stderr, "Error: Could not create parent thread\n");
         free(args);
         exit(EXIT_FAILURE);

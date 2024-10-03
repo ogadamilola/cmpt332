@@ -1,14 +1,15 @@
 /* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
 
-
-Remember to remove all this, simply for debugging purposes
+simply for debugging purposes
 
 THREADS DEADLINE SIZE > 4 3 200
 Invalid arguments. Please provide 3 positive integers.
 THREADS DEADLINE SIZE > 4 3 200
 Arguments parsed: threads = 4, deadline = 3, size = 200
 Creating threads
-Thread 1: Elapsed Time: 30164, d ms, Invocations of Square(): 226703578291862067
+Thread 1: Elapsed Time: 30164, d ms, 
+Invocations of Square(): 226703578291862067
 Thread 2: Elapsed Time: 3016 ms, Invocations of Square(): 243098538
 THREADS DEADLINE SIZE > 4 3 200
 Arguments parsed: threads = 4, deadline = 3, size = 200
@@ -23,7 +24,8 @@ Invalid arguments. Please provide 3 positive integers.
 THREADS DEADLINE SIZE > 2 2 200
 Arguments parsed: threads = 2, deadline = 2, size = 200
 Creating threads
-./partB.bash: line 28:   286 Segmentation fault      (core dumped) ./$PROG $num_threads $deadline $size
+./partB.bash: line 28:   286 Segmentation fault      
+(core dumped) ./$PROG $num_threads $deadline $size
 THREADS DEADLINE SIZE > 4 3 200
 Arguments parsed: threads = 4, deadline = 3, size = 200
 Creating threads
@@ -67,3 +69,7 @@ Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 1000
 Thread 2: Elapsed Time: 0 ms, Invocations of Square(): 1000
 All threads have completed. Program exiting.
 THREADS DEADLINE SIZE >
+
+
+
+

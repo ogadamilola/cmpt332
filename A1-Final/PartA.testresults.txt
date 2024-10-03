@@ -137,41 +137,263 @@ We completed all of Part A2 and A3 to utilize UBCpthreads and pthreads, so test
 results will show more than dummy thread output
 
 A2:
-Creating thread 0
-Creating thread 1
-Creating thread 2
-Creating thread 3
-Canceling thread 0
-Thread 0 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 91737510
-Thread 1 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 18150070
-Thread 2 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 47725260
-Thread 3 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 34728780
-All threads have completed.
+
+ola746@tux8:~/CMPT332/cmpt332-2024-group70/A1-Final> ./partB.bash partA2
+THREADS DEADLINE SIZE > 4 3 10000
+Thread 0 created.
+Thread 1 created.
+Thread 2 created.
+Thread 3 created.
+Parent thread sleeping for 3 seconds.
+Thread 0: No. of Square calls: 10000, Elapsed time: 770 ms
+Thread 1: No. of Square calls: 10000, Elapsed time: 760 ms
+Thread 2: No. of Square calls: 10000, Elapsed time: 750 ms
+Thread 3: No. of Square calls: 10000, Elapsed time: 740 ms
+
+exiting threads
+
+THREADS DEADLINE SIZE > 4 3 200
+Thread 0 created.
+Thread 1 created.
+Thread 2 created.
+Thread 3 created.
+Parent thread sleeping for 3 seconds.
+Thread 0: No. of Square calls: 200, Elapsed time: 0 ms
+Thread 1: No. of Square calls: 200, Elapsed time: 0 ms
+Thread 2: No. of Square calls: 200, Elapsed time: 0 ms
+Thread 3: No. of Square calls: 200, Elapsed time: 0 ms
+
+exiting threads
+
+
+THREADS DEADLINE SIZE > 8 10 10000
+Thread 0 created.
+Thread 1 created.
+Thread 2 created.
+Thread 3 created.
+Thread 4 created.
+Thread 5 created.
+Thread 6 created.
+Thread 7 created.
+Parent thread sleeping for 10 seconds.
+Thread 0: No. of Square calls: 10000, Elapsed time: 1490 ms
+Thread 1: No. of Square calls: 10000, Elapsed time: 1480 ms
+Thread 2: No. of Square calls: 10000, Elapsed time: 1470 ms
+Thread 4: No. of Square calls: 10000, Elapsed time: 1460 ms
+Thread 5: No. of Square calls: 10000, Elapsed time: 1450 ms
+Thread 6: No. of Square calls: 10000, Elapsed time: 1440 ms
+Thread 3: No. of Square calls: 10000, Elapsed time: 1680 ms
+Thread 7: No. of Square calls: 10000, Elapsed time: 1440 ms
+
+exiting threads
+
+THREADS DEADLINE SIZE > 10 10 10000
+Thread 0 created.
+Thread 1 created.
+Thread 2 created.
+Thread 3 created.
+Thread 4 created.
+Thread 5 created.
+Thread 6 created.
+Thread 7 created.
+Thread 8 created.
+Thread 9 created.
+Parent thread sleeping for 10 seconds.
+Thread 0: No. of Square calls: 10000, Elapsed time: 1850 ms
+Thread 1: No. of Square calls: 10000, Elapsed time: 1840 ms
+Thread 3: No. of Square calls: 10000, Elapsed time: 1830 ms
+Thread 4: No. of Square calls: 10000, Elapsed time: 1820 ms
+Thread 5: No. of Square calls: 10000, Elapsed time: 1810 ms
+Thread 7: No. of Square calls: 10000, Elapsed time: 1800 ms
+Thread 8: No. of Square calls: 10000, Elapsed time: 1790 ms
+Thread 9: No. of Square calls: 10000, Elapsed time: 1780 ms
+Thread 2: No. of Square calls: 10000, Elapsed time: 2200 ms
+Thread 6: No. of Square calls: 10000, Elapsed time: 1970 ms
+
+exiting threads
+
+THREADS DEADLINE SIZE > 20 10 100000
+Thread 0 created.
+Thread 1 created.
+Thread 2 created.
+Thread 3 created.
+Thread 4 created.
+Thread 5 created.
+Thread 6 created.
+Thread 7 created.
+Thread 8 created.
+Thread 9 created.
+Thread 10 created.
+Thread 11 created.
+Thread 12 created.
+Thread 13 created.
+Thread 14 created.
+Thread 15 created.
+Thread 16 created.
+Thread 17 created.
+Thread 18 created.
+Thread 19 created.
+Parent thread sleeping for 10 seconds.
+Thread 2: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 3: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 4: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 5: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 6: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 7: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 8: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 9: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 10: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 11: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 12: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 13: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 14: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 15: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 16: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 17: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 18: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 19: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 20: No. of Square calls: 0, Elapsed time: 10000 ms
+Thread 21: No. of Square calls: 0, Elapsed time: 10000 ms
+
+exiting threads
+
 
 A3:
+
+THREADS DEADLINE SIZE > 20 10 100000
 Creating thread 0
 Creating thread 1
 Creating thread 2
 Creating thread 3
-Thread 0 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 146811590
-Thread 1 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 14601130
-Thread 2 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 39645270
-Thread 3 (unfinished):
-        Elapsed Time: 5000 ms
-        Number of Invocations of Square(): 27045620
-All threads have completed.
+Creating thread 4
+Creating thread 5
+Creating thread 6
+Creating thread 7
+Creating thread 8
+Creating thread 9
+Creating thread 10
+Creating thread 11
+Creating thread 12
+Creating thread 13
+Creating thread 14
+Creating thread 15
+Creating thread 16
+Creating thread 17
+Creating thread 18
+Creating thread 19
+Thread 0 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 62024
+Thread 1 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 55733
+Thread 2 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 61724
+Thread 3 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 62510
+Thread 4 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 62395
+Thread 5 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 62601
+Thread 6 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 62193
+Thread 7 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 61988
+Thread 8 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 55523
+Thread 9 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 62562
+Thread 10 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 53490
+Thread 11 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 55692
+Thread 12 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 54752
+Thread 13 (canceled):
+        Elapsed Time: 10001 ms
+        Number of Invocations of Square(): 62047
+Thread 14 (canceled):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 54518
+Thread 15 (canceled):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 55748
+Thread 16 (canceled):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 50450
+Thread 17 (canceled):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 55554
+Thread 18 (canceled):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 55783
+Thread 19 (canceled):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 54434
+All threads complete
 
+
+THREADS DEADLINE SIZE > 4 3 200
+Creating thread 0
+Creating thread 1
+Creating thread 2
+Creating thread 3
+Thread 0 (finished):
+        Elapsed Time: 3000 ms
+        Number of Invocations of Square(): 200
+Thread 1 (finished):
+        Elapsed Time: 3000 ms
+        Number of Invocations of Square(): 200
+Thread 2 (finished):
+        Elapsed Time: 3000 ms
+        Number of Invocations of Square(): 200
+Thread 3 (finished):
+        Elapsed Time: 3000 ms
+        Number of Invocations of Square(): 200
+All threads complete
+
+THREADS DEADLINE SIZE > 8 10 10000
+Creating thread 0
+Creating thread 1
+Creating thread 2
+Creating thread 3
+Creating thread 4
+Creating thread 5
+Creating thread 6
+Creating thread 7
+Thread 0 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+Thread 1 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+Thread 2 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+Thread 3 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+Thread 4 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+Thread 5 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+Thread 6 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+Thread 7 (finished):
+        Elapsed Time: 10000 ms
+        Number of Invocations of Square(): 10000
+All threads complete
