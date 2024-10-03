@@ -11,6 +11,7 @@ klk808
 #include <stdlib.h>
 #include <stdio.h>
 #include <synch.h>
+#include "lab3.h"
 
 
 int boarders = 0;
@@ -99,16 +100,10 @@ void passenger(int value) {
     V(mutex2);
 }
 
-int mainp(int argc, char *argv[]) {
+int start(int C_arg, int n_arg){
     int i;
-    if (argc != 3) {
-        printf("Usage: %s <C> <n>\n", argv[0]);
-        return 1;
-    }
-
-    C = atoi(argv[1]);
-    n = atoi(argv[2]);
-
+    C = C_arg;
+    n = n_arg;
     if (C >= n) {
         printf("C must be strictly smaller than n.\n");
         return 1;
