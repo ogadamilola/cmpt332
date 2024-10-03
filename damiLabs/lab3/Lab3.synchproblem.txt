@@ -1,0 +1,25 @@
+/* Dami Adetula ola746 11279065 */
+
+Problem: Barbershop
+Executable: barbershop
+
+##### Design Ideas #####
+Processes:
+
+Barber Process: Waits for customers, cuts hair, and signals when done.
+Customer Processes: Arrive, wait for a haircut if chairs are available, or 
+leave if full.
+
+Semaphores:
+
+mutex: Protects access to shared resources like the number of waiting customers.
+customerReady: Signals the barber when a customer is ready.
+barberReady: Signals customers when the barber is available.
+leaveShop: Signals when a customer’s haircut is finished.
+
+The solution works by correctly synchronizing the barber and customers using 
+semaphores. This avoids issues like race conditions or customers being served 
+out of order.
+
+Barber: Waits on customerReady, serves a customer, and signals leaveShop.
+Customer: Waits for a chair, signals customerReady, and waits for the barber.

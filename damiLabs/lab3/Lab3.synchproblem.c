@@ -27,7 +27,7 @@ void barber() {
 
         /* Cut hair */
         printf("Barber is cutting hair.\n");
-        Sleep(2);
+        Sleep(3 * 100);
 
         /* Haircut finished */
         printf("Barber finished haircut.\n");
@@ -57,8 +57,9 @@ void customer(int id) {
 }
 
 void start(int numChairs, int numCustomers) {
-    int i;
+    int i; 
     maxChairs = numChairs;
+    
 
     /* Initialize semaphores */
     mutex = NewSem(1);
@@ -78,6 +79,5 @@ void start(int numChairs, int numCustomers) {
         }
         *customer_id = i + 1;
         Create(customer, STACK_SIZE, "customer", (void*) customer_id, NORM, USR);
-        Sleep(1);
     }
 }
