@@ -7,37 +7,108 @@
 
 
 void *ListRemove(LIST* list) {
+	NODE* nodeToRemove = NULL;
+	void* itemToReturn = NULL;
     if (list == NULL) {
         printf("Error: \"ListRemove\", null list acquired.\n");
         return NULL;
     }
-    printf("Got to procedure \"ListRemove\".\n");
-    return NULL; 
+
+	if (list->current == NULL) {
+		printf("Error: \"ListRemove\", no current item to remove.\n");
+		return NULL;
+	}
+
+	nodeToRemove = list->current;
+	itemToReturn = list->current->item;
+
+	/* Adjusting previous pointer of deleted node */
+	if (nodeToRemove->prev != NULL) {
+		nodeToRemove->prev->next = nodeToRemove->next;
+	} else {
+		list->head = nodeToRemove->next;
+	}
+
+	/* Adjusting next pointer of deleted node */
+	if (nodeToRemove->next != NULL) {
+		nodeToRemove->next->prev = nodeToRemove->prev;
+	} else {
+		list->tail = nodeToRemove->prev;
+	}
+
+	/* Setting new current node */
+	list->current = nodeToRemove->next;
+
+	/* Decrementing count */
+    list->count--;
+
+	return itemToReturn;
 }
 
 
-void ListFree(LIST* list,void(*itemFree) (void*itemFree)){
-	if (list == NULL){
-	    printf("Error in procedure \"ListFree\", null list acquired. \n" ); 
+void ListFree(LIST *list, void (*itemFree)(void *)) {
+	NODE *current = NULL;
+	NODE *next;
+	if (list == NULL) {
+		printf("Error: \"ListFree\", null list acquired.\n");
+		return;
 	}
-	
-	if (itemFree == NULL){
-	    printf("Error in procedure \"ListFree\", null item acquired. \n" ); 
-	} 	
 
-	else{
-	    printf("Got to procedure \"Entering ListFree argument(s)\" \n"); 
+	current = list->head;
+
+	/* Frees each node */
+	while (current != NULL) {
+		next = current->next;
+
+		/* Frees the item */
+		if (current->item && itemFree) {
+			(*itemFree)(current->item);
+		}
+
+		current = next;
 	}
+
+	/* Reset the list pointers */
+	list->head = NULL;
+	list->tail = NULL;
+	list->current = NULL;
+	list->count = 0;
 
 }
+
 
 void *ListTrim(LIST* list) {
+	void* itemToReturn = NULL;
+	NODE* nodeToRemove = NULL;
     if (list == NULL) {
         printf("Error: \"ListTrim\", null list acquired.\n");
         return NULL;
     }
-    printf("Got to procedure \"ListTrim\".\n");
-    return NULL;
+
+	if (list->count == 0) {
+		printf("Error: \"ListTrim\", the list is empty.\n");
+		return NULL;
+	}
+
+	itemToReturn = list->tail->item;
+	nodeToRemove = list->tail;
+
+	/* If list has one element sets params to null */
+	if (list->count == 1) {
+		list->head = NULL;
+		list->tail = NULL;
+		list->current = NULL;
+	/* Else adjusts pointers as usual */
+	} else {
+		list->tail = nodeToRemove->prev;
+		list->tail->next = NULL;
+		list->current = list->tail;
+	}
+
+	/* Decrementing count */
+	list->count--;
+
+    return itemToReturn;
 }
 
 

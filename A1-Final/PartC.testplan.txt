@@ -39,7 +39,8 @@ Expected Output:
 
 4. ***** Test Case 4: List Deletion *****
 Test removing items from the list and ensure the count decreases correctly.
-Add multiple items to the list, then remove them one by one using ListRemove().
+Add multiple items to the list, then remove them one by one using
+ListRemove().
 Expected Output:
      - Items are removed successfully.
      - The count decreases by 1 after each removal.
@@ -58,12 +59,20 @@ Expected Output:
      - The correct item is returned when found.
      - If the item is not found, ListSearch() returns NULL.
 
-***** Test Case 7: Error Handling *****
+***** Test Case 7: String Handling *****
 Test the error handling for invalid operations.
-Input: Attempt to perform invalid operations such as adding items to a full 
-list or calling functions on a NULL list.
+Input: Attempt to perform invalid operations such as testing empty list or
+calling functions on a NULL list.
 Expected Output:
      - Appropriate error messages or return values are returned for invalid 
-operations.
+     operations.
 
+***** Test Case 8: String Handling *****
+Description:
+Test traversing, adding, removing, etc with strings.
 
+Expected Output:
+    Strings can be added to the list without issue.
+    Searching for an existing string returns the correct string.
+    Removing a string successfully decreases the count and returns
+     the removed string.
