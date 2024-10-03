@@ -78,6 +78,7 @@ void start(int numChairs, int numCustomers) {
             exit(1);
         }
         *customer_id = i + 1;
-        Create(customer, STACK_SIZE, "customer", (void*) customer_id, NORM, USR);
+        Create(customer, STACK_SIZE, "customer", (void*) customer_id,
+		       	NORM, USR);
     }
 }

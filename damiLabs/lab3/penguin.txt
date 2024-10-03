@@ -1,3 +1,5 @@
+/* Dami Adetula ola746 11279065 */
+
 Script started on 2024-10-02 21:49:50+00:00 [TERM="linux" TTY="/dev/tty1" COLUMNS="100" LINES="37"]
 ola746@dami:~$ apt build-essential fakef[Kroot ncurese[K[K[Kses-dev libssl-dev ccahce[K[K[Kche bison flex
 [1;31mE: [0mInvalid operation build-essential[0m
