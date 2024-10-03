@@ -1,0 +1,27 @@
+/* Dami Adetula ola746 11279065 */
+
+SCSI Disk Support: Basic servers typically
+use SATA or NVMe drives and removing this reduces the kernel size.
+
+SCSI Tape Support: Tape drives are rarely used in basic server setups.
+Removing this saves kernel space.
+
+SCSI CDROM Support: Most modern servers rely on USB or
+network-based methods for optical media access.
+
+SCSI Generic Support: Useful for advanced storage config, but we are running
+a basic server.
+
+Sound Card Support: Completely unnecessary, servers don't use audio hardware.
+
+Generic HID Driver: Used for input devices like keyboards and mice,
+but our server will not be directly connected to these input devices.
+
+Special HID Drivers: (Sony PS2/3/4 accessories) (Gyration remote control)
+Not necessary, won't be running any games on this.
+
+PCCard (PCMCIA/Cardbus) Support: These are commonly found on laptops, but not
+servers. Removing these supports saves kernel space.
+
+Touch Screen Support: I don't think we'll be using touchscreens in the kernel,
+so it made sense to remove this.
