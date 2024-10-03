@@ -3,11 +3,6 @@
 #ifndef BARBERSHOP_H
 #define BARBERSHOP_H
 
-#include <os.h>
-#include <synch.h>
-#include <stdlib.h>
-#include <stdio.h>
-
 extern int waiting;         
 extern int customers;        
 extern int maxChairs;        

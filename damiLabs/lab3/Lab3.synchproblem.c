@@ -57,6 +57,7 @@ void customer(int id) {
 }
 
 void start(int numChairs, int numCustomers) {
+    int i;
     maxChairs = numChairs;
 
     /* Initialize semaphores */
@@ -69,7 +70,7 @@ void start(int numChairs, int numCustomers) {
     Create(barber, STACK_SIZE, "barber", NULL, NORM, USR);
 
     /* Create customer processes */
-    for (int i = 0; i < numCustomers; i++) {
+    for (i = 0; i < numCustomers; i++) {
         int *customer_id = malloc(sizeof(int));
         if (customer_id == NULL) {
             printf("Error allocating memory.\n");

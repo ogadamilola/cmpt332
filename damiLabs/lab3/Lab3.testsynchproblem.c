@@ -6,21 +6,20 @@
 #include <os.h>
 #include <synch.h>
 
-extern void start(int numChairs, int numCustomers);
-
 int mainp(int argc, char *argv[]) {
+    int numChairs;
+    int numCustomers;
     if (argc != 3) {
-        printf("Usage: %s <number_of_chairs> 
-	<number_of_customers>\n", argv[0]);
+        printf("Usage: %s <number_of_chairs> <number_of_customers>\n",
+		       	argv[0]);
         return 1;
     }
 
-    int numChairs = atoi(argv[1]); 
-    int numCustomers = atoi(argv[2]);
+    numChairs = atoi(argv[1]); 
+    numCustomers = atoi(argv[2]);
 
     if (numChairs <= 0 || numCustomers <= 0) {
-        printf("Error: Both number_of_chairs and number_of_customers
-		       	must be greater than 0.\n");
+        printf("Error: numChairs and numCustomers must be more than 0.\n");
         return 1;
     }
 
