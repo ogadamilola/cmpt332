@@ -122,8 +122,13 @@ int mainp(int argc, char *argv[]) {
     Create(car, 3072, "car\n", (void*) &C, NORM, USR);
 
     for (i = 0; i < n; i++) {
-        Create(passenger, 3072, "pass\n" , (void*) &i, NORM, USR);
+        int *passenger_id = malloc(sizeof(int));
+        if (passenger_id == NULL) {
+            printf("Error allocating memory.\n");
+            exit(1);
+        }
+        *passenger_id = i;
+        Create(passenger, 3072, "pass", (void*) passenger_id, NORM, USR);
     }
-
     return 0;
 }
