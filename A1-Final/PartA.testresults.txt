@@ -1,60 +1,137 @@
 # Dami Adetula ola746 11279065
 # Zach Sousa zss473 11302839
 
-Args: 4 10 10
 
 A1:
+$ ./partB.bash partA1
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
 Creating threads
-Thread 10932: Square(1) = 1
-Thread 10932: Square(2) = 4
-Thread 10932: Square(3) = 9
-Thread 10932: Square(4) = 16
-Thread 10932: Square(5) = 25
-Thread 10932: Square(6) = 36
-Thread 10932: Square(7) = 49
-Thread 10932: Square(8) = 64
-Thread 10932: Square(9) = 81
-Thread 10932: Square(10) = 100
+Thread 1: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 2: Elapsed Time: 3 ms, Invocations of Square(): 200
+Thread 0: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 200
+All threads have completed. Program exiting.
+THREADS DEADLINE SIZE > 8 10 1000
+Arguments parsed: threads = 8, deadline = 10, size = 1000
+Creating threads
+Thread 2: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 0: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 4: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 5: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 6: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 7: Elapsed Time: 0 ms, Invocations of Square(): 1000
+All threads have completed. Program exiting.
 
-Thread 23784: Square(1) = 1
-Thread 23784: Square(2) = 4
-Thread 23784: Square(3) = 9
-Thread 23784: Square(4) = 16
-Thread 23784: Square(5) = 25
-Thread 23784: Square(6) = 36
-Thread 23784: Square(7) = 49
-Thread 23784: Square(8) = 64
-Thread 23784: Square(9) = 81
-Thread 23784: Square(10) = 100
 
-Thread 13450: Square(1) = 1
-Thread 13450: Square(2) = 4
-Thread 13450: Square(3) = 9
-Thread 13450: Square(4) = 16
-Thread 13450: Square(5) = 25
-Thread 13450: Square(6) = 36
-Thread 13450: Square(7) = 49
-Thread 13450: Square(8) = 64
-Thread 13450: Square(9) = 81
-Thread 13450: Square(10) = 100
 
-Thread 30588: Square(1) = 1
-Thread 30588: Square(2) = 4
-Thread 30588: Square(3) = 9
-Thread 30588: Square(4) = 16
-Thread 30588: Square(5) = 25
-Thread 30588: Square(6) = 36
-Thread 30588: Square(7) = 49
-Thread 30588: Square(8) = 64
-Thread 30588: Square(9) = 81
-Thread 30588: Square(10) = 100
+THREADS DEADLINE SIZE > 100 3 1000
+Arguments parsed: threads = 100, deadline = 3, size = 1000
+Creating threads
+Thread 1: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 14: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 0: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 2: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 12: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 4: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 5: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 8: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 9: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 33: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 11: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 7: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 13: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 10: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 6: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 15: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 16: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 17: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 19: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 20: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 22: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 21: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 25: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 26: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 28: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 24: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 18: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 27: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 29: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 30: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 45: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 42: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 46: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 54: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 62: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 63: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 65: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 66: Elapsed Time: 15 ms, Invocations of Square(): 1000
+Thread 74: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 35: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 37: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 84: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 84: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 47: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 87: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 48: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 38: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 56: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 57: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 69: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 78: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 96: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 88: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 95: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 98: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 97: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 51: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 59: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 50: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 39: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 72: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 60: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 70: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 71: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 73: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 81: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 82: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 92: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 99: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 55: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 67: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 43: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 23: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 44: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 64: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 85: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 77: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 36: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 86: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 58: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 68: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 40: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 41: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 80: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 34: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 61: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 52: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 79: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 93: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 76: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 32: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 49: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 31: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 53: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 83: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 75: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 91: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 89: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 90: Elapsed Time: 0 ms, Invocations of Square(): 1000
+All threads have completed. Program exiting.
 
-Thread 10932 completed with counter: 10
-Thread 23784 completed with counter: 10
-Thread 13450 completed with counter: 10
-Thread 30588 completed with counter: 10
-
-All threads have been signaled to stop. Program exiting.
 
 We completed all of Part A2 and A3 to utilize UBCpthreads and pthreads, so test
 results will show more than dummy thread output

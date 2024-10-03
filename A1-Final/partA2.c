@@ -7,6 +7,7 @@
 #include <square.h>     
 #include <os.h>
 
+#define STACK_SIZE (2 << 22) 
 
 typedef struct {
     int index;
@@ -49,6 +50,7 @@ void PThread(void* arg) {
             SquareCounter(i, &info->counter);
         }
     }
+  
 
     /* Get elapsed time for the thread */
     elapsed = GetETimer(0);
@@ -70,11 +72,12 @@ int validInt(const char* str) {
     return 1;
 }
 
-int main(int argc, char *argv[]) {
+int mainp(int argc, char *argv[]) {
     PID* threads;
+    PID thread_pid;
     ThreadInfo* threadInfo;
     int numThreads, deadline, size, i;
-    char stack[512];
+    char threadName[20];
 
     /* Validate command-line arguments */
     if (argc != 4) {
@@ -84,8 +87,7 @@ int main(int argc, char *argv[]) {
 
     /* Validate input arguments */
     if (!validInt(argv[1]) || !validInt(argv[2]) || !validInt(argv[3])) {
-        fprintf(stderr, "Error: All arguments must be valid positive ints. \
-		       	\n");
+        fprintf(stderr, "Error: All arguments must be valid positive ints.\n");
         return 1;
     }
 
@@ -94,8 +96,22 @@ int main(int argc, char *argv[]) {
     size = atoi(argv[3]);
 
     /* Allocate memory for thread array and thread info */
-    threads = (PID*)malloc(numThreads * sizeof(PID));
-    threadInfo = (ThreadInfo*)malloc(numThreads * sizeof(ThreadInfo));
+    printf("Attempting to allocate memory for threads...\n");
+    threads = malloc(numThreads * sizeof(PID));
+    if (threads == NULL) {
+        fprintf(stderr, "Error allocating memory for threads.\n");
+        return 1;
+    }
+    printf("Memory allocation for threads successful.\n");
+
+    printf("Attempting to allocate memory for thread info...\n");
+    threadInfo = malloc(numThreads * sizeof(ThreadInfo));
+    if (threadInfo == NULL) {
+        fprintf(stderr, "Error allocating memory for thread info.\n");
+        free(threads);
+        return 1;
+    }
+    printf("Memory allocation for thread info successful.\n");
 
     /* Initialize threads */
     for (i = 0; i < numThreads; i++) {
@@ -103,28 +119,53 @@ int main(int argc, char *argv[]) {
         threadInfo[i].size = size;
         threadInfo[i].finished = false;
 
-        printf("Creating thread %d\n", i);
+        /* Create a unique name for each thread */
+        snprintf(threadName, sizeof(threadName), "thread_%d", i);
+
+        printf("Creating thread %d with name %s\n", i, threadName);
 
         /* Create thread using UBC Pthreads Create() function */
-        if (Create(PThread, 512, stack, &threadInfo[i], 0, 0) != 0) {
-            perror("Error creating thread");
+        threads[i] = Create(PThread, STACK_SIZE, threadName, (void*)&threadInfo[i], NORM, USR);
+        if (threads[i] == PNUL) {
+            printf("Error creating thread %d\n", i);
+            perror("Create failed");
             free(threads);
             free(threadInfo);
             return 1;
+        } else {
+            printf("Thread %d created nicely with PID: %ld\n", i, threads[i]);
         }
     }
 
+    /* thread_pid = MyPid();
+
+    
+    if (thread_pid == PNUL) {
+        printf("Error: Could not get PID for current process\n");
+    } else {
+        printf("Main process PID: %ld\n", thread_pid);
+    } */ 
+
+    printf("Sleeping for %d ticks.\n", deadline);
+
     /* Wait for the deadline */
-    Sleep(deadline * 1000);
+    /*Sleep(deadline * 100); */
     keepRunning = false;  /* Signal threads to stop */
 
     /* Cancel unfinished threads and print stats */
     for (i = 0; i < numThreads; i++) {
         if (!threadInfo[i].finished) {
             printf("Canceling thread %d\n", i);
-            Kill(threads[i]);
+            if (threads[i] != PNUL) {
+                Kill(threads[i]);
+            } else {
+                printf("Thread %d has an invalid PID, cannot cancel.\n", i);
+            }
+        } else {
+            printf("Thread %d already finished, skipping cancellation.\n", i);
         }
     }
+
 
     /* Clean up */
     free(threads);

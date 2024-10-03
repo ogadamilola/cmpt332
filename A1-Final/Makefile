@@ -12,7 +12,7 @@ UBCPTHREADS = /student/cmpt332/pthreads
 ifeq ($(OS),Windows_NT)
 all: partA1
 else
-all: $(EXE) partA2 partA3
+all: $(EXE) partA2 partA2_2 partA3
 endif
 
 # Executables
@@ -21,6 +21,9 @@ partA1: partA1.o square.o
 partA2: partA2.o square.o
 	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64 -o \
 	       	partA2 partA2.o square.o -lpthreads
+partA2_2: partA2_2.o square.o
+	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64 -o \
+	       	partA2_2 partA2_2.o square.o -lpthreads
 partA3: partA3.o square.o
 	$(CC) $(CFLAGS) -o partA3 partA3.o square.o -lpthread
 
@@ -55,6 +58,10 @@ partA1.o: partA1.c square.h
 partA2.o: partA2.c square.h
 	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -c partA2.c -I. -o partA2.o
 
+partA2_2.o: partA2_2.c square.h
+	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -c partA2_2.c -I. -o partA2_2.o
+
+
 partA3.o: partA3.c square.h
 	$(CC) $(CFLAGS) -c partA3.c -I. -o partA3.o
 
@@ -66,6 +73,6 @@ clean:
 ifeq ($(OS),Windows_NT)
 	del /Q *.o *.a partA1.exe mytestlist.exe 
 else
-	rm -f *.o *.a $(EXE) partA1.exe partA2 partA3
+	rm -f *.o *.a $(EXE) partA1.exe partA2 partA2_2 partA3
 endif
 

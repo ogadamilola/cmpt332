@@ -6,9 +6,9 @@
 #include <windows.h>
 #include <square.h>
 
-#define MAX_THREADS 8
+#define MAX_THREADS 100
 #define MAX_DEADLINE 200
-#define MAX_SIZE 1000
+#define MAX_SIZE 10000
 #define STACK_SIZE (2 << 22)
 
 /* Global variables */
