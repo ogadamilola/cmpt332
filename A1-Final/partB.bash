@@ -5,12 +5,20 @@
 
 
 OS=`uname`
-PROG="part$1"
+PROG="$1"
 INT='^[1-9][0-9]*$'
+
+MAX_THREADS=100
+MAX_DEADLINE=200
+MAX_SIZE=100000
 
 checkArgs() {
     if ! [[ $# == 3 && $1 =~ $INT && $2 =~ $INT && $3 =~ $INT ]]; then
         echo "Invalid arguments. Please provide 3 positive integers."
+        return 1
+    elif [[ $1 -gt $MAX_THREADS || $2 -gt $MAX_DEADLINE || \
+	    $3 -gt $MAX_SIZE ]]; then
+        echo "Error: Arguments exceed allowed upper bounds."
         return 1
     else
         return 0
@@ -22,9 +30,7 @@ main() {
         # Call checkArgs to validate input
         checkArgs $num_threads $deadline $size
         if [ $? -eq 0 ]; then
-            # Placeholder for program execution
-            echo "Got to procedure $PROG with THREADS=$num_threads, \
-		    DEADLINE=$deadline, SIZE=$size"
+            ./$PROG $num_threads $deadline $size
         fi
     done
 }
@@ -36,9 +42,9 @@ invalidInput() {
 
 if [ $# -eq 1 ]; then
     # Check if the OS matches what part the user is trying to run
-    if [[ $OS =~ MINGW* && $1 == "A1" ]]; then
+    if [[ $OS =~ MINGW* && $1 == "partA1" ]]; then
         main
-    elif [[ $OS =~ "Linux" ]] && [[ $1 =~ A[2-4] ]]; then
+    elif [[ $OS =~ "Linux" ]] && [[ $1 =~ partA[2-4] ]]; then
         main
     else
         invalidInput

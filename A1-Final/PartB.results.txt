@@ -1,0 +1,75 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+simply for debugging purposes
+
+THREADS DEADLINE SIZE > 4 3 200
+Invalid arguments. Please provide 3 positive integers.
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
+Creating threads
+Thread 1: Elapsed Time: 30164, d ms, 
+Invocations of Square(): 226703578291862067
+Thread 2: Elapsed Time: 3016 ms, Invocations of Square(): 243098538
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
+Creating threads
+Thread 1 threa0s: Elapsed Time: 3015ine = 3, siz3015200
+3015 ms, Invocations of Square(): 261170516
+
+
+$ ./partB.bash partA1
+THREADS DEADLINE SIZE > 2 2 200
+Invalid arguments. Please provide 3 positive integers.
+THREADS DEADLINE SIZE > 2 2 200
+Arguments parsed: threads = 2, deadline = 2, size = 200
+Creating threads
+./partB.bash: line 28:   286 Segmentation fault      
+(core dumped) ./$PROG $num_threads $deadline $size
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
+Creating threads
+THREADS DEADLINE SIZE >
+
+
+
+
+$ ./partB.bash partA1
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
+Creating threads
+Thread 2: Elapsed Time: 3015 ms, Invocations of Square(): 16852200
+Thread 0: Elapsed Time: 3015 ms, Invocations of Square(): 16805400
+Thread 0: Elapsed Time: 3015 ms, Invocations of Square(): 16805400
+Thread 1: Elapsed Time: 3015 ms, Invocations of Square(): 16816800
+All threads have completed. Program exiting.
+THREADS DEADLINE SIZE >
+
+
+
+
+
+$ ./partB.bash partA1
+THREADS DEADLINE SIZE > 4 3 200
+Arguments parsed: threads = 4, deadline = 3, size = 200
+Creating threads
+Thread 0: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 1: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 2: Elapsed Time: 0 ms, Invocations of Square(): 200
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 200
+All threads have completed. Program exiting.
+THREADS DEADLINE SIZE > 4 3 1000
+Invalid arguments. Please provide 3 positive integers.
+THREADS DEADLINE SIZE > 4 3 1000
+Arguments parsed: threads = 4, deadline = 3, size = 1000
+Creating threads
+Thread 0: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 1: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 3: Elapsed Time: 0 ms, Invocations of Square(): 1000
+Thread 2: Elapsed Time: 0 ms, Invocations of Square(): 1000
+All threads have completed. Program exiting.
+THREADS DEADLINE SIZE >
+
+
+
+

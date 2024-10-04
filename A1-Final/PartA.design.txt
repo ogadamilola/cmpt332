@@ -2,7 +2,8 @@
 # Zach Sousa zss zss473 11302839
 
 ***** Introduction *****
-        Part A aims to write a Windows program that creates multiple threads 
+
+Part A aims to write a Windows program that creates multiple threads 
 that each perform the same function in parallel until a deadline without 
 synchronization between the processes/threads.
 
@@ -15,6 +16,7 @@ in parallel.
 
 ***** Design decisions and changes made *****
 
+Part A1:
 Thread Control Without Synchronization: 
 We removed the use of WaitForMultipleObjects to avoid explicit synchronization 
 since apparently we forgot how to read. Instead, the threads run independently, 
@@ -37,7 +39,219 @@ CreateThread() for thread creation.
 Sleep() for making the main thread wait for the deadline.
 GetCurrentThreadId() to identify each thread during execution.
 
+
+PartA2:
+In the original design for Part A2, we employed a global boolean variable 
+keepRunning to control the termination of child threads. The threads would 
+periodically check this flag and continue running as long as the flag was set 
+to true. The parent thread would set keepRunning to false after the deadline 
+was reached, signaling the threads to stop execution.
+
+Each thread had a local counter that tracked the number of invocations of the 
+Square() function. Timing was handled using StartETimer() and GetETimer(), 
+which provided rough time measurements, and the parent thread slept for the 
+specified deadline using Sleep(). Threads were canceled manually if they hadn’t 
+finished by the deadline.
+
+In the old design, the parent and child threads shared logic within a single 
+function, which meant that the responsibilities of both the parent (main) 
+thread and the child threads were intermixed. This led to a more complex which
+in turn, was most likely generating the seg faults below.
+
+Over...
+
+Attempting to allocate memory for threads...
+Memory allocation for threads successful.
+Attempting to allocate memory for thread info...
+Memory allocation for thread info successful.
+Creating thread 0
+Creating thread 1
+Error: No process found with the name 'thread_0'.
+Segmentation fault (core dumped)
+
+and over...
+
+Attempting to allocate memory for threads...
+Memory allocation for threads successful.
+Attempting to allocate memory for thread info...
+Memory allocation for thread info successful.
+Creating thread 0
+Creating thread 1
+Creating thread 2
+Creating thread 3
+Error: No process found with the name 'thread_0'.
+
+Program received signal SIGSEGV, Segmentation fault.
+MyPid () at procMgmt.c:27
+27          retVal = GetPid( currp ); 
+
+and over...
+
+ola746@tux8:~/CMPT332/cmpt332-2024-group70/A1-Final> ./partA2 2 3 200
+Segmentation fault (core dumped)
+
+and over again.
+
+
+It appeared that there were issues with how we was using Create() and MyPid. 
+Namely, the pointer was either NULL or invalid
+
+Program received signal SIGSEGV, Segmentation fault.
+MyPid () at procMgmt.c:27
+27          retVal = GetPid( currp );
+
+After lots of pain, we decided to change up the implementation.
+
+New implementation:
+
+By separating the parent and child logic into distinct functions 
+(parentThread() and childThread()), the responsibilities are clearly divided. 
+The parent thread is responsible for managing the lifecycle of the child 
+threads, while each child thread is responsible for performing its task (
+computing squares and tracking time).
+
+void childThread(void* arg) {
+    int i;
+    size_t count;
+    long start_time;
+    PID my_pid;
+    long run_time;
+    ThreadInfo* info = (ThreadInfo*)arg;
+    count = 0;
+    start_time = Time();
+    my_pid = MyPid();
+
+    /* Child thread computes squares */
+    for (i = 1; i <= info->size && keepRunning; i++) {
+        Square(i);
+        count++;
+    }
+
+    /* Get the elapsed time for the thread */
+    run_time = (Time() - start_time) * 10;
+    info->elapsed = run_time;
+    square_counts[my_pid - 2] = count;
+
+    /* Mark completion */
+    printf("Thread %d: No. of Square calls: %lu, Elapsed time: %ld ms\n",
+           info->index, square_counts[my_pid - 2], info->elapsed);
+    Pexit();
+}
+
+void parentThread(int* args) {
+    int i;
+    int numThreads;
+    int deadline;
+    int size;
+    PID* threads;
+    ThreadInfo* threadInfo;
+
+    /* Parse arguments */
+    numThreads = args[0];
+    deadline = args[1];
+    size = args[2];
+
+    /* Allocate memory for thread info and threads */
+    threads = malloc(numThreads * sizeof(PID));
+    threadInfo = malloc(numThreads * sizeof(ThreadInfo));
+    square_counts = malloc(numThreads * sizeof(size_t));
+
+    if (!threads || !threadInfo || !square_counts) {
+        fprintf(stderr, "Error: Memory allocation failed\n");
+        exit(1);
+    }
+
+    /* Create child threads */
+    for (i = 0; i < numThreads; i++) {
+        threadInfo[i].index = i;
+        threadInfo[i].size = size;
+        square_counts[i] = 0;
+
+        /* Create each child thread */
+        threads[i] = Create(childThread, STACK_SIZE, "childThread", \
+              &threadInfo[i], NORM, USR);
+        if (threads[i] == PNUL) {
+            fprintf(stderr, "Error creating thread %d\n", i);
+            free(threads);
+            free(threadInfo);
+            free(square_counts);
+            exit(1);
+        }
+        printf("Thread %d created.\n", i);
+    }
+
+    /* Parent thread sleeps until the deadline */
+    printf("Parent thread sleeping for %d seconds.\n", deadline);
+    Sleep(deadline * 100);
+
+    /* Kill any threads still running after the deadline */
+    for (i = 2; i < numThreads + 2; i++) {
+        if (PExists(i)) {
+            if (Kill(i) == PNUL) {
+                fprintf(stderr, "Kill thread error for thread %d\n", i);
+            }
+            printf("Thread %d: No. of Square calls: %lu, \
+                    Elapsed time: %d ms\n",
+                   i, square_counts[i - 2], deadline * 1000);
+        }
+    }
+
+    /* Clean up */
+    free(threads);
+    free(threadInfo);
+    free(square_counts);
+    Pexit();
+}
+
+
+Direct Thread Control with Kill(): Instead of relying on a global flag 
+keepRunning, we now use the Kill() function to terminate any child threads that
+are still running after the deadline is reached. The parent thread tracks the 
+progress of the child threads and explicitly terminates any that are still 
+running.
+
+Tracking Invocations of Square() Using Global Array: In the new design, we use 
+a global array square_counts[] indexed by the thread's process ID (PID) to 
+track the number of times each thread calls the Square() function. This is more 
+efficient and allows for thread-local storage (TLS) without the need for shared 
+memory across threads. The count for each thread is stored in square_counts[], 
+indexed by the thread's PID minus 2 (to match system-level PID indexing).
+
+size_t* square_counts;  /* Global array to track square calls per thread */
+
+/* Track invocations of Square() */
+for (i = 1; i <= info->size && keepRunning; i++) {
+    Square(i);
+    count++;  /* Track number of square invocations */
+}
+
+square_counts[my_pid - 2] = count;
+
+
+PartA3:
+Removal of keepRunning:
+The original design used a global boolean variable, keepRunning, to signal when
+threads should stop executing. However, this was replaced with pthread_cancel() 
+to cancel threads after the deadline. Each thread checks for cancellation 
+points explicitly using pthread_testcancel() to ensure proper termination 
+without synchronization.
+
+Thread Termination with pthread_cancel():
+Instead of relying on keepRunning, we now use pthread_cancel() to stop threads
+after the deadline. Each thread is canceled by the main thread once the 
+deadline is reached. This ensures that threads are stopped in a controlled 
+manner, and any unfinished threads are appropriately terminated by the parent 
+thread.
+
+Use of pthread_detach():
+Threads are now detached using pthread_detach() immediately after being 
+created. This ensures that threads do not need to be joined by the parent 
+thread and can exit cleanly when finished or canceled. This change eliminates 
+the need for explicit synchronization while handling thread lifecycle.
+
+
 ***** Code Structure *****
+
 The main function creates M child threads and then sleeps until the specified
 deadline.
 Each child thread executes the Square() function in parallel, calculating 
@@ -45,7 +259,33 @@ squares for positive integers.
 They continuously check the 'keepRunning' variable to ensure timely termination
 upon the parent's signal.
 Each thread has its own counter in TLS, which counts the number of times 
-Square() is invoked by that thread.
+Square() is invoked by that thread. (TLS is partA1 only)
+
+In partA2, we defined this struct:
+
+typedef struct {
+    int index;
+    int size;      /* The size to compute squares */
+    long elapsed;  /* Time taken by the thread */
+} ThreadInfo;
+
+The ThreadInfo struct is a way to encapsulate the important data for each 
+thread (its index, the number of squares to compute, and the time it takes to 
+finish).
+It allows the parent thread to pass specific information to the child threads 
+and helps the child threads report back their progress and performance.
+
+In partA3, it differs slightly:
+
+typedef struct {
+    int index;
+    int counter;                 /* Count of invocations of Square */
+    struct timeval start_time;   /* Start time for the thread */
+    int size;                    /* The size to compute squares */
+} ThreadInfo;
+
+The only difference is the additional field start_time. In this variation, each
+thread is responsible for keeping track of time directly.
 
 ***** Testing Strategy *****
 To validate the program's functionality, we plan to run several test cases, 

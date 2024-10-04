@@ -21,15 +21,12 @@ complete their execution.
 Expected Result: The program should terminate all threads correctly after the 
 deadline and print the statistics of each thread.
 
-
-/* Will be tested in the next phase */
 Objective: Validate the program's behavior with a large number of threads.
 Test Case: Run the program with a very large number of threads 
 (e.g., 1000 threads).
 Expected Result: The program should handle the large number of threads without 
 crashing or producing errors.
 
-/* Will be tested in the next phase */
 Objective: Validate the program's behavior with a very large size for 
 calculations.
 Test Case: Run the program with a very large size (e.g., size = 10000).

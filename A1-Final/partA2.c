@@ -3,134 +3,147 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <pthread.h>
-#include <unistd.h>
 #include <stdbool.h>
-#include <sys/time.h>
+#include <os.h>
 #include <square.h>
 
+#define STACK_SIZE (2 << 22)
+
+
+size_t* square_counts; /* Global array to track square calls per thread */
+bool keepRunning = true;
 
 typedef struct {
     int index;
-    int counter;                 /* Count of invocations of Square */
-    struct timeval start_time;    /* Start time for the thread */
-    int size;                    /* The size to compute squares */
-    bool finished;               /* Whether the thread is finished */
+    int size;      /* The size to compute squares */
+    long elapsed;  /* Time taken by the thread */
 } ThreadInfo;
 
-
-bool keepRunning = true;
-
-
-/* Function to print thread stats */
-void printStats(ThreadInfo* info) {
-    struct timeval end_time;
-    long elapsed;
-    gettimeofday(&end_time, NULL);
-    elapsed = (end_time.tv_sec - info->start_time.tv_sec) * 1000 +
-              (end_time.tv_usec - info->start_time.tv_usec) / 1000;
-    printf("Thread %d (unfinished):\n", info->index);
-    printf("\tElapsed Time: %ld ms\n", elapsed);
-    printf("\tNumber of Invocations of Square(): %d\n", info->counter);
-}
-
-
-/* Function to count invocations of Square
- * increments counter for each invocation of Square
- */
-int SquareCounter(int N, int* counter) {
-    (*counter)++;
-    return Square(N);  
-}
-
-
-/* Thread function */
-void* PThread(void* arg) {
-    ThreadInfo* info = (ThreadInfo*)arg;
+/* Function for the child threads */
+void childThread(void* arg) {
     int i;
+    size_t count;
+    long start_time;
+    PID my_pid;
+    long run_time;
+    ThreadInfo* info = (ThreadInfo*)arg;
+    count = 0;
+    start_time = Time();
+    my_pid = MyPid();      
 
-    info->counter = 0;
-
-    while (keepRunning) {
-        for (i = 1; i <= info->size; i++) {
-            SquareCounter(i, &info->counter);
-        }
+    /* Child thread computes squares */
+    for (i = 1; i <= info->size && keepRunning; i++) {
+        Square(i);
+        count++;
     }
 
-    info->finished = true;
-    return NULL;
+    /* Get the elapsed time for the thread */
+    run_time = (Time() - start_time) * 10;
+    info->elapsed = run_time;
+    square_counts[my_pid - 2] = count;
+
+    /* Mark completion */
+    printf("Thread %d: No. of Square calls: %lu, Elapsed time: %ld ms\n",
+           info->index, square_counts[my_pid - 2], info->elapsed);
+    Pexit();
 }
 
-
-/* Check if an argument is a valid positive integer */
-int validInt(const char* str) {
-    char* endptr;
-    long value = strtol(str, &endptr, 10);
-    if (*endptr != '\0' || value <= 0) {
-        return 0;
-    }
-    return 1;
-}
-
-int main(int argc, char *argv[]) {
-    int numThreads, deadline, size, i;
-    pthread_t* threads;
+/* Function for the parent thread */
+void parentThread(int* args) {
+    int i;
+    int numThreads;
+    int deadline;
+    int size;
+    PID* threads;
     ThreadInfo* threadInfo;
 
-    /* Validate command-line arguments */
-    if (argc != 4) {
-        fprintf(stderr, "Usage: %s threads deadline size\n", argv[0]);
-        return 1;
+    /* Parse arguments */
+    numThreads = args[0];
+    deadline = args[1];
+    size = args[2];
+
+    /* Allocate memory for thread info and threads */
+    threads = malloc(numThreads * sizeof(PID));
+    threadInfo = malloc(numThreads * sizeof(ThreadInfo));
+    square_counts = malloc(numThreads * sizeof(size_t));
+
+    if (!threads || !threadInfo || !square_counts) {
+        fprintf(stderr, "Error: Memory allocation failed\n");
+        exit(1);
     }
 
-    /* Validate input arguments */
-    if (!validInt(argv[1]) || !validInt(argv[2]) || !validInt(argv[3])) {
-        fprintf(stderr, "Error: All arguments must be valid positive integers.\
-		       	\n");
-        return 1;
-    }
-
-    numThreads = atoi(argv[1]);
-    deadline = atoi(argv[2]);
-    size = atoi(argv[3]);
-
-    /* Allocate memory for thread array and thread info */
-    threads = (pthread_t*)malloc(numThreads * sizeof(pthread_t));
-    threadInfo = (ThreadInfo*)malloc(numThreads * sizeof(ThreadInfo));
-
-    /* Initialize threads */
+    /* Create child threads */
     for (i = 0; i < numThreads; i++) {
         threadInfo[i].index = i;
         threadInfo[i].size = size;
-        threadInfo[i].finished = false;
-        gettimeofday(&threadInfo[i].start_time, NULL);
-	printf("Creating thread %d\n", i);
+        square_counts[i] = 0;
 
-        if (pthread_create(&threads[i], NULL, PThread, &threadInfo[i]) != 0) {
-            perror("Error creating thread");
+        /* Create each child thread */
+        threads[i] = Create(childThread, STACK_SIZE,
+			"childThread", &threadInfo[i], NORM, USR);
+        if (threads[i] == PNUL) {
+            fprintf(stderr, "Error creating thread %d\n", i);
             free(threads);
             free(threadInfo);
-            return 1;
+            free(square_counts);
+            exit(1);
         }
+        printf("Thread %d created.\n", i);
     }
 
-    /* Wait for the deadline */
-    sleep(deadline);
-    keepRunning = false;  /*  Signal threads to stop */
+    /* Parent thread sleeps until the deadline */
+    printf("Parent thread sleeping for %d seconds.\n", deadline);
+    Sleep(deadline * 100);
 
-    /* Cancel unfinished threads and print stats */
-    for (i = 0; i < numThreads; i++) {
-        if (!threadInfo[i].finished) {
-	    printf("Canceling thread %d\n", i);
-            pthread_cancel(threads[i]);
+    /* Kill any threads still running after the deadline */
+    for (i = 2; i < numThreads + 2; i++) {
+        if (PExists(i)) {
+            if (Kill(i) == PNUL) {
+                fprintf(stderr, "Kill thread error for thread %d\n", i);
+            }
+            printf("Thread %d: No. of Square calls: %lu, Elapsed time: %d ms\n",
+                   i, square_counts[i - 2], deadline * 1000);
         }
-	printStats(&threadInfo[i]);
     }
 
     /* Clean up */
     free(threads);
     free(threadInfo);
-
-    printf("All threads have completed.\n");
-    return 0;
+    free(square_counts);
+    Pexit();
 }
+
+int mainp(int argc, char *argv[]) {
+    int* args;
+    int numThreads;
+    int deadline;
+    int size;
+
+    if (argc != 4) {
+        fprintf(stderr, "Usage: %s <numThreads> <deadline> <size>\n", argv[0]);
+        return 1;
+    }
+
+    /* Parse command-line arguments */
+    numThreads = atoi(argv[1]);
+    deadline = atoi(argv[2]);
+    size = atoi(argv[3]);
+
+
+    /* Allocate space for arguments */
+    args = malloc(sizeof(int) * 3);
+    args[0] = numThreads;
+    args[1] = deadline;
+    args[2] = size;
+
+    /* Create the parent thread */
+    if (Create(parentThread, STACK_SIZE, "parent_thread", args, HIGH, USR) 
+		    == PNUL) {
+        fprintf(stderr, "Error: Could not create parent thread\n");
+        free(args);
+        exit(EXIT_FAILURE);
+    }
+
+    return EXIT_SUCCESS;
+}
+

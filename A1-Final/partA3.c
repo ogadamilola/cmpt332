@@ -15,21 +15,17 @@ typedef struct {
     int counter;                 /* Count of invocations of Square */
     struct timeval start_time;   /* Start time for the thread */
     int size;                    /* The size to compute squares */
-    bool finished;               /* Whether the thread is finished */
 } ThreadInfo;
 
 
-bool keepRunning = true;
-
-
 /* Function to print thread stats */
-void printStats(ThreadInfo* info) {
+void printStats(ThreadInfo* info, bool status) {
     struct timeval end_time;
     long elapsed;
     gettimeofday(&end_time, NULL);
     elapsed = (end_time.tv_sec - info->start_time.tv_sec) * 1000 +
               (end_time.tv_usec - info->start_time.tv_usec) / 1000;
-    printf("Thread %d (unfinished):\n", info->index);
+    printf("Thread %d (%s):\n", info->index, status ? "canceled" : "finished");
     printf("\tElapsed Time: %ld ms\n", elapsed);
     printf("\tNumber of Invocations of Square(): %d\n", info->counter);
 }
@@ -51,13 +47,10 @@ void* PThread(void* arg) {
 
     info->counter = 0;
 
-    while (keepRunning) {
-        for (i = 1; i <= info->size; i++) {
-            SquareCounter(i, &info->counter);
-        }
+    for (i = 1; i <= info->size; i++) {
+         SquareCounter(i, &info->counter);
     }
 
-    info->finished = true;
     pthread_exit(NULL);
 }
 
@@ -73,7 +66,7 @@ int validInt(const char* str) {
 }
 
 int main(int argc, char *argv[]) {
-    int numThreads, deadline, size, i;
+    int numThreads, deadline, size, i, status;
     pthread_t* threads;
     ThreadInfo* threadInfo;
 
@@ -102,7 +95,6 @@ int main(int argc, char *argv[]) {
     for (i = 0; i < numThreads; i++) {
         threadInfo[i].index = i;
         threadInfo[i].size = size;
-        threadInfo[i].finished = false;
         gettimeofday(&threadInfo[i].start_time, NULL);
         printf("Creating thread %d\n", i);
 
@@ -112,23 +104,26 @@ int main(int argc, char *argv[]) {
             free(threadInfo);
             return 1;
         }
+
+	pthread_detach(threads[i]);
     }
 
     /* Wait for the deadline */
     sleep(deadline);
-    keepRunning = false;  /*  Signal threads to stop */
 
-    /* Join threads to ensure all threads are properly terminated */
+    /* Cancel any remaining threads after the deadline */
     for (i = 0; i < numThreads; i++) {
-        pthread_join(threads[i], NULL);
-        printStats(&threadInfo[i]);
+        if (threadInfo[i].counter < size) {
+	    status = pthread_cancel(threads[i]);
+	    printStats(&threadInfo[i], status == 0);
+	} else {
+	    printStats(&threadInfo[i], false);
+	}
     }
 
-    /* Clean up */
     free(threads);
     free(threadInfo);
 
-    printf("All threads have completed.\n");
+    printf("All threads complete\n");
     return 0;
 }
-
