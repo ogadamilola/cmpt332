@@ -53,7 +53,7 @@ void unboard(int value) {
 }
 
 void init(int value) {
-    /* Free existing semaphores if they exist */
+    P(testing);
     if (boardQueue > 0) FreeSem(boardQueue);
     if (unboardQueue > 0) FreeSem(unboardQueue);
     if (allAboard > 0) FreeSem(allAboard);
@@ -61,7 +61,6 @@ void init(int value) {
     if (mutex1 > 0) FreeSem(mutex1);
     if (mutex2 > 0) FreeSem(mutex2);
 
-    /* Create new semaphores */
     boardQueue = NewSem(0);
     unboardQueue = NewSem(0);
     allAboard = NewSem(1);
@@ -69,7 +68,6 @@ void init(int value) {
     mutex1 = NewSem(1);
     mutex2 = NewSem(1);
 
-    /* Reset global variables */
     boarders = 0;
     unboarders = 0;
     current_passengers = 0;
@@ -102,15 +100,16 @@ void car(int value) {
     Pexit();
 }
 
-
 void passenger(int value) {
+    P(mutex1);
     current_passengers += 1;
+    V(mutex1);
+
     P(boardQueue);
     board(value);
 
     P(mutex1);
     boarders += 1;
-
     if (boarders == C) {
         V(allAboard);
         boarders = 0;
@@ -128,6 +127,7 @@ void passenger(int value) {
         unboarders = 0;
     }
     V(mutex2);
+
     Pexit();
 }
 

@@ -13,16 +13,26 @@ int mainp(int argc, char *argv[]) {
 
     testing = NewSem(1);
 
-
+    printf("C > n test\n");
     C = 8;
-    n = 16;
+    n = 7;
     start(C, n);
-    P(testing);
 
+    printf("C is negative test\n");
+    C = -1;
+    n = 7;
+    start(C, n);
 
+    printf("C > n test\n");
+    C = 8;
+    n = -7;
+    start(C, n);
+
+    printf("Regular test\n");
     C = 8;
     n = 19;
     start(C, n);
+
 
     return 0;
 }
