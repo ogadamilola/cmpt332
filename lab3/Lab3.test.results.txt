@@ -1,0 +1,58 @@
+zss473@tux8:~/labs/lab3> ./Lab3.executable
+C > n test
+C must be strictly smaller than n.
+C is negative test
+C and n must both be greater than 0.
+C > n test
+C must be strictly smaller than n.
+Regular test
+Car is loading passengers.
+Car is running.
+Passenger 928842512 is boarding the car.
+Passenger 928846704 is boarding the car.
+Passenger 928842544 is boarding the car.
+Passenger 928842576 is boarding the car.
+Passenger 928842608 is boarding the car.
+Passenger 928842640 is boarding the car.
+Passenger 928842672 is boarding the car.
+Passenger 928842704 is boarding the car.
+Car is unloading passengers.
+Passenger 928842512 is unboarding the car.
+Passenger 928846704 is unboarding the car.
+Passenger 928842544 is unboarding the car.
+Passenger 928842576 is unboarding the car.
+Passenger 928842608 is unboarding the car.
+Passenger 928842640 is unboarding the car.
+Passenger 928842672 is unboarding the car.
+Passenger 928842704 is unboarding the car.
+Car is loading passengers.
+Passenger 928875904 is boarding the car.
+Passenger 928875936 is boarding the car.
+Passenger 928875968 is boarding the car.
+Passenger 928882176 is boarding the car.
+Passenger 928882208 is boarding the car.
+Passenger 928882240 is boarding the car.
+Passenger 928882272 is boarding the car.
+Passenger 928882304 is boarding the car.
+Car is running.
+Car is unloading passengers.
+Passenger 928875904 is unboarding the car.
+Passenger 928875936 is unboarding the car.
+Passenger 928875968 is unboarding the car.
+Passenger 928882176 is unboarding the car.
+Passenger 928882208 is unboarding the car.
+Passenger 928882240 is unboarding the car.
+Passenger 928882272 is unboarding the car.
+Passenger 928882304 is unboarding the car.
+Car is loading passengers.
+Passenger 928882336 is boarding the car.
+Passenger 928882368 is boarding the car.
+Passenger 928882400 is boarding the car.
+Car is running.
+Car is unloading passengers.
+Passenger 928882336 is unboarding the car.
+Passenger 928882368 is unboarding the car.
+Passenger 928882400 is unboarding the car.
+All passengers have been unboarded. Exiting the car.
+
+exiting threads
