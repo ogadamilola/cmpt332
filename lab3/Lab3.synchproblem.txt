@@ -22,12 +22,15 @@ Knowns:
 -Passenger cannot board until car has invoked unload.
 
 Implementation:
-Semaphore C starts at some n
-Car invokes load()
-Passengers invoke board()
-As passengers board it decrements to 0
-When C == 0 car should invoke run()
-When it is done car invokes unload
-Passengers invoke unboard()
-C will increment to some n
-And the process repeats
+Passenger threads invoke mutex1 to incrmeent cur passengers
+passenger thread also increments boardqueue semaphore
+In car thread if car isnt full decrement boardqueue
+While car invokes load passengers invoke mutex1 to get on one at a time
+When it is full invoke allABoard semaphore to stop boarding
+Then unload and increment unboardqueue while its less then C
+While car invokes unload passengers invoke mutex1 to get off one at a time
+When everyone is off invoke allAshore semaphore
+Mutex2 to check if all passengers have riden yet
+Both threads exit when complete
+
+The finished executable is named Lab3.executable
