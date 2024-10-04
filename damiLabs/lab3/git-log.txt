@@ -1,0 +1,53 @@
+commit 1b981a921e6850ba032301c6e05b516302fe791c
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 17:50:39 2024 -0600
+
+    formatting and naming
+
+commit 327d7b3467c81aacf1d3455c316e517b72d4e659
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 17:48:09 2024 -0600
+
+    added Lab3.synchproblem.txt
+
+commit d5026bd87c05010be276c52dfeb6b346f597c496
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 17:13:10 2024 -0600
+
+    Fixed some compilations bugs
+
+commit 575a9e253a4585f72760352e9641de79fd63ec97
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 17:06:06 2024 -0600
+
+    Add .h file, testsynch, additions to makefile
+
+commit 913d54d657972447ba7e7531b3db5f3e14f1419b
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 16:18:12 2024 -0600
+
+    implemented customer and mainp
+
+commit b37e4d42f136beec63f7f7914b366f2513515aa4
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 15:47:06 2024 -0600
+
+    Implemented barber and started on makefile
+
+commit b597be3b9c985c776e9bb8362cd4e42fdd9c70d9
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 15:31:35 2024 -0600
+
+    Added Lab3.kernel-config.txt
+
+commit 9e26dd82a83d383c12c0ea692dc43f781be0ffc1
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 3 15:02:14 2024 -0600
+
+    Not really initial commit but yeah, add penguin.txt
+
+commit 41fe5fa0efdb60a4778d9d807b4eb06a74afbec9
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 18:18:32 2024 -0600
+
+
