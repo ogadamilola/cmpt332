@@ -1,3 +1,7 @@
+Zach Sousa
+Zss473
+11302839
+
 zss473@tux8:~/labs/lab3> ./Lab3.executable
 C > n test
 C must be strictly smaller than n.
