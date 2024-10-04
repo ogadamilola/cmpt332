@@ -1,3 +1,11 @@
+#Zach Sousa
+#Zss473
+#11302839
+
+#Keven Kelly
+#klk808
+#11243173
+
 .PHONY: all clean
 
 CC = gcc
