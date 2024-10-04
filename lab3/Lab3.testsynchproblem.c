@@ -5,16 +5,23 @@
 #include <os.h>
 #include <synch.h>
 
+extern int testing;
+
 int mainp(int argc, char *argv[]) {
     int C;
     int n;
 
-    C = 8;
-    n = 4;
-    start(C, n);
+    testing = NewSem(1);
+
 
     C = 8;
-    n = 4;
+    n = 16;
+    start(C, n);
+    P(testing);
+
+
+    C = 8;
+    n = 19;
     start(C, n);
 
     return 0;
