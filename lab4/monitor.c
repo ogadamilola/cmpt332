@@ -6,16 +6,25 @@
 LIST *enterq;
 LIST *urgentq;
 LIST **cv_waitinglist;
+RttThreadId serverID;
+void *msg;
+void *out;
+u_int len = 500;
+RttThreadId threadID;
 
 
 
-RTTTHREAD MonServer(void *arg){
-    return;
+
+
+
+RTTTHREAD MonServer(void *arg) {
+    while (1) {
+        RttReceive(&threadID, out, &len);
+    }
 }
 
 void RttMonInit(int numConds){
     RttSchAttr attr;
-    RttThreadId serverID;
     int temp;
     int i;
 
@@ -37,17 +46,29 @@ void RttMonInit(int numConds){
 }
 
 void RttMonEnter(){
-    return;
+    int temp;
+    msg = "Entering";
+    temp = RttSend(serverID, msg, len, msg, &len);
+    if (temp == RTTFAILED) perror("RttSend");
 }
 
 void RttMonLeave(){
-    return;
+    int temp;
+    msg = "Leaving";
+    temp = RttSend(serverID, msg, len, msg, &len);
+    if (temp == RTTFAILED) perror("RttSend");
 }
 
 void RttMonWait(int CV){
-    return;
+    int temp;
+    msg = "Wait";
+    temp = RttSend(serverID, msg, len, msg, &len);
+    if (temp == RTTFAILED) perror("RttSend");
 }
 
 void RttMonSignal(int CV){
-    return;
+    int temp;
+    msg = "Signal";
+    temp = RttSend(serverID, msg, len, msg, &len);
+    if (temp == RTTFAILED) perror("RttSend");
 }
