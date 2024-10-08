@@ -1,19 +1,19 @@
 .PHONY: all clean
 
 CPPFLAGS = -I. -I/student/cmpt332/rtt/include -I/usr/include/tirpc
-LLFLAGS = -L/student/cmpt332/rtt/lib/Linuxx86_64/ -lRtt -lRttUtils -ltirpc
+LLFLAGS = -L. -L/student/cmpt332/rtt/lib/Linuxx86_64/ -lRtt -lRttUtils -ltirpc -llist
 CFLAGS = -g -std=gnu90 -Wall -pedantic $(CPPFLAGS)
 
-monitor: reader-writer.o reader-writer-monitor.o monitor.o
+reader_writer: reader-writer.o reader-writer-monitor.o monitor.o list.h
 	gcc $(CFLAGS) reader-writer.o reader-writer-monitor.o monitor.o -o monitor $(LLFLAGS)
 
-reader-writer.o: reader-writer.c monitor.h
+reader-writer.o: reader-writer.c monitor.h list.h
 	gcc $(CFLAGS) -c reader-writer.c
 
-reader-writer-monitor.o: reader-writer-monitor.c monitor.h
+reader-writer-monitor.o: reader-writer-monitor.c monitor.h list.h
 	gcc $(CFLAGS) -c reader-writer-monitor.c
 
-monitor.o: monitor.c monitor.h
+monitor.o: monitor.c monitor.h list.h
 	gcc $(CFLAGS) -c monitor.c
 
 clean:
