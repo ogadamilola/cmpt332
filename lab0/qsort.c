@@ -22,19 +22,20 @@ void myQsort(void *v[], int left, int right, Comparator comp)
     int index, last;
 
 
-    if (left >= right)  
+    if (left >= right)
         return;
 
     (*swap)(v, left, (left + right)/2);
     last = left;
 
-    for (index = left+1; index < right; index++)
-      {
-	if ((*comp)(v[index],v[left]) < 0)
-	  (*swap)(v, ++last, index);
-      }
-           
+    for (index = left+1; index <= right; index++)
+    {
+        if ((*comp)(v[index],v[left]) < 0)
+            (*swap)(v, ++last, index);
+    }
+
     (*swap)(v, left, last);
     myQsort(v, left, last-1, comp);
     myQsort(v, last+1, right, comp);
 }
+
