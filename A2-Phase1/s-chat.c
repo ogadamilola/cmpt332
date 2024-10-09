@@ -8,35 +8,42 @@
 #include <rtthreads.h>
 #include <RttCommon.h>
 
-RTTTHREAD Server(void* arg){
+#define STACK_SIZE 16000
+
+static RttThreadId serverThread, keyboardThread, 
+       receiveThread, screenThread, transmitThread;
+
+static RttSem sem;
+
+RTTTHREAD Server() {
     if (arg != NULL) {
         perror("Error in Thread Creation: Server");
     }
     printf("Created Server Thread\n");
 }
 
-RTTTHREAD keyboardInput(void* arg){
+RTTTHREAD keyboardInput(void* arg ){
     if (arg != NULL) {
         perror("Error in Thread Creation: keyboardInput");
     }
     printf("Created keyboardInput Thread\n");
 }
 
-RTTTHREAD udpReceiving(void* arg){
+RTTTHREAD udpReceiving(void* arg) {
     if (arg != NULL) {
         perror("Error in Thread Creation: udpReceiving");
     }
     printf("Created udpReceiving Thread\n");
 }
 
-RTTTHREAD screenPrinting(void* arg){
+RTTTHREAD screenPrinting(void* arg) {
     if (arg != NULL) {
         perror("Error in Thread Creation: screenPrinting");
-    }
+    } 
     printf("Created screenPrinting Thread\n");
 }
 
-RTTTHREAD udpTransmitting(void* arg){
+RTTTHREAD udpTransmitting(void* arg) {
     if (arg != NULL) {
         perror("Error in Thread Creation: udpTransmitting");
     }
@@ -44,5 +51,25 @@ RTTTHREAD udpTransmitting(void* arg){
 }
 
 
+mainp() {
+    RttSchAttr attrs;
 
+    RttAllocSem(&sem, 1, RTTFCFS);
+
+    attrs.startingtime = RTTZEROTIME;
+    attrs.priority = RTTHIGH;
+    attrs.deadline = RTTNODEADLINE;
+    RttCreate(&serverThread, (void (*)())Server, STACK_SIZE, "Server",
+                      (void *)NULL, attrs, RTTUSR);
+    RttCreate(&keyboardThread, (void (*)())keyboardInput, STACK_SIZE, 
+		    "Keyboard", (void *)NULL, attrs, RTTUSR);
+    RttCreate(&receiveThread, (void (*)())udpReceiving, STACK_SIZE, 
+		    "Receiving", (void *)NULL, attrs, RTTUSR);
+    RttCreate(&screenThread, (void (*)())screenPrinting, STACK_SIZE, "Screen",
+                      (void *)NULL, attrs, RTTUSR);
+    RttCreate(&transmitThread, (void (*)())udpTransmitting, STACK_SIZE, 
+		    "Transmit", (void *)NULL, attr, RTTUSR);
+    printf("Threads Created.\n");
+
+}
 

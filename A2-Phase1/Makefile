@@ -5,27 +5,26 @@
 
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
-LIB = liblist.a
-UBCPTHREADS = /student/cmpt332/pthreads
+#LIB = liblist.a
+UBCPTHREADS = /student/cmpt332/rtt
 
 # Executables
 
 # Build the list library
-$(LIB): list_adders.o list_movers.o list_removers.o
-	ar rcs $(LIB) list_adders.o list_movers.o list_removers.o
+# $(LIB): list_adders.o list_movers.o list_removers.o
+#	ar rcs $(LIB) list_adders.o list_movers.o list_removers.o
 
-list_adders.o: list_adders.c list.h
-	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
+# list_adders.o: list_adders.c list.h
+#	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
 
-list_movers.o: list_movers.c list.h
-	$(CC) $(CFLAGS) -c list_movers.c -I. -o list_movers.o
+# list_movers.o: list_movers.c list.h
+#	$(CC) $(CFLAGS) -c list_movers.c -I. -o list_movers.o
 
-list_removers.o: list_removers.c list.h
-	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
+# list_removers.o: list_removers.c list.h
+#	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
 
-#### Placeholders ####
-# Part A1-3 (maybe 4 eventually)
+s-chat: 
 partA1.o: partA1.c square.h
 	$(CC) $(CFLAGS) -c partA1.c -I. -o partA1.o
 
