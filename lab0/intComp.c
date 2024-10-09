@@ -23,9 +23,8 @@ int compareInt(void *first, void *second)
     int a = atoi(first);
     int b = atoi(second);
 
-    if (a < b) {
+    if (a < b)
         return -1;
-    }
     else if (a > b)
         return 1;
     else

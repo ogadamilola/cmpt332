@@ -29,7 +29,10 @@ int compareComplex(void *first, void *second)
   Complex *cSnd;
 
   int sizeFirst, sizeSecond;
-  
+
+  cFirst = (Complex*)malloc(sizeof(Complex));
+  cSnd = (Complex*)malloc(sizeof(Complex));
+
   cFirst->real = strtol(first, &index, 10);
   cFirst->imag = strtol(index, NULL, 10);
   cSnd->real = strtol(second, &index, 10);
@@ -37,6 +40,9 @@ int compareComplex(void *first, void *second)
 
   sizeFirst = sqrt(cFirst->real * cFirst->real + cFirst->imag * cFirst->imag);
   sizeSecond = sqrt(cSnd->real * cSnd->real + cSnd->imag * cSnd->imag);
+
+  free(cFirst);
+  free(cSnd);
 
   if (sizeFirst < sizeSecond)
     return(-1);

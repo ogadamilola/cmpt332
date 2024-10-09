@@ -54,7 +54,6 @@ int readlines(char *lineptr[], int maxlines)
 
 void writelines(char *lineptr[], int nlines)
 {
-  int linenum;
   while (nlines-- >0)
     printf("%s\n", *lineptr++);
 }

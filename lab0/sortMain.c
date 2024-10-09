@@ -16,7 +16,7 @@ ZSS473
 
 #include <qsort.h>
 
-enum sType 
+enum sType
   {
     STRING, INTEGER, DOUBLE, COMPLEX
   };
@@ -31,7 +31,7 @@ int main(int argc, char *argv[])
   int nlines;
   enum sType sortType = STRING;
   int (*comparing)(void*, void*);
-  
+
 
   if (argc != 2)
     {
@@ -45,19 +45,19 @@ int main(int argc, char *argv[])
   if (sortType == STRING) comparing = (Comparator) strcmp;
   if (sortType == INTEGER) comparing = compareInt;
   if (sortType == DOUBLE) comparing = compareDouble;
-  if (sortType == COMPLEX) comparing = compareComplex; 
+  if (sortType == COMPLEX) comparing = compareComplex;
 
 
-  
+
   if ((nlines = readlines(lineptr, MAXLINES)) >=0)
     {
       printf("UNSORTED ORDER\n");
       writelines(lineptr, nlines);
-      
+
       myQsort ((void **)lineptr, 0, nlines-1, comparing);
 
       printf("\nSORTED ORDER \n");
-      
+
       writelines(lineptr, nlines);
       return 0;
     }
