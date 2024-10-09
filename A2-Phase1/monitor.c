@@ -5,10 +5,6 @@ Zach Sousa zss473 11302839 */
 #include <os.h>
 #include <stdio.h>
 
-void MonServer(){
-    printf("Server Created");
-    return;
-}
 
 void MonInit(){
     printf("Initializing Monitor");
