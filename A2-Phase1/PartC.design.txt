@@ -1,0 +1,156 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Design Document for S-chat
+
+1. Introduction
+Overview: S-chat is a multi-threaded UDP-based chat program using "rtthreads" 
+for threading and synchronization. The server handles keyboard input, 
+message reception, message transmission, and displays incoming messages.
+
+2. System Architecture
+
+   ***** Threads *****
+    Server: Central controller that receives messages from other threads and 
+    manages message storage.
+    KeyBoardInput: Reads user input and sends it to the Server.
+    UDPReceiving: Receives messages from the network and forwards them to the 
+    Server.
+    ScreenPrinting: Displays received messages on the user's screen.
+    UDPTransmitting: Sends user messages to other clients over UDP.
+   
+   ***** Data Structures *****
+    transmission_list and printing_list: Linked lists for storing messages 
+    pending transmission or display.
+    UDPPKT: A structure for storing messages with timestamps (UDP Packets).
+
+3. Solution Strategy/Pseudocode
+
+Initialization:
+Set up UDP sockets and create threads for each function (Server, KeyBoardInput, 
+UDPReceiving, ScreenPrinting, UDPTransmitting).
+Initialize synchronization.
+
+Server:
+Create transmission_list and printing_list.
+Loop: receive messages from threads and manage lists.
+Add KeyBoardInput messages to transmission_list.
+Add UDPReceiving messages to printing_list.
+Provide messages to UDPTransmitting from transmission_list.
+Provide messages to ScreenPrinting from printing_list.
+
+KeyBoardInput:
+Loop: read user input.
+If !end!, close sockets and terminate.
+Package input as a PKT with a timestamp, then send to Server.
+
+UDPReceiving:
+Loop: receive UDP messages, package them into PKT structures, and send to 
+Server.
+
+ScreenPrinting:
+Loop: request messages from printing_list and print them with timestamps.
+
+UDPTransmitting:
+Loop: request messages from transmission_list and send them as UDP datagrams.
+
+Main Function:
+Parse input arguments, initialize components, create threads, and remain idle 
+until termination.
+
+/* Main Function */
+int mainp() {
+    initialize_networking();
+
+    RttSchAttr attrs;
+
+    RttAllocSem(&sem, 1, RTTFCFS);
+
+    attrs.startingtime = RTTZEROTIME;
+    attrs.priority = RTTHIGH;
+    attrs.deadline = RTTNODEADLINE;
+    RttCreate(&serverThread, (void (*)())Server, STACK_SIZE, "Server",
+                      (void *)NULL, attrs, RTTUSR);
+    RttCreate(&keyboardThread, (void (*)())keyboardInput, STACK_SIZE,
+                    "Keyboard", (void *)NULL, attrs, RTTUSR);
+    RttCreate(&receiveThread, (void (*)())udpReceiving, STACK_SIZE,
+                    "Receiving", (void *)NULL, attrs, RTTUSR);
+    RttCreate(&screenThread, (void (*)())screenPrinting, STACK_SIZE, "Screen",
+                      (void *)NULL, attrs, RTTUSR);
+    RttCreate(&transmitThread, (void (*)())udpTransmitting, STACK_SIZE,
+                    "Transmit", (void *)NULL, attrs, RTTUSR);
+    printf("Threads Created.\n");
+
+    return 0;
+}
+
+/* Server Thread */
+Server() {
+    initialize_lists();
+    while (true) {
+        receive_message_from_threads();
+        if (message_from(KeyBoardInput)){
+	    ListAdd(transmission_list, msg);
+	    RttReply();
+	} 
+        if (message_from(UDPReceiving)){
+	    ListAdd(printing_list, msg);
+	    RttReply();
+	} 
+        if (message_from(UDPTransmitting)){
+	    ListTrim(transmission_list);
+	    RttReply();
+	} 
+        if (message_from(ScreenPrinting)){
+	    ListTrim(printing_list);
+	    RttReply();
+	} 
+    }
+}
+
+/* KeyBoardInput Thread */
+KeyBoardInput() {
+    while (true) {
+        read_input();
+        if (input == "!end!"){
+	    exit_program();
+	} 
+        create_packet(input);
+        RttSend();
+    }
+}
+
+/* UDPReceiving Thread */
+UDPReceiving() {
+    while (true) {
+        RttReceive();
+        create_packet(received_data);
+        RttSend();
+    }
+}
+
+/* ScreenPrinting Thread */
+ScreenPrinting() {
+    while (true) {
+        request_message_from_server();
+        print_message_with_timestamp();
+    }
+}
+
+/* UDPTransmitting Thread */
+UDPTransmitting() {
+    while (true) {
+        request_message_from_server();
+        RttSend();
+    }
+}
+
+4. Error Handling
+   Network Failures: Log errors if the UDP sockets fail to send or receive.
+   Thread Synchronization: Use RttMutex to prevent concurrent access to 
+   transmission_list and printing_list.
+   Clean Exit: Handle user exit commands by closing sockets and cleaning up 
+   resources.
+
+
+
