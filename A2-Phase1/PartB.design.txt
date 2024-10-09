@@ -1,0 +1,11 @@
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+
+Design Document for Monitor
+
+1. Introduction
+Overview: This will be a monitor implemented using UBC threads,
+as well as semaphores.  It will provide an easier way to prevent deadlocks
+without needing to understand the underlying code.
+
