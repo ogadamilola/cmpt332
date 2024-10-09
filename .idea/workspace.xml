@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Formatted lines sub 80" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="zachA2-phase1" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;zss473&quot;,
+      &quot;fullname&quot;: &quot;Zach Sousa (zss473)&quot;
+    }
+  }
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://git.cs.usask.ca/cmpt332-fall2024/cmpt332-2024-group70&quot;,
+    &quot;second&quot;: &quot;06233e96-460c-4d09-9c3d-4418519ece27&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="2m26mApnztsFqMllprphDlIeK9P" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Makefile Target.all.executor&quot;: &quot;Run&quot;,
+    &quot;Makefile Target.clean.executor&quot;: &quot;Run&quot;,
+    &quot;Makefile Target.monitor.executor&quot;: &quot;Run&quot;,
+    &quot;Makefile Target.monitor.o.executor&quot;: &quot;Run&quot;,
+    &quot;Makefile Target.reader-writer-monitor.o.executor&quot;: &quot;Run&quot;,
+    &quot;Makefile Target.reader-writer.o.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;zachlabs&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RdControllerToolWindowsLayoutState" isNewUi="true">
+    <layout>
+      <window_info id="Bookmarks" show_stripe_button="false" side_tool="true" />
+      <window_info id="Merge Requests" show_stripe_button="false" />
+      <window_info id="Commit_Guest" show_stripe_button="false" />
+      <window_info id="Pull Requests" show_stripe_button="false" />
+      <window_info id="Learn" show_stripe_button="false" />
+      <window_info id="DFA" show_stripe_button="false" />
+      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.795082" weight="0.16432291" />
+      <window_info active="true" id="Commit" order="1" sideWeight="0.5027174" visible="true" weight="0.18482718" />
+      <window_info active="true" id="Structure" order="2" sideWeight="0.49728262" side_tool="true" visible="true" weight="0.18482718" />
+      <window_info anchor="bottom" id="Database Changes" show_stripe_button="false" />
+      <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Profiler" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Python Packages" show_stripe_button="false" />
+      <window_info anchor="bottom" id="File Transfer" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Find" />
+      <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.3192771" />
+      <window_info anchor="bottom" id="Problems" order="1" />
+      <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
+      <window_info anchor="bottom" id="Terminal" order="3" />
+      <window_info anchor="bottom" id="TODO" order="4" weight="0.18127054" />
+      <window_info anchor="bottom" id="Run" order="5" weight="0.058598027" />
+      <window_info anchor="bottom" id="Services" order="6" />
+      <window_info anchor="right" id="Endpoints" show_stripe_button="false" />
+      <window_info anchor="right" id="make" show_stripe_button="false" side_tool="true" />
+      <window_info anchor="right" id="documentation.v2" show_stripe_button="false" side_tool="true" />
+      <window_info anchor="right" id="Coverage" show_stripe_button="false" side_tool="true" />
+      <window_info anchor="right" id="Python Console" show_stripe_button="false" />
+      <window_info anchor="right" content_ui="combo" id="Notifications" order="0" weight="0.25" />
+      <window_info anchor="right" id="AIAssistant" order="1" weight="0.25" />
+      <window_info anchor="right" id="Database" order="2" weight="0.25" />
+      <window_info anchor="right" id="Gradle" order="3" weight="0.25" />
+      <window_info anchor="right" id="Maven" order="4" weight="0.25" />
+      <window_info anchor="right" id="Meson" order="5" show_stripe_button="false" />
+    </layout>
+  </component>
+  <component name="RunManager" selected="Makefile Target.monitor">
+    <configuration name="all" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/lab4/Makefile" target="all" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="clean" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/lab4/Makefile" target="clean" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="monitor" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/lab4/Makefile" target="monitor" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="reader-writer-monitor.o" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/lab4/Makefile" target="reader-writer-monitor.o" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="reader-writer.o" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/lab4/Makefile" target="reader-writer.o" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Makefile Target.reader-writer.o" />
+        <item itemvalue="Makefile Target.reader-writer-monitor.o" />
+        <item itemvalue="Makefile Target.monitor" />
+        <item itemvalue="Makefile Target.clean" />
+        <item itemvalue="Makefile Target.all" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-101e135c85c0-intellij.indexing.shared.core-IU-243.12818.47" />
+        <option value="bundled-js-predefined-d6986cc7102b-702c07f07bed-JavaScript-IU-243.12818.47" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="" />
+      <created>1726262481231</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1726262481231</updated>
+      <workItem from="1726262483405" duration="2801000" />
+      <workItem from="1727038162242" duration="4811000" />
+      <workItem from="1727639855856" duration="176000" />
+      <workItem from="1727640112515" duration="5873000" />
+      <workItem from="1727659613213" duration="35520000" />
+      <workItem from="1727804575281" duration="11054000" />
+      <workItem from="1727886245646" duration="4544000" />
+      <workItem from="1727893827506" duration="13754000" />
+      <workItem from="1727927752831" duration="10029000" />
+      <workItem from="1727938388724" duration="641000" />
+      <workItem from="1727971660196" duration="9607000" />
+      <workItem from="1727996477887" duration="11780000" />
+      <workItem from="1728339104597" duration="25522000" />
+      <workItem from="1728410817419" duration="28445000" />
+    </task>
+    <task id="LOCAL-00025" summary="Added extra comments for mytestlist functions">
+      <option name="closed" value="true" />
+      <created>1727746234786</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1727746234786</updated>
+    </task>
+    <task id="LOCAL-00026" summary="Final testresults saved">
+      <option name="closed" value="true" />
+      <created>1727746301662</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1727746301662</updated>
+    </task>
+    <task id="LOCAL-00027" summary="Realized I forgot student info on TestResults file">
+      <option name="closed" value="true" />
+      <created>1727746363177</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1727746363177</updated>
+    </task>
+    <task id="LOCAL-00028" summary="Moved ListCount to movers file">
+      <option name="closed" value="true" />
+      <created>1727746461449</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1727746461450</updated>
+    </task>
+    <task id="LOCAL-00029" summary="Adjusted tests to account for strings in lists">
+      <option name="closed" value="true" />
+      <created>1727748387350</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1727748387350</updated>
+    </task>
+    <task id="LOCAL-00030" summary="Changed testStringHandling test case num">
+      <option name="closed" value="true" />
+      <created>1727748528657</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1727748528657</updated>
+    </task>
+    <task id="LOCAL-00031" summary="Formatted lines to be sub 80">
+      <option name="closed" value="true" />
+      <created>1727805340973</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1727805340974</updated>
+    </task>
+    <task id="LOCAL-00032" summary="Created syncproblem file">
+      <option name="closed" value="true" />
+      <created>1727819052918</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1727819052918</updated>
+    </task>
+    <task id="LOCAL-00033" summary="Renamed file to correct title since im dumb">
+      <option name="closed" value="true" />
+      <created>1727823515150</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1727823515150</updated>
+    </task>
+    <task id="LOCAL-00034" summary="Started on design and implementation">
+      <option name="closed" value="true" />
+      <created>1727828735695</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1727828735695</updated>
+    </task>
+    <task id="LOCAL-00035" summary="Started on function defs and pseudo code">
+      <option name="closed" value="true" />
+      <created>1727886434277</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1727886434277</updated>
+    </task>
+    <task id="LOCAL-00036" summary="Print statements to track program progress">
+      <option name="closed" value="true" />
+      <created>1727890365130</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1727890365130</updated>
+    </task>
+    <task id="LOCAL-00037" summary="Created Makefile">
+      <option name="closed" value="true" />
+      <created>1727890674882</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1727890674882</updated>
+    </task>
+    <task id="LOCAL-00038" summary="Finished basic makefile to compile problem (no test yet)">
+      <option name="closed" value="true" />
+      <created>1727891481718</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1727891481718</updated>
+    </task>
+    <task id="LOCAL-00039" summary="Properly linked makefile and got running synchproblem solution">
+      <option name="closed" value="true" />
+      <created>1727909920037</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1727909920038</updated>
+    </task>
+    <task id="LOCAL-00040" summary="Code finally runs as intended s&#10;thank god">
+      <option name="closed" value="true" />
+      <created>1727913366584</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1727913366584</updated>
+    </task>
+    <task id="LOCAL-00041" summary="Created test file">
+      <option name="closed" value="true" />
+      <created>1727913515150</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1727913515150</updated>
+    </task>
+    <task id="LOCAL-00042" summary="Completed makefile to compile synch and synchtest">
+      <option name="closed" value="true" />
+      <created>1727928877427</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1727928877428</updated>
+    </task>
+    <task id="LOCAL-00043" summary="Fixed all passengers sharing the same ID">
+      <option name="closed" value="true" />
+      <created>1727929658333</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1727929658333</updated>
+    </task>
+    <task id="LOCAL-00044" summary="Edited makefile to build a single defined exec (I should've read the doc better)">
+      <option name="closed" value="true" />
+      <created>1727971749081</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1727971749081</updated>
+    </task>
+    <task id="LOCAL-00045" summary="Test and problem files finally function together">
+      <option name="closed" value="true" />
+      <created>1727973351516</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1727973351516</updated>
+    </task>
+    <task id="LOCAL-00046" summary="Working but semaphore isnt holding second test back">
+      <option name="closed" value="true" />
+      <created>1728004174248</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1728004174248</updated>
+    </task>
+    <task id="LOCAL-00047" summary="Synch is able to complete tests">
+      <option name="closed" value="true" />
+      <created>1728004831629</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1728004831629</updated>
+    </task>
+    <task id="LOCAL-00048" summary="Added student info to files">
+      <option name="closed" value="true" />
+      <created>1728004921176</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1728004921176</updated>
+    </task>
+    <task id="LOCAL-00049" summary="Design executable updated and design cleaned up">
+      <option name="closed" value="true" />
+      <created>1728005389997</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1728005389997</updated>
+    </task>
+    <task id="LOCAL-00050" summary="Added test results file">
+      <option name="closed" value="true" />
+      <created>1728005535958</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1728005535959</updated>
+    </task>
+    <task id="LOCAL-00051" summary="Added student info to test results">
+      <option name="closed" value="true" />
+      <created>1728005566149</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1728005566149</updated>
+    </task>
+    <task id="LOCAL-00052" summary="Added starter files to dir">
+      <option name="closed" value="true" />
+      <created>1728339149755</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1728339149756</updated>
+    </task>
+    <task id="LOCAL-00053" summary="Created Makefile">
+      <option name="closed" value="true" />
+      <created>1728339440382</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1728339440383</updated>
+    </task>
+    <task id="LOCAL-00054" summary="Created monitor.c and monitor.h">
+      <option name="closed" value="true" />
+      <created>1728341029174</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1728341029174</updated>
+    </task>
+    <task id="LOCAL-00055" summary="Monitor stubs and finished makefile">
+      <option name="closed" value="true" />
+      <created>1728360860000</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1728360860000</updated>
+    </task>
+    <task id="LOCAL-00056" summary="Added provided files">
+      <option name="closed" value="true" />
+      <created>1728404027278</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1728404027278</updated>
+    </task>
+    <task id="LOCAL-00057" summary="Created monitor.h">
+      <option name="closed" value="true" />
+      <created>1728404096339</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1728404096339</updated>
+    </task>
+    <task id="LOCAL-00058" summary="Created monitor.c">
+      <option name="closed" value="true" />
+      <created>1728404152107</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1728404152107</updated>
+    </task>
+    <task id="LOCAL-00059" summary="Created reader_writer_monitor.h">
+      <option name="closed" value="true" />
+      <created>1728404260264</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1728404260264</updated>
+    </task>
+    <task id="LOCAL-00060" summary="Populated header files with function prototypes">
+      <option name="closed" value="true" />
+      <created>1728405929671</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1728405929671</updated>
+    </task>
+    <task id="LOCAL-00061" summary="Print statements and Semaphore operators in monitor.c">
+      <option name="closed" value="true" />
+      <created>1728406295601</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1728406295601</updated>
+    </task>
+    <task id="LOCAL-00062" summary="Started on RttMonInit">
+      <option name="closed" value="true" />
+      <created>1728410857112</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1728410857113</updated>
+    </task>
+    <task id="LOCAL-00063" summary="Finished RttMonInit func">
+      <option name="closed" value="true" />
+      <created>1728417868843</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1728417868843</updated>
+    </task>
+    <task id="LOCAL-00064" summary="Adjusted Monserver Prototype">
+      <option name="closed" value="true" />
+      <created>1728417919595</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1728417919595</updated>
+    </task>
+    <task id="LOCAL-00065" summary="Adjusted Makefile to compile with list.h">
+      <option name="closed" value="true" />
+      <created>1728417947477</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1728417947477</updated>
+    </task>
+    <task id="LOCAL-00066" summary="Starting on sending/recieving monitor.c">
+      <option name="closed" value="true" />
+      <created>1728423999560</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1728423999560</updated>
+    </task>
+    <task id="LOCAL-00067" summary="Added -Wextra to makefile and defined data struct for messages">
+      <option name="closed" value="true" />
+      <created>1728433322231</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1728433322231</updated>
+    </task>
+    <task id="LOCAL-00068" summary="Finished MonServer function">
+      <option name="closed" value="true" />
+      <created>1728434154637</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1728434154637</updated>
+    </task>
+    <task id="LOCAL-00069" summary="Changed monBusy to int">
+      <option name="closed" value="true" />
+      <created>1728437050456</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1728437050456</updated>
+    </task>
+    <task id="LOCAL-00070" summary="Added ifndef to reader-writer-monitor">
+      <option name="closed" value="true" />
+      <created>1728441283283</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
+      <option name="project" value="LOCAL" />
+      <updated>1728441283283</updated>
+    </task>
+    <task id="LOCAL-00071" summary="Fixed function prototype for Server again since im dumb">
+      <option name="closed" value="true" />
+      <created>1728441304222</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1728441304222</updated>
+    </task>
+    <task id="LOCAL-00072" summary="Added student info to all files">
+      <option name="closed" value="true" />
+      <created>1728441621584</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1728441621584</updated>
+    </task>
+    <task id="LOCAL-00073" summary="Formatted lines sub 80">
+      <option name="closed" value="true" />
+      <created>1728442148508</created>
+      <option name="number" value="00073" />
+      <option name="presentableId" value="LOCAL-00073" />
+      <option name="project" value="LOCAL" />
+      <updated>1728442148508</updated>
+    </task>
+    <option name="localTasksCounter" value="74" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="zachlabs" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Design executable updated and design cleaned up" />
+    <MESSAGE value="Added test results file" />
+    <MESSAGE value="Added student info to test results" />
+    <MESSAGE value="Added starter files to dir" />
+    <MESSAGE value="Created Makefile" />
+    <MESSAGE value="Created monitor.c and monitor.h" />
+    <MESSAGE value="Monitor stubs and finished makefile" />
+    <MESSAGE value="Added provided files" />
+    <MESSAGE value="Created monitor.h" />
+    <MESSAGE value="Created monitor.c" />
+    <MESSAGE value="Created reader_writer_monitor.h" />
+    <MESSAGE value="Populated header files with function prototypes" />
+    <MESSAGE value="Print statements and Semaphore operators in monitor.c" />
+    <MESSAGE value="Started on RttMonInit" />
+    <MESSAGE value="Finished RttMonInit func" />
+    <MESSAGE value="Adjusted Monserver Prototype" />
+    <MESSAGE value="Adjusted Makefile to compile with list.h" />
+    <MESSAGE value="Starting on sending/recieving monitor.c" />
+    <MESSAGE value="Added -Wextra to makefile and defined data struct for messages" />
+    <MESSAGE value="Finished MonServer function" />
+    <MESSAGE value="Changed monBusy to int" />
+    <MESSAGE value="Added ifndef to reader-writer-monitor" />
+    <MESSAGE value="Fixed function prototype for Server again since im dumb" />
+    <MESSAGE value="Added student info to all files" />
+    <MESSAGE value="Formatted lines sub 80" />
+    <option name="LAST_COMMIT_MESSAGE" value="Formatted lines sub 80" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

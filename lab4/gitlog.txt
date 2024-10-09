@@ -1,0 +1,139 @@
+Zach Sousa
+ZSS473
+11302839
+zss473@tux8:~/labs/lab4> git log
+commit 2d2813c69de0032ef849a6c6831a02ca34879c9f (HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 20:35:02 2024 -0600
+
+    Fixed function prototype for Server again since im dumb
+
+commit 5ca4b0954abe372bc4e0e7563e34b1301bb69bb9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 20:34:41 2024 -0600
+
+    Added ifndef to reader-writer-monitor
+
+commit 01714910ff36cb5bfc45e72d0a4b940b9ddd9e1a
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 19:24:08 2024 -0600
+
+    Changed monBusy to int
+
+commit 9864e81f8666b6d1a459d5fa6ec34b12acaedfbf
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 18:35:52 2024 -0600
+
+    Finished MonServer function
+
+commit 6c22ff95217e17071d6046e25d2c63e1dbef17a9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 18:21:29 2024 -0600
+
+    Added -Wextra to makefile and defined data struct for messages
+
+commit c52968059b02d96c9a53bfa475f8ad42b2c1a4a5
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 15:46:37 2024 -0600
+
+    Starting on sending/recieving monitor.c
+
+commit b810fdca426bf3df867ccec2b8e6dda6d1a3c198
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 14:05:42 2024 -0600
+
+    Adjusted Makefile to compile with list.h
+
+commit 134152e514bfd926d874098cd0b962288e3f315c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 14:05:17 2024 -0600
+zss473@tux8:~/labs/lab4> git log
+commit ed2f034d9083aac81b118cf7cb45453da9a39b8a (HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 20:40:16 2024 -0600
+
+    Added student info to all files
+
+commit 2d2813c69de0032ef849a6c6831a02ca34879c9f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 20:35:02 2024 -0600
+
+    Fixed function prototype for Server again since im dumb
+
+commit 5ca4b0954abe372bc4e0e7563e34b1301bb69bb9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 20:34:41 2024 -0600
+
+    Added ifndef to reader-writer-monitor
+
+commit 01714910ff36cb5bfc45e72d0a4b940b9ddd9e1a
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 19:24:08 2024 -0600
+
+    Changed monBusy to int
+
+commit 9864e81f8666b6d1a459d5fa6ec34b12acaedfbf
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 18:35:52 2024 -0600
+
+    Finished MonServer function
+
+commit 6c22ff95217e17071d6046e25d2c63e1dbef17a9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 18:21:29 2024 -0600
+
+    Added -Wextra to makefile and defined data struct for messages
+
+commit c52968059b02d96c9a53bfa475f8ad42b2c1a4a5
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 15:46:37 2024 -0600
+
+    Starting on sending/recieving monitor.c
+
+commit b810fdca426bf3df867ccec2b8e6dda6d1a3c198
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 14:05:42 2024 -0600
+
+    Adjusted Makefile to compile with list.h
+
+commit 134152e514bfd926d874098cd0b962288e3f315c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 14:05:17 2024 -0600
+
+    Adjusted Monserver Prototype
+
+commit b5bbdef84d4315d01db0c282d6cbabaa602a6619
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 14:04:26 2024 -0600
+
+    Finished RttMonInit func
+
+commit 36d44260e7ff939e8aeef10b05f574d2105c7acb
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 8 12:07:35 2024 -0600
+
+    Started on RttMonInit
+
+commit ace4f48a8a9dce867acd07fa86269f479d867db9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Oct 7 22:14:17 2024 -0600
+
+    Monitor stubs and finished makefile
+
+commit 44ca7d32fc8e6a161ec91e1042f1158ece76a081
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Oct 7 16:43:47 2024 -0600
+
+    Created monitor.c and monitor.h
+
+commit 4f7ea79e71d5c89dfba475af44c6723f9f68e7f7
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Oct 7 16:17:02 2024 -0600
+
+    Created Makefile
+
+commit e2259a267fb3ab9dfa94c24cba1ba8e7970cd2ab
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Oct 7 16:12:27 2024 -0600
+
+    Added starter files to dir

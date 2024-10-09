@@ -1,0 +1,137 @@
+Zach Sousa
+Zss473
+11302839
+
+zss473@tux8:~/labs/lab3> git log
+commit fa3fbd37cba9d5ab8a93206a87a87c682802d0e7 (HEAD -> lab3-zach, origin/lab3-zach)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 19:32:44 2024 -0600
+
+    Added student info to test results
+
+commit fd5acd375b0ef7a360b2702ee6fbff35afc85b1c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 19:32:13 2024 -0600
+
+    Added test results file
+
+commit 09261dde77e47323b3182fd0bfff3fa93babb6e0
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 19:29:48 2024 -0600
+
+    Design executable updated and design cleaned up
+
+commit 950ddf6e99d0310ed1303de5f42ba9b6e2405469
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 19:21:58 2024 -0600
+
+    Added student info to files
+
+commit d30b1dcf81382ab99dda8e2a9e52ad728938e8d2
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 19:20:30 2024 -0600
+
+    Synch is able to complete tests
+
+commit fd74f4ddccaed429e460b5fb0cd42daa59a2e294
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 19:09:32 2024 -0600
+
+    Working but semaphore isnt holding second test back
+
+commit e0d1395f733b9325f889f2111075ae246e75306e
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 10:35:49 2024 -0600
+
+    Test and problem files finally function together
+
+commit 8bc21b9d64c304b0e65e3fca55c49b8d3656c006
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 3 10:09:06 2024 -0600
+
+    Edited makefile to build a single defined exec (I should've read the doc better)
+
+commit a78722ee19c8a7edbc64d45883a84b04f041d76d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 22:27:34 2024 -0600
+
+    Fixed all passengers sharing the same ID
+
+commit 40220f7d865a5f15459d42df7b8f781ecfb9b391
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 22:14:34 2024 -0600
+
+    Completed makefile to compile synch and synchtest
+
+commit 6aacf8722993460c7c3b6184c3cb6ec7eeb27c34
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 17:58:33 2024 -0600
+
+    Created test file
+
+commit 9915d2a2564bdad9d2d14b59b0ecdfe7f2aee22b
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 17:55:59 2024 -0600
+
+    Code finally runs as intended s
+    thank god
+
+commit b1c147a5b62ec370f96934145cce9025f6c8d4f0
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 16:58:34 2024 -0600
+
+    Properly linked makefile and got running synchproblem solution
+
+commit 3070f3edfbff91364f87c3f7f1f7de0ff145729c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 11:51:19 2024 -0600
+
+    Finished basic makefile to compile problem (no test yet)
+
+commit 2dc54477ece015e5f4e6d1e4536152cde05db9e0
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 11:37:52 2024 -0600
+
+    Created Makefile
+
+commit aab055939913abdba92a79b654350185c849c9af
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 11:32:42 2024 -0600
+
+    Print statements to track program progress
+
+commit fc258ccf747c0f6c7ac0ef5365d0d2c99539083f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 2 10:27:08 2024 -0600
+
+    Started on function defs and pseudo code
+
+commit 76eee02ce15b3a197e167fc0c680d77ee2ceaa48
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 1 18:25:33 2024 -0600
+
+    Started on design and implementation
+
+commit 9b4f66dee796e378b3e5236550a3c7119a09c05c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 1 16:58:32 2024 -0600
+
+    Renamed file to correct title since im dumb
+
+commit 9a34c011c62b741ee3484982811270e310a40ba7
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 1 15:44:10 2024 -0600
+
+    Created syncproblem file
+
+commit ae283dbfb3129290290caa52609e212b80baf9e1
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 1 15:08:26 2024 -0600
+
+    Added student info to penguin file
+
+commit e4855ce84f939388784f26be9caa4f7ecafb6a6d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Oct 1 15:07:33 2024 -0600
+
+    Finished part 2 and uploaded files
