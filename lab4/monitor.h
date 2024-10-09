@@ -8,6 +8,6 @@ void RttMonEnter();
 void RttMonLeave();
 void RttMonWait(int CV);
 void RttMonSignal(int CV);
-void MonServer(void *);
+void MonServer();
 
 #endif

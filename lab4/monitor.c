@@ -28,7 +28,7 @@ msgStruct msg;
 
 
 
-RTTTHREAD MonServer(void *arg) {
+RTTTHREAD MonServer() {
     int i;
     while (1) {
         RttReceive(&threadID, (void *)&msg, &len);
