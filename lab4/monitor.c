@@ -108,8 +108,8 @@ void RttMonInit(int numConds){
     attr.priority = RTTNORM;
     attr.deadline = RTTNODEADLINE;
 
-    temp = RttCreate(&serverID, (void(*)()) MonServer, 65536, "Server", (void *) 1,
-              attr, RTTUSR );
+    temp = RttCreate(&serverID, (void(*)()) MonServer, 65536, "Server",
+                     (void *) 1, attr, RTTUSR );
     if (temp == RTTFAILED) perror("RttCreate");
 
     enterq = ListCreate();
