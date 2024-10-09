@@ -33,6 +33,64 @@ RTTTHREAD MonServer(void *arg) {
     int i;
     while (1) {
         RttReceive(&threadID, (void *)&msg, &len);
+        switch (msg.type) {
+            case ENTER:
+                printf("entering: ");
+                if (monBusy) {
+                    ListAdd(enterq, &threadID);
+                }
+                else {
+                   monBusy = false;
+                   RttReply(threadID, &msg, len);
+                }
+                break;
+            case LEAVE:
+                printf("leaving: ");
+                if (ListCount(urgentq) != 0) {
+                    ListFirst(urgentq);
+                    ListRemove(urgentq);
+                    RttReply(threadID, &msg, len);
+                } else if (ListCount(enterq) != 0) {
+                    ListFirst(enterq);
+                    ListRemove(enterq);
+                    RttReply(threadID, &msg, len);
+                } else {
+                    monBusy = false;
+                    RttReply(threadID, &msg, len);
+                }
+                break;
+            case WAIT:
+                printf("wait: ");
+                ListLast(cv_waitinglist[msg.CV]);
+                ListAdd(cv_waitinglist[msg.CV], &threadID);
+                if (ListCount(urgentq) != 0) {
+                    ListFirst(urgentq);
+                    ListRemove(urgentq);
+                    RttReply(threadID, &msg, len);
+                } else if (ListCount(enterq) != 0) {
+                    ListFirst(enterq);
+                    ListRemove(enterq);
+                    RttReply(threadID, &msg, len);
+                } else {
+                    monBusy = false;
+                    RttReply(threadID, &msg, len);
+                }
+                break;
+            case SIGNAL:
+                printf("signal: ");
+                for (i = 0; i < sizeof(cv_waitinglist) / 4; i++) {
+                    if (ListCount(cv_waitinglist[i]) != 0) {
+                        ListFirst(cv_waitinglist[i]);
+                        ListRemove(cv_waitinglist[i]);
+                        ListLast(urgentq);
+                        ListAdd(urgentq, &threadID);
+                        RttReply(threadID, &msg, len);
+                    } else {
+                        RttReply(threadID, &msg, len);
+                    }
+                }
+                break;
+        }
     }
 }
 
