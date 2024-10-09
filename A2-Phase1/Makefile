@@ -6,7 +6,8 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=gnu90
 #LIB = liblist.a
-UBCPTHREADS = /student/cmpt332/rtt
+RTTHREADS = /student/cmpt332/rtt
+TIRPC = /usr/include/tirpc
 
 # Executables
 
@@ -24,14 +25,13 @@ UBCPTHREADS = /student/cmpt332/rtt
 #	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
 
-s-chat: 
-partA1.o: partA1.c square.h
-	$(CC) $(CFLAGS) -c partA1.c -I. -o partA1.o
-
-partA2.o: partA2.c square.h
-	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -c partA2.c -I. -o partA2.o
+s-chat: s-chat.o
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+	       	-L$(RTTHREADS)/lib/Linuxx86_64 -ltirpc -o s-chat s-chat.o -lRtt	
+s-chat.o: s-chat.c
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+	       	-c s-chat.c -I. -o s-chat.o
 
 # Clean
 clean:
-	rm -f *.o *.a $(EXE) partA1.exe partA2 partA3
-
+	rm -f *.o *.a s-chat

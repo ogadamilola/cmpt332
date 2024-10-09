@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <list.h>
+/* #include <list.h> */
 #include <rtthreads.h>
 #include <RttCommon.h>
 
@@ -15,7 +15,7 @@ static RttThreadId serverThread, keyboardThread,
 
 static RttSem sem;
 
-RTTTHREAD Server() {
+RTTTHREAD Server(void* arg) {
     if (arg != NULL) {
         perror("Error in Thread Creation: Server");
     }
@@ -51,7 +51,7 @@ RTTTHREAD udpTransmitting(void* arg) {
 }
 
 
-mainp() {
+int mainp() {
     RttSchAttr attrs;
 
     RttAllocSem(&sem, 1, RTTFCFS);
@@ -68,8 +68,9 @@ mainp() {
     RttCreate(&screenThread, (void (*)())screenPrinting, STACK_SIZE, "Screen",
                       (void *)NULL, attrs, RTTUSR);
     RttCreate(&transmitThread, (void (*)())udpTransmitting, STACK_SIZE, 
-		    "Transmit", (void *)NULL, attr, RTTUSR);
+		    "Transmit", (void *)NULL, attrs, RTTUSR);
     printf("Threads Created.\n");
 
+    return 0;
 }
 
