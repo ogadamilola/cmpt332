@@ -47,7 +47,7 @@ RTTTHREAD udpTransmitting(void* arg) {
     if (arg != NULL) {
         perror("Error in Thread Creation: udpTransmitting");
     }
-    printf("Created udpTransmitting Thread");
+    printf("Created udpTransmitting Thread\n");
 }
 
 
