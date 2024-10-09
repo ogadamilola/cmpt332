@@ -2,24 +2,37 @@
 #include <rtthreads.h>
 #include <monitor.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 LIST *enterq;
 LIST *urgentq;
 LIST **cv_waitinglist;
 RttThreadId serverID;
-void *msg;
-void *out;
 u_int len = 500;
 RttThreadId threadID;
 
+bool monBusy;
 
+typedef enum {
+    ENTER,
+    LEAVE,
+    WAIT,
+    SIGNAL
+} msgType;
 
+typedef struct {
+    msgType type;
+    int CV;
+} msgStruct;
+
+msgStruct msg;
 
 
 
 RTTTHREAD MonServer(void *arg) {
+    int i;
     while (1) {
-        RttReceive(&threadID, out, &len);
+        RttReceive(&threadID, (void *)&msg, &len);
     }
 }
 
@@ -32,7 +45,7 @@ void RttMonInit(int numConds){
     attr.priority = RTTNORM;
     attr.deadline = RTTNODEADLINE;
 
-    temp = RttCreate(&serverID, (void(*)()) MonServer,65536,"Server", (void *) 1000,
+    temp = RttCreate(&serverID, (void(*)()) MonServer, 65536, "Server", (void *) 1,
               attr, RTTUSR );
     if (temp == RTTFAILED) perror("RttCreate");
 
@@ -47,28 +60,33 @@ void RttMonInit(int numConds){
 
 void RttMonEnter(){
     int temp;
-    msg = "Entering";
-    temp = RttSend(serverID, msg, len, msg, &len);
+    msg.type = ENTER;
+
+    temp = RttSend(serverID, (void *)&msg, len, (void *)&msg, &len);
     if (temp == RTTFAILED) perror("RttSend");
 }
-
 void RttMonLeave(){
     int temp;
-    msg = "Leaving";
-    temp = RttSend(serverID, msg, len, msg, &len);
+    msg.type = LEAVE;
+
+    temp = RttSend(serverID, (void *)&msg, len, (void *)&msg, &len);
     if (temp == RTTFAILED) perror("RttSend");
 }
 
 void RttMonWait(int CV){
     int temp;
-    msg = "Wait";
-    temp = RttSend(serverID, msg, len, msg, &len);
+    msg.type = WAIT;
+    msg.CV = CV;
+
+    temp = RttSend(serverID, (void *)&msg, len, (void *)&msg, &len);
     if (temp == RTTFAILED) perror("RttSend");
 }
 
 void RttMonSignal(int CV){
     int temp;
-    msg = "Signal";
-    temp = RttSend(serverID, msg, len, msg, &len);
+    msg.type = SIGNAL;
+    msg.CV = CV;
+
+    temp = RttSend(serverID, (void *)&msg, len, (void *)&msg, &len);
     if (temp == RTTFAILED) perror("RttSend");
 }
