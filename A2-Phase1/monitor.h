@@ -7,5 +7,7 @@ void MonEnter();
 void MonLeave();
 void MonSignal(int CV);
 void MonWait(int CV);
+void MonInit();
+void MonServer();
 
-#endif //MONITOR_H
+#endif
