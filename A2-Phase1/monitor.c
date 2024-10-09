@@ -22,13 +22,19 @@ void MonLeave(){
 }
 
 void MonWait(int CV){
+    if (CV < 0) {
+        printf("Condition value cannot be negative!");
+        return;
+    }
     printf("Monitor Waiting");
-    /* decrement the semaphore */
     return;
 }
 
 void MonSignal(int CV){
     printf("Monitor Signalled");
-    /* increment the semaphore */
+    if (CV < 0) {
+        printf("Condition value cannot be negative!");
+        return;
+    }
     return;
 }
