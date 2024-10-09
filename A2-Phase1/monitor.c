@@ -1,8 +1,19 @@
+/* Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839 */
+
 #include <standards.h>
 #include <os.h>
 #include <stdio.h>
 
+void MonServer(){
+    printf("Server Created");
+    return;
+}
 
+void MonInit(){
+    printf("Initializing Monitor");
+    return;
+}
 
 void MonEnter(){
     printf("Entering Monitor");
@@ -16,12 +27,12 @@ void MonLeave(){
 
 void MonWait(int CV){
     printf("Monitor Waiting");
-    P(CV);
+    /* decrement the semaphore */
     return;
 }
 
 void MonSignal(int CV){
     printf("Monitor Signalled");
-    V(CV);
+    /* increment the semaphore */
     return;
 }
