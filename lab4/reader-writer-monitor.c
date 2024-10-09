@@ -71,8 +71,8 @@ void StopRead()
   /* Only signal the writer when all readers have gone */
   if (numReaders == 0) RttMonSignal(OKtoWrite);
   RttMonLeave();
-  
-  
+
+
 }
 
 void StartWrite()

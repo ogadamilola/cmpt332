@@ -2,7 +2,6 @@
 #include <rtthreads.h>
 #include <monitor.h>
 #include <stdlib.h>
-#include <stdbool.h>
 
 LIST *enterq;
 LIST *urgentq;
@@ -11,7 +10,7 @@ RttThreadId serverID;
 u_int len = 500;
 RttThreadId threadID;
 
-bool monBusy;
+int monBusy;
 
 typedef enum {
     ENTER,
@@ -38,9 +37,10 @@ RTTTHREAD MonServer(void *arg) {
                 printf("entering: ");
                 if (monBusy) {
                     ListAdd(enterq, &threadID);
+                    RttReply(threadID, &msg, len);
                 }
                 else {
-                   monBusy = false;
+                   monBusy = 1;
                    RttReply(threadID, &msg, len);
                 }
                 break;
@@ -55,7 +55,7 @@ RTTTHREAD MonServer(void *arg) {
                     ListRemove(enterq);
                     RttReply(threadID, &msg, len);
                 } else {
-                    monBusy = false;
+                    monBusy = 0;
                     RttReply(threadID, &msg, len);
                 }
                 break;
@@ -72,13 +72,13 @@ RTTTHREAD MonServer(void *arg) {
                     ListRemove(enterq);
                     RttReply(threadID, &msg, len);
                 } else {
-                    monBusy = false;
+                    monBusy = 0;
                     RttReply(threadID, &msg, len);
                 }
                 break;
             case SIGNAL:
                 printf("signal: ");
-                for (i = 0; i < sizeof(cv_waitinglist) / 4; i++) {
+                for (i = 0; i < (int)(sizeof(cv_waitinglist) / 4); i++) {
                     if (ListCount(cv_waitinglist[i]) != 0) {
                         ListFirst(cv_waitinglist[i]);
                         ListRemove(cv_waitinglist[i]);
