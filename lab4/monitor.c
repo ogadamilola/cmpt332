@@ -1,3 +1,8 @@
+/* Zach Sousa
+ZSS473
+11302839
+*/
+
 #include <list.h>
 #include <rtthreads.h>
 #include <monitor.h>

@@ -1,4 +1,7 @@
-
+/* Zach Sousa
+ZSS473
+11302839
+*/
 
 #ifndef MONITOR_H
 #define MONITOR_H
