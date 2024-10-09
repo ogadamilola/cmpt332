@@ -39,7 +39,7 @@ int readlines(char *lineptr[], int maxlines)
   nlines=0;
   while ((len = myGetline(line, MAXLEN)) > 0)
     {
-      if (nlines >= maxlines || (p = (char *)malloc(len)) == NULL)
+      if (nlines >= maxlines || (p = (char *)malloc(len+1)) == NULL)
 	return -1;
       else 
 	{
