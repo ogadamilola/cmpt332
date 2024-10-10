@@ -108,4 +108,48 @@ void RttMonEnter() {
     }
 }
 
+/* causes the current thread to exit the monitor */
+void RttMonLeave() {
+    int pr, vr;
+    QItem *removed_item;
+
+    /* aquire the mutex */
+    pr = RttP(mutex);
+    if (pr == RTTFAILED) {
+        perror("Error: p(mutex) failed in RttMonLeave().\n");
+    }
+    
+    /* if there is any threads waiting in the urgentq, remove the first one
+     * and signal uqSem */
+    if (ListCount(urgentq) > 0) {
+        removed_item = (QItem*) ListTrim(urgentq);
+        vr = RttV(uqSem);
+        if (vr == RTTFAILED) {
+            perror("Error: v(uqSem) failed in RttMonLeave().\n");
+        }
+        free(removed_item);
+    }
+    /* if there are any threads waiting in the enterq, remove the first one
+     * and signal eqSem */
+    else if (ListCount(enterq) > 0) {
+        removed_item = (QItem*) ListTrim(enterq);
+        vr = RttV(eqSem);
+        if (vr == RTTFAILED) {
+            perror("Error: v(enter_reply) failed in RttMonLeave().\n");
+        }
+        free(removed_item);
+    }
+    /* if there are no more threads waiting to execute in the monitor,
+     * set mon_busy to false */
+    else {
+        mon_busy = 0;
+    }
+
+    /* release the mutex */
+    vr = RttV(mutex);
+    if(vr == RTTFAILED) {
+        perror("Error: v(mutex) failed in RttMonLeave().\n");
+    }
+}
+
 
