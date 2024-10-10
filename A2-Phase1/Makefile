@@ -6,36 +6,42 @@
 CC = gcc
 UBCPTHREADS = /student/cmpt332/pthreads
 CPPFLAGS = -I. -I$(UBCPTHREADS)
-LLFLAGS = -L. -L$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64/ -lpthreads \
-	  -lstandards -los
+LLFLAGS = -L. -L$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64/ -lpthreads
 CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 RTTHREADS = /student/cmpt332/rtt
 TIRPC = /usr/include/tirpc
 
-all: liblist.a libMonitor.a readers_writers
+all: liblist.a libMonitor.a reader_writer_test
 
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
 
-libMonitor.a: monitor.o
-	ar rcs libMonitor.a monitor.o
+libMonitor.a: Monitor.o
+	ar rcs libMonitor.a Monitor.o
 
-readers_writers: readers_writers.o reader_writer_monitor.o monitor.o list.h
-	$(CC) $(CFLAGS) readers_writers.o reader_writer_monitor.o monitor.o -o \
- readers_writers $(LLFLAGS)
+reader_writer_test: reader_writer.o liblist.a libMonitor.a
 
-readers_writers.o: readers_writers.c monitor.h list.h reader_writer_monitor.h
-	$(CC) $(CFLAGS) -c readers_writers.c
+reader_writer.o: reader_writer.c Monitor.h list.h reader_writer_monitor.h
+	$(CC) $(CFLAGS) -c reader_writer.c
 
-reader_writer_monitor.o: reader_write_monitor.c monitor.h list.h
+reader_writer_monitor.o: reader_writer_monitor.c Monitor.h list.h
 	$(CC) $(CFLAGS) -c reader_writer_monitor.c
 
-monitor.o: monitor.c monitor.h list.h
-	$(CC) $(CFLAGS) -c monitor.c
+Monitor.o: Monitor.c Monitor.h list.h
+	$(CC) $(CFLAGS) -c Monitor.c
+
+list_adders.o: list_adders.c list.h
+	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
+
+list_movers.o: list_movers.c list.h
+	$(CC) $(CFLAGS) -c list_movers.c -I. -o list_movers.o
+
+list_removers.o: list_removers.c list.h
+	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
 s-chat: s-chat.o
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
-	       	-L$(RTTHREADS)/lib/Linuxx86_64 -ltirpc -o s-chat s-chat.o -lRtt	
+	       	-L$(RTTHREADS)/lib/Linuxx86_64 -ltirpc -o s-chat s-chat.o -lRtt
 s-chat.o: s-chat.c
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
 	       	-c s-chat.c -I. -o s-chat.o
