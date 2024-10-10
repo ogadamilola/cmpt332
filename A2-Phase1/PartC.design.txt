@@ -60,7 +60,7 @@ until termination.
 
 /* Main Function */
 int mainp() {
-    initialize_networking();
+    init();
 
     RttSchAttr attrs;
 
@@ -82,6 +82,30 @@ int mainp() {
     printf("Threads Created.\n");
 
     return 0;
+}
+
+void init(){
+    struct protoent *protocol;
+
+    /* Retrieve UDP protocol information */
+    protocol = getprotobyname("udp")
+    if protocol is NULL:
+        Print "getprotobyname() error"
+        Exit with error
+
+    /* Create UDP socket for sending */
+    send_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto)
+    if send_sock is -1:
+        Print "sendSocket() error"
+    else:
+        Print "Created UDP socket for sending"
+
+    /* Create UDP socket for receiving */
+    recv_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto)
+    if recv_sock is -1:
+        Print "recvSocket() error"
+    else:
+        Print "Created UDP socket for receiving"
 }
 
 /* Server Thread */
@@ -144,6 +168,7 @@ UDPTransmitting() {
         RttSend();
     }
 }
+
 
 4. Error Handling
    Network Failures: Log errors if the UDP sockets fail to send or receive.

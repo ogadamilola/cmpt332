@@ -7,6 +7,8 @@
 /* #include <list.h> */
 #include <rtthreads.h>
 #include <RttCommon.h>
+#include <sys/socket.h>
+#include <netdb.h>
 
 #define STACK_SIZE 16000
 
@@ -14,6 +16,8 @@ static RttThreadId serverThread, keyboardThread,
        receiveThread, screenThread, transmitThread;
 
 static RttSem sem;
+
+int send_sock, recv_sock;
 
 RTTTHREAD Server(void* arg) {
     if (arg != NULL) {
@@ -50,6 +54,30 @@ RTTTHREAD udpTransmitting(void* arg) {
     printf("Created udpTransmitting Thread\n");
 }
 
+void init() {
+    struct protoent *protocol;
+
+    protocol = getprotobyname("udp");
+    if (protocol == NULL) {
+        perror("getprotobyname() error");
+        exit(1);
+    }
+
+    /* Create UDP socket for sending */
+    send_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto);
+    if (send_sock == -1) {
+        perror("sendSocket() error");
+    } else {
+        printf("Created UDP socket for sending\n");
+    }
+    /* Create UDP socket for receiving */
+    recv_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto);
+    if (recv_sock == -1) {
+        perror("recvSocket() error");
+    } else {
+        printf("Created UDP socket for receiving\n");
+    }
+}
 
 int mainp() {
     RttSchAttr attrs;
@@ -59,6 +87,9 @@ int mainp() {
     attrs.startingtime = RTTZEROTIME;
     attrs.priority = RTTHIGH;
     attrs.deadline = RTTNODEADLINE;
+
+    init();
+
     RttCreate(&serverThread, (void (*)())Server, STACK_SIZE, "Server",
                       (void *)NULL, attrs, RTTUSR);
     RttCreate(&keyboardThread, (void (*)())keyboardInput, STACK_SIZE, 
@@ -69,7 +100,7 @@ int mainp() {
                       (void *)NULL, attrs, RTTUSR);
     RttCreate(&transmitThread, (void (*)())udpTransmitting, STACK_SIZE, 
 		    "Transmit", (void *)NULL, attrs, RTTUSR);
-    printf("Threads Created.\n");
+    /* printf("Threads Created.\n"); */
 
     return 0;
 }
