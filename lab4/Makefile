@@ -1,27 +1,24 @@
-#Zach Sousa
-#ZSS473
-#11302839
-
 .PHONY: all clean
 
-CPPFLAGS = -I. -I/student/cmpt332/rtt/include -I/usr/include/tirpc
+CPPFLAGS = -Wall -Wextra -pedantic -std=gnu90 -lm -g -c \
+    -I. -I/student/cmpt332/rtt/include -I/usr/include/tirpc
 LLFLAGS = -L. -L/student/cmpt332/rtt/lib/Linuxx86_64/ -lRtt -lRttUtils \
- -ltirpc -llist
-CFLAGS = -g -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
+    -ltirpc -llist
+CFLAGS = -g -std=gnu90 -Wall -Wextra -pedantic
 
-reader_writer: reader-writer.o reader-writer-monitor.o monitor.o list.h
-	gcc $(CFLAGS) reader-writer.o reader-writer-monitor.o monitor.o -o \
- reader_writer $(LLFLAGS)
+all: reader_writer
+
+reader_writer: reader-writer.o reader-writer-monitor.o monitor.o
+	gcc $(CFLAGS) -o reader_writer reader-writer.o reader-writer-monitor.o monitor.o $(LLFLAGS)
 
 reader-writer.o: reader-writer.c monitor.h list.h
-	gcc $(CFLAGS) -c reader-writer.c
+	gcc $(CPPFLAGS) -c reader-writer.c
 
 reader-writer-monitor.o: reader-writer-monitor.c monitor.h list.h
-	gcc $(CFLAGS) -c reader-writer-monitor.c
+	gcc $(CPPFLAGS) -c reader-writer-monitor.c
 
 monitor.o: monitor.c monitor.h list.h
-	gcc $(CFLAGS) -c monitor.c
+	gcc $(CPPFLAGS) -c monitor.c
 
 clean:
-	rm -f monitor reader_writer reader-writer.o reader-writer-monitor.o \
- monitor.o
+	rm -f reader_writer reader-writer.o reader-writer-monitor.o monitor.o
