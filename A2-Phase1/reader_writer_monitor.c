@@ -17,14 +17,14 @@ Zach Sousa zss473 11302839 */
    of Saskatchewan in the fall term of 2019-20 without the expressed
    written consent of the author.
 
-   *********** reader-writer.c ***********
+   *********** reader_writer.c ***********
 */
 
 
 #include <stdio.h>
+#include <os.h>
 
-
-#include <monitor.h>
+#include <Monitor.h>
 
 /* INITIALIZATION CODE */
 #define OKtoWrite 1
