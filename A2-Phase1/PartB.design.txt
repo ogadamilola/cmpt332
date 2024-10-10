@@ -14,20 +14,26 @@ Design Document for Monitor
 
    Monitor:
            MonInit(): Initializes the monitor.
-           MonEnter(): Fakes entering the monitor to simulate lower level code.
-           MonLeave(): Fakes leaving the monitor to simulate lower level code.
-           MonWait(int CV): Decrements semaphore and allows thread to start working.
-           MonSignal(int CV): Increments semaphore and allows thread to stop working.
+           MonEnter(): Fakes entering the monitor to simulate
+            lower level code.
+           MonLeave(): Fakes leaving the monitor to simulate
+            lower level code.
+           MonWait(int CV): Decrements semaphore and allows thread
+            to start working.
+           MonSignal(int CV): Increments semaphore and allows thread
+            to stop working.
 
    Data Structures:
 
-       Semaphores: Used to prevent the threads from entering deadlock in this case 2
+       Semaphores: Used to prevent the threads from entering deadlock
+        in this case 2
        semaphores will be used one for reading and one for writing
 
        Lists:  One list called enterq so threads can wait to enter.
        Another list called urgentq so threads can quickly leave
        to allow for more to enter.
-       A final array of lists called cv_waiting_list which keeps track of which thread
+       A final array of lists called cv_waiting_list which keeps track
+        of which thread
        is waiting for a particular condition value.
 
 3. Monitor Pseudocode
