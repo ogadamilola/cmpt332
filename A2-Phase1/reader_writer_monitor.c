@@ -22,8 +22,9 @@ Zach Sousa zss473 11302839 */
 
 
 #include <stdio.h>
-#include <monitor.h>
 #include <os.h>
+
+#include <Monitor.h>
 
 /* INITIALIZATION CODE */
 #define OKtoWrite 1

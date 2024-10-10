@@ -11,7 +11,7 @@ CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 RTTHREADS = /student/cmpt332/rtt
 TIRPC = /usr/include/tirpc
 
-all: liblist.a libMonitor.a reader_writer_test
+all: reader_writer_test liblist.a libMonitor.a
 
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
@@ -19,16 +19,18 @@ liblist.a: list_adders.o list_movers.o list_removers.o
 libMonitor.a: Monitor.o
 	ar rcs libMonitor.a Monitor.o
 
-reader_writer_test: reader_writer.o liblist.a libMonitor.a
+reader_writer_test: reader_writer.o reader_writer_monitor.o liblist.a libMonitor.a
+	gcc $(CFLAGS) reader_writer.o reader_writer_monitor.o -o \
+ 	reader_writer_test $(LLFLAGS) -lMonitor
 
 reader_writer.o: reader_writer.c Monitor.h list.h reader_writer_monitor.h
-	$(CC) $(CFLAGS) -c reader_writer.c
+	$(CC) $(CFLAGS) -c reader_writer.c -o reader_writer.o
 
 reader_writer_monitor.o: reader_writer_monitor.c Monitor.h list.h
-	$(CC) $(CFLAGS) -c reader_writer_monitor.c
+	$(CC) $(CFLAGS)  -c reader_writer_monitor.c -o reader_writer_monitor.o
 
 Monitor.o: Monitor.c Monitor.h list.h
-	$(CC) $(CFLAGS) -c Monitor.c
+	$(CC) $(CFLAGS) -c Monitor.c -o Monitor.o
 
 list_adders.o: list_adders.c list.h
 	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
@@ -47,4 +49,4 @@ s-chat.o: s-chat.c
 	       	-c s-chat.c -I. -o s-chat.o
 
 clean:
-	rm -f *.o *.a s-chat
+	rm -f *.o *.a s-chat readers_writers reader_writer_test
