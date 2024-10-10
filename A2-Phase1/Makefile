@@ -11,10 +11,8 @@ LLFLAGS = -L. -L$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64/ -lpthreads \
 CFLAGS = -g -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 
 
-# Executables
 all: liblist.a libMonitor.a reader-writer
 
-# Build the list library
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
 
