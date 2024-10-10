@@ -11,7 +11,7 @@ CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 RTTHREADS = /student/cmpt332/rtt
 TIRPC = /usr/include/tirpc
 
-all: reader_writer_test liblist.a libMonitor.a
+all: reader_writer_test liblist.a libMonitor.a s-chat
 
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
