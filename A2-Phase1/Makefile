@@ -4,12 +4,14 @@
 .PHONY: clean
 
 CC = gcc
+<<<<<<< A2-Phase1/Makefile
 UBCPTHREADS = /student/cmpt332/pthreads
 CPPFLAGS = -I. -I$(UBCPTHREADS)
 LLFLAGS = -L. -L$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64/ -lpthreads \
 -lstandards -los
-CFLAGS = -g -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
-
+CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
+RTTHREADS = /student/cmpt332/rtt
+TIRPC = /usr/include/tirpc
 
 all: liblist.a libMonitor.a reader-writer
 
@@ -32,8 +34,12 @@ reader-writer-monitor.o: reader-writer-monitor.c monitor.h list.h
 monitor.o: monitor.c monitor.h list.h
 	gcc $(CFLAGS) -c monitor.c
 
+s-chat: s-chat.o
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+	       	-L$(RTTHREADS)/lib/Linuxx86_64 -ltirpc -o s-chat s-chat.o -lRtt	
+s-chat.o: s-chat.c
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+	       	-c s-chat.c -I. -o s-chat.o
+
 clean:
-	rm -f liblist.a libMonitor.a reader-writer reader-writer.o \
- reader-writer-monitor.o monitor.o
-
-
+	rm -f *.o *.a s-chat
