@@ -69,4 +69,43 @@ void RttMonInit(int numConds) {
     }
 }
 
+void RttMonEnter() {
+    int pr, vr;
+    QItem *add_item;
+
+    /* aquire the mutex */
+    pr = RttP(mutex);
+    if (pr == RTTFAILED) {
+        perror("Error: p(mutex) failed in RttMonEnter().\n");
+    }
+
+    /* if the monitor is busy, add the current thread to the enterq
+     * and wait until eqSem is signaled */
+    if (mon_busy) {
+        add_item = (QItem*) malloc(sizeof(QItem));
+        add_item->id = RttMyThreadId();
+        if (ListPrepend(enterq, add_item) == -1) {
+            perror("Error: ListPrepend() failed in RttMonEnter().\n");
+        }
+
+        vr = RttV(mutex);
+        if(vr == RTTFAILED) {
+            perror("Error: v(mutex) failed in RttMonEnter().\n");
+        }
+
+        pr = RttP(eqSem);
+        if (pr == RTTFAILED) {
+            perror("Error: p(eqSem) failed in RttMonEnter().\n");
+        }
+    }
+    /* otherwise set the mon_busy to false */
+    else {
+        mon_busy = 1;
+        vr = RttV(mutex);
+        if (vr == RTTFAILED) {
+            perror("Error: v(mutex) failed in RttMonEnter().\n");
+        }
+    }
+}
+
 
