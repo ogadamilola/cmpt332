@@ -4,16 +4,15 @@
 .PHONY: clean
 
 CC = gcc
-<<<<<<< A2-Phase1/Makefile
 UBCPTHREADS = /student/cmpt332/pthreads
 CPPFLAGS = -I. -I$(UBCPTHREADS)
 LLFLAGS = -L. -L$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64/ -lpthreads \
--lstandards -los
+	  -lstandards -los
 CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 RTTHREADS = /student/cmpt332/rtt
 TIRPC = /usr/include/tirpc
 
-all: liblist.a libMonitor.a reader-writer
+all: liblist.a libMonitor.a readers_writers
 
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
@@ -21,18 +20,18 @@ liblist.a: list_adders.o list_movers.o list_removers.o
 libMonitor.a: monitor.o
 	ar rcs libMonitor.a monitor.o
 
-reader-writer: reader-writer.o reader-writer-monitor.o monitor.o list.h
-	gcc $(CFLAGS) reader-writer.o reader-writer-monitor.o monitor.o -o \
- reader_writer $(LLFLAGS)
+readers_writers: readers_writers.o reader_writer_monitor.o monitor.o list.h
+	$(CC) $(CFLAGS) readers_writers.o reader_writer_monitor.o monitor.o -o \
+ readers_writers $(LLFLAGS)
 
-reader-writer.o: reader-writer.c monitor.h list.h reader-writer-monitor.h
-	gcc $(CFLAGS) -c reader-writer.c
+readers_writers.o: readers_writers.c monitor.h list.h reader_writer_monitor.h
+	$(CC) $(CFLAGS) -c readers_writers.c
 
-reader-writer-monitor.o: reader-writer-monitor.c monitor.h list.h
-	gcc $(CFLAGS) -c reader-writer-monitor.c
+reader_writer_monitor.o: reader_write_monitor.c monitor.h list.h
+	$(CC) $(CFLAGS) -c reader_writer_monitor.c
 
 monitor.o: monitor.c monitor.h list.h
-	gcc $(CFLAGS) -c monitor.c
+	$(CC) $(CFLAGS) -c monitor.c
 
 s-chat: s-chat.o
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
