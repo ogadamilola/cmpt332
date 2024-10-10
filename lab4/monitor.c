@@ -39,7 +39,6 @@ RTTTHREAD MonServer() {
         RttReceive(&threadID, (void *)&msg, &len);
         switch (msg.type) {
             case ENTER:
-                printf("entering: ");
                 if (monBusy) {
                     ListAdd(enterq, &threadID);
                     RttReply(threadID, &msg, len);
@@ -50,7 +49,6 @@ RTTTHREAD MonServer() {
                 }
                 break;
             case LEAVE:
-                printf("leaving: ");
                 if (ListCount(urgentq) != 0) {
                     ListFirst(urgentq);
                     ListRemove(urgentq);
@@ -65,7 +63,6 @@ RTTTHREAD MonServer() {
                 }
                 break;
             case WAIT:
-                printf("wait: ");
                 ListLast(cv_waitinglist[msg.CV]);
                 ListAdd(cv_waitinglist[msg.CV], &threadID);
                 if (ListCount(urgentq) != 0) {
@@ -82,7 +79,6 @@ RTTTHREAD MonServer() {
                 }
                 break;
             case SIGNAL:
-                printf("signal: ");
                 for (i = 0; i < (int)(sizeof(cv_waitinglist) / 4); i++) {
                     if (ListCount(cv_waitinglist[i]) != 0) {
                         ListFirst(cv_waitinglist[i]);

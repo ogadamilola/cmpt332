@@ -6,10 +6,10 @@ LLFLAGS = -L. -L/student/cmpt332/rtt/lib/Linuxx86_64/ -lRtt -lRttUtils \
     -ltirpc -llist
 CFLAGS = -g -std=gnu90 -Wall -Wextra -pedantic
 
-all: reader_writer
+all: reader-writer
 
-reader_writer: reader-writer.o reader-writer-monitor.o monitor.o
-	gcc $(CFLAGS) -o reader_writer reader-writer.o reader-writer-monitor.o monitor.o $(LLFLAGS)
+reader-writer: reader-writer.o reader-writer-monitor.o monitor.o
+	gcc $(CFLAGS) -o reader-writer reader-writer.o reader-writer-monitor.o monitor.o $(LLFLAGS)
 
 reader-writer.o: reader-writer.c monitor.h list.h
 	gcc $(CPPFLAGS) -c reader-writer.c
@@ -21,4 +21,4 @@ monitor.o: monitor.c monitor.h list.h
 	gcc $(CPPFLAGS) -c monitor.c
 
 clean:
-	rm -f reader_writer reader-writer.o reader-writer-monitor.o monitor.o
+	rm -f reader-writer reader-writer.o reader-writer-monitor.o monitor.o
