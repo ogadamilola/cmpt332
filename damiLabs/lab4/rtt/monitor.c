@@ -152,4 +152,123 @@ void RttMonLeave() {
     }
 }
 
+void RttMonWait(int cv) {
+    int pr, vr;
+    QItem *add_item, *removed_item;
 
+    if (cv <= 0 && cv > numCV) {
+        perror("Error: cv is invalid in RttMonWait.\n");
+    }
+
+    /* aquire the mutex */
+    pr = RttP(mutex);
+    if (pr == RTTFAILED) {
+        perror("Error: p(mutex) failed in RttMonWait().\n");
+    }
+
+    /* add the current threads id onto the specified cv queue */
+    add_item = (QItem*) malloc(sizeof(QItem));
+    add_item->id = RttMyThreadId();
+    if (ListPrepend(CV_queues[cv], add_item) == -1) {
+        perror("Error: ListPrepend() failed in RttMonWait().\n");
+    }
+
+    /* if there is any threads waiting in the urgentq, remove the first one
+     * and signal uqSem */
+    if (ListCount(urgentq) > 0) {
+        removed_item = (QItem*) ListTrim(urgentq);
+        vr = RttV(uqSem);
+        if (vr == RTTFAILED) {
+            perror("Error: v(signal_reply) failed in RttMonWait().\n");
+        }
+        free(removed_item);
+        
+        vr = RttV(mutex);
+        if(vr == RTTFAILED) {
+            perror("Error: v(mutex) failed in wait of RttMonWait().\n");
+        }
+    }
+    /* if there are any threads waiting in the enterq, remove the first one
+     * and signal eqSem */
+    else if (ListCount(enterq) > 0) {
+        removed_item = (QItem*) ListTrim(enterq);
+        vr = RttV(eqSem);
+        if (vr == RTTFAILED) {
+            perror("Error: v(enter_reply) failed in RttMonWait().\n");
+        }
+        free(removed_item);
+       
+        vr = RttV(mutex);
+        if(vr == RTTFAILED) {
+            perror("Error: v(mutex) failed in wait of RttMonWait().\n");
+        }
+    }
+    /* if there are no more threads waiting to execute in the monitor,
+     * set mon_busy to false */
+    else {
+        mon_busy = 0;
+        
+        vr = RttV(mutex);
+        if(vr == RTTFAILED) {
+            perror("Error: v(mutex) failed in wait of RttMonWait().\n");
+        }
+    }
+
+    /* wait until the specified cv's semaphore is signaled */
+    pr = RttP(cvqSems[cv]);
+    if (pr == RTTFAILED) {
+        perror("Error: p(cvqSems[%d] failed in RttMonWait().\n", cv);
+    }
+}
+
+void RttMonSignal(int cv) {
+    int pr, vr;
+    QItem *add_item, *removed_item;
+
+    if (cv <= 0 && cv > numCV) {
+        perror("Error: cv is invalid in RttMonSignal().\n");
+        return;
+    }
+    
+    /* aquire the mutex */
+    pr = RttP(mutex);
+    if (pr == RTTFAILED) {
+        perror("Error: p(mutex) failed in RttMonSignal().\n");
+    }
+
+    /* if the specified cv is non-empty, remove the first item from the queue
+     * and add the current thread to the urgentq */
+    if (ListCount(CV_queues[cv]) != 0) {
+        removed_item = (QItem*) ListTrim(CV_queues[cv]);
+
+        add_item = (QItem*) malloc(sizeof(QItem));
+        add_item->id = RttMyThreadId();
+        if (ListPrepend(urgentq, add_item) == -1) {
+            perror("Error: ListPrepend() failed in signal statement "
+                    "of MonMonitor().\n");
+        }
+
+        vr = RttV(cvqSems[cv]);
+        if (vr == RTTFAILED) {
+            perror("Error: v(cvqSem[%d]) failled in RttMonSignal().\n", cv);
+        }
+        
+        vr = RttV(mutex);
+        if (vr == RTTFAILED) {
+            perror("Error: v(mutex) failed in RttMonSignal().\n");
+        }
+
+        pr = RttP(uqSem);
+        if (pr == RTTFAILED) {
+            perror("Error: p(uqSem) failed in RttMonSignal().\n");
+        }
+
+        free(removed_item);
+    }
+    else {
+        vr = RttV(mutex);
+        if (vr == RTTFAILED) {
+            perror("Error: v(mutex) failed in MonMonitor().\n");  
+        }
+    }
+}
