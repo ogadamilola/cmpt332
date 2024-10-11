@@ -1,0 +1,49 @@
+commit 6768051c51dc506f24d0e2b0cb1116df4d598ae0
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 19:48:04 2024 -0600
+
+    Fixed makefile issues, program compiles and simulates
+
+commit 2dd287853cb697b45399f634ec1c2ce52ddf3596
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 18:59:28 2024 -0600
+
+    Implemented Signal/Wait
+
+commit 81dddf6354b00add0234f701a60737225d03aa40
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 17:52:36 2024 -0600
+
+    Added RttMonLeave
+
+commit ded8f4547b72ee42b6dc7b0de832f7c38d1f8210
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 17:26:24 2024 -0600
+
+    Added RttMonEnter
+
+commit 211c9bf8b02ff06c30271a3125d31b19a7ead4b5
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 17:05:05 2024 -0600
+
+    added/completed rttmoninit
+
+commit 188f32de8805c0bbd18863cdbaa9abb62c0b89e5
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 16:50:15 2024 -0600
+
+    finished makefile, added/completed monitor.h
+
+commit 3f82f9a70bb49f6d596ffd15790d090f459133c3
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 16:14:53 2024 -0600
+
+    Added some monitor.c and some makefile
+
+commit fd93700c0a26c4d3bcb1fabd86c68ce98ab4053f
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 10 15:51:37 2024 -0600
+
+    initial commit for lab 4
+
+
