@@ -1,6 +1,7 @@
 /*# Dwight Makaroff   */
-/*# student number    */
-/*# nsid              */
+/* Dami Adetula */
+/*# 11279065    */
+/*# ola746              */
 /*# November 7, 2008  */
 
 /* modified slightly October 2018 */

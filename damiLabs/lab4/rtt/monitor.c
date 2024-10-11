@@ -46,7 +46,8 @@ void RttMonInit(int numConds) {
     cvqSems = (RttSem*) malloc(numConds * sizeof(RttSem));
     for (i = 0; i < numConds; i += 1) {
         if (RttAllocSem(&cvqSems[i], 0, RTTFCFS) == RTTFAILED) {
-            perror("Error: cvq sem number %d not created.\n", i);
+            printf("Error: cvq sem number %d not created.\n", i);
+	    exit(1);
         }
     }
 
@@ -64,7 +65,8 @@ void RttMonInit(int numConds) {
     for (i = 0; i < numConds; i += 1) {
         CV_queues[i] = ListCreate();
         if (CV_queues[i] == NULL) {
-            perror("Error: CV_queue list number %d not created.\n", i);
+            printf("Error: CV_queue list number %d not created.\n", i);
+	    exit(1);
         }
     }
 }
@@ -217,7 +219,8 @@ void RttMonWait(int cv) {
     /* wait until the specified cv's semaphore is signaled */
     pr = RttP(cvqSems[cv]);
     if (pr == RTTFAILED) {
-        perror("Error: p(cvqSems[%d] failed in RttMonWait().\n", cv);
+        printf("Error: p(cvqSems[%d] failed in RttMonWait().\n", cv);
+	exit(1);
     }
 }
 
@@ -250,8 +253,9 @@ void RttMonSignal(int cv) {
 
         vr = RttV(cvqSems[cv]);
         if (vr == RTTFAILED) {
-            perror("Error: v(cvqSem[%d]) failled in RttMonSignal().\n", cv);
-        }
+            printf("Error: v(cvqSem[%d]) failled in RttMonSignal().\n", cv);
+            exit(1);
+	}
         
         vr = RttV(mutex);
         if (vr == RTTFAILED) {

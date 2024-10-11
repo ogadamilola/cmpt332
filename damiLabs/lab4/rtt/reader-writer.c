@@ -1,6 +1,7 @@
 /*# Dwight Makaroff   */
-/*# student number    */
-/*# nsid              */
+/*# Dami Adetula    */
+/* 11279065 */
+/*# ola746              */
 /*# November 7, 2008  */
 /* modified to use RT-Threads October 2018 */
 /* No part of this program may be used for any profit or example for any
