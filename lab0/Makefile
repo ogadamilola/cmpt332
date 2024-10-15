@@ -3,8 +3,8 @@
 #11302839
 
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -L. -lm -g
-CPPFLAGS = -Wall -Wextra -pedantic -std=gnu90 -lm -g -c -I
+CFLAGS = -Wall -Wextra -pedantic -L. -g -lm
+CPPFLAGS = -Wall -Wextra -pedantic -std=gnu90 -g -c -I -lm
 
 myQsort: complexComp.o doubleComp.o intComp.o qsort.o input-routines.o \
        	sortMain.o swap.o
