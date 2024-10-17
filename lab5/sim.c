@@ -5,7 +5,7 @@
  */
 
 #include <stdio.h>
-
+#include <list.h>
 #include <os.h>
 
 #define SCHEDULER_QUANTUM 25
@@ -204,6 +204,13 @@ int mainp(int argc, char **argv) {
     if (scheduler_pid == PNUL) {
         panic("Unable to create scheduler thread.");
     }
+
+    priority_queues = (LIST **)malloc(5 * sizeof(LIST *));
+
+    for (i = 0; i < 5; i++) {
+        priority_queues[i] = ListCreate();
+    }
+
 
     for (i = 0; i < ptable.size; i++) {
         name = malloc(32);
