@@ -114,6 +114,9 @@ void set_state(enum pstate state) {
 
         if (state == RUNNABLE) {
             /* TODO: add to runnable queue */
+	    if (ListAppend(priority_queues[p->priority], p) == -1) {
+	        panic("Unable to add process to priority queue");
+	    }
         }
 
         p->state = state;
