@@ -19,7 +19,8 @@ liblist.a: list_adders.o list_movers.o list_removers.o
 libMonitor.a: Monitor.o
 	ar rcs libMonitor.a Monitor.o
 
-reader_writer_test: reader_writer.o reader_writer_monitor.o liblist.a libMonitor.a
+reader_writer_test: reader_writer.o reader_writer_monitor.o liblist.a \
+	libMonitor.a
 	gcc $(CFLAGS) reader_writer.o reader_writer_monitor.o -o \
  	reader_writer_test $(LLFLAGS) -lMonitor
 
