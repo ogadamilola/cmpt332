@@ -52,15 +52,21 @@ static PID scheduler_pid;
 
 /* Returns the next process to run or NULL if there is nothing runnable */
 struct proc *next_proc() {
-    struct proc *p;
+    struct proc *p = NULL;
+    int i;
 
     /* TODO: reimplement as a priority scheduler */
-    for (p = ptable.procs; p < &ptable.procs[ptable.size]; p++) {
-        if (p->state != RUNNABLE) continue;
-        return p;
+    for (i = 0; i < PRIORITY_LEVELS; i++) {
+        if (ListCount(priority_queues[i] >0)) {
+	    p = (struct proc *)ListFirst(priority_queues[i]);
+	    if (p != NULL) {
+	        ListRemove(priority_queues[i]);
+		break;
+	    }
+	}
     }
 
-    return NULL;
+    return p;
 }
 
 /* Scheduler entrypoint */
