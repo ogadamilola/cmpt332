@@ -42,15 +42,29 @@ static struct {
 
 static PID scheduler_pid;
 
+LIST **priority_queues;
+
 /* Returns the next process to run or NULL if there is nothing runnable */
 struct proc *next_proc() {
     struct proc *p;
+    int i;
+    int j;
 
-    /* TODO: reimplement as a priority scheduler */
-    for (p = ptable.procs; p < &ptable.procs[ptable.size]; p++) {
-        if (p->state != RUNNABLE) continue;
-        return p;
+    for (i = 0; i < 5; i++) {
+        if (ListCount(priority_queues[i]) == 0) continue;
+        for (j = 0; j < ListCount(*priority_queues); j++) {
+            p = ListCurr(priority_queues[i]);
+            if (p->state != RUNNABLE) {
+                if (ListNext(priority_queues[i]) == NULL) {
+                    ListFirst(priority_queues[i]);
+                }
+                continue;
+            }
+
+            return p;
+        }
     }
+
 
     return NULL;
 }
@@ -228,6 +242,9 @@ int mainp(int argc, char **argv) {
         p->pid = pid;
         p->state = NONE;
         p->priority = rand() % 5;
+
+        ListAppend(priority_queues[p->priority], p);
+        ListFirst(priority_queues[p->priority]);
     }
 
     return 0;
