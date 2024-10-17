@@ -1,3 +1,5 @@
+/* Dami Adetula ola746 11279065 */
+
 /*
  * Lab 6: Scheduler Simulator
  * CMPT 332 Fall 2018
