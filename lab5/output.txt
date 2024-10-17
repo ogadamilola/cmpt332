@@ -1,0 +1,86 @@
+
+zss473@tux5:~/labs/lab5> ./sim 4 7
+process_3 is running. (priority 0)
+process_1 is running. (priority 1)
+process_2 is start block.
+process_0 is running. (priority 3)
+process_2 is done blocking.
+process_2 is running. (priority 2)
+process_3 is running. (priority 0)
+process_1 is start block.
+process_2 is running. (priority 2)
+process_0 is running. (priority 3)
+process_0 is start block.
+process_3 is running. (priority 0)
+process_1 is done blocking.
+process_1 is running. (priority 1)
+process_2 is running. (priority 2)
+process_1 is running. (priority 1)
+process_0 is done blocking.
+process_0 is start block.
+process_3 is running. (priority 0)
+process_1 is running. (priority 1)
+process_2 is running. (priority 2)
+process_0 is done blocking.
+process_0 is start block.
+process_3 is start block.
+process_1 is running. (priority 1)
+process_0 is done blocking.
+process_0 is running. (priority 3)
+process_3 is done blocking.
+process_3 is running. (priority 0)
+process_2 is running. (priority 2)
+process_0 is running. (priority 3)
+process_3 is running. (priority 0)
+process_1 is running. (priority 1)
+process_3 is running. (priority 0)
+process_1 is start block.
+process_2 is running. (priority 2)
+process_0 is running. (priority 3)
+process_0 is running. (priority 3)
+process_3 is running. (priority 0)
+process_1 is done blocking.
+process_1 is start block.
+process_2 is start block.
+process_3 is running. (priority 0)
+process_0 is running. (priority 3)
+process_3 is start block.
+process_1 is done blocking.
+process_1 is running. (priority 1)
+process_2 is done blocking.
+process_2 is start block.
+process_0 is running. (priority 3)
+process_3 is done blocking.
+process_3 is start block.
+process_1 is running. (priority 1)
+process_3 is done blocking.
+process_3 is start block.
+process_2 is done blocking.
+process_2 is running. (priority 2)
+process_0 is running. (priority 3)
+process_3 is done blocking.
+process_3 is running. (priority 0)
+process_1 is start block.
+process_2 is start block.
+process_0 is running. (priority 3)
+process_2 is done blocking.
+process_2 is running. (priority 2)
+process_3 is running. (priority 0)
+process_1 is done blocking.
+process_1 is start block.
+process_2 is running. (priority 2)
+process_0 is running. (priority 3)
+process_3 is running. (priority 0)
+process_2 is start block.
+process_1 is done blocking.
+process_1 is running. (priority 1)
+process_0 is running. (priority 3)
+process_3 is start block.
+process_1 is start block.
+process_2 is done blocking.
+process_2 is start block.
+process_3 is done blocking.
+process_3 is start block.
+process_1 is done blocking.
+process_1 is start block.
+process_0 is running. (priority 3)
