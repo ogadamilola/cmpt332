@@ -1,0 +1,56 @@
+/* Dami Adetula ola746 11279065 */
+
+commit ad7bda3972daeffeed4c90424bdf699dc04374a6
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 17 15:10:57 2024 -0600
+
+    Cleared bugs and added output.txt
+
+commit 07e80104ff7aa7897861494b4fa236cf836ddf6b
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 17 14:56:23 2024 -0600
+
+    Fixed error in makefile, onto debugging
+
+commit 6059fd7855f1d99b25ee2e58746244fd715b507f
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 17 14:45:34 2024 -0600
+
+    Implemented todo in set_state
+
+commit 8f806909e91ba34e2684f1685d3b55d026a7eb5e
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 17 13:30:21 2024 -0600
+
+    re-implemented next_proc
+
+commit 9ca192120ae85e285e447f78d8883ecc925f34bc
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 17 13:04:23 2024 -0600
+
+    Added priority q initialization in mainp
+
+commit 44cf3d4b2fb9cc9438e908577d4310311e0fd198
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 17 12:44:57 2024 -0600
+
+    Forgot to add list library
+
+commit 5446c1d551cef8d710b7f7bf71adde752c6f9342
+Author: Dami <ola746@usask.ca>
+Date:   Thu Oct 17 12:29:14 2024 -0600
+
+    Built makefile
+
+commit 99ad1558f4ee773930945ab4feecfd5e2ba701d2
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Oct 17 12:18:57 2024 -0600
+
+    Add sim.c
+
+commit afad7cee09b2d2ecceb6e1d8333995e9c84fd172
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Oct 17 12:18:20 2024 -0600
+
+    Add new directory
+
