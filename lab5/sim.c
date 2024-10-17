@@ -113,7 +113,7 @@ void set_state(enum pstate state) {
         }
 
         if (state == RUNNABLE) {
-            /* TODO: add to runnable queue */
+            p->state = RUNNABLE;
         }
 
         p->state = state;
