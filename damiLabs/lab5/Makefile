@@ -9,7 +9,7 @@ UBCPTHREADS = /student/cmpt332/pthreads
 
 sim: sim.o liblist.a
 	$(CC) $(CFLAGS) -I$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64 -L. \
-	       	-llist -o sim sim.o -lpthreads 
+	       	sim.o liblist.a -lpthreads -o sim
 
 sim.o: sim.c
 	$(CC) $(CFLAGS) -c sim.c -I. -o sim.o

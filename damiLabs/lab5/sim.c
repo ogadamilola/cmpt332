@@ -57,7 +57,7 @@ struct proc *next_proc() {
 
     /* TODO: reimplement as a priority scheduler */
     for (i = 0; i < PRIORITY_LEVELS; i++) {
-        if (ListCount(priority_queues[i] >0)) {
+        if (ListCount(priority_queues[i]) > 0) {
 	    p = (struct proc *)ListFirst(priority_queues[i]);
 	    if (p != NULL) {
 	        ListRemove(priority_queues[i]);
@@ -70,7 +70,7 @@ struct proc *next_proc() {
 }
 
 /* Scheduler entrypoint */
-void scheduler(void *arg) {
+void scheduler() {
     struct proc *p;
 
     for (;;) {
@@ -184,7 +184,8 @@ void process(void *arg) {
 int mainp(int argc, char **argv) {
     PID pid;
     char *name;
-    int i;
+    int j;
+    size_t i;
     struct proc *p;
 
     srand(0);
@@ -207,7 +208,7 @@ int mainp(int argc, char **argv) {
     }
 
     ptable.running = 0;
-    ptable.procs = calloc(sizeof(struct proc), ptable.size);
+    ptable.procs = calloc(ptable.size, sizeof(struct proc));
     if (ptable.procs == NULL) {
         panic("Unable to allocate ptable.");
     }
@@ -234,7 +235,7 @@ int mainp(int argc, char **argv) {
         if (name == NULL) {
             panic("Unable to allocate memory for name");
         }
-        sprintf(name, "process_%d", i);
+        sprintf(name, "process_%ld", i);
 
         pid = Create(process, 4096, name, name, NORM, USR);
         if (pid == PNUL) {
