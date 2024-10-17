@@ -7,14 +7,20 @@
  */
 
 #include <stdio.h>
-
 #include <os.h>
+#include <stdlib.h>
+#include <pthread.h>
+#include <list.h>
 
 #define SCHEDULER_QUANTUM 25
 
 #define BLOCK_MAXIMUM 50
 #define BLOCK_CHANCE 3
 #define WORK_MAXIMUM 50
+
+#define PRIORITY_LEVELS 5
+
+LIST *priority_queues[PRIORITY_LEVELS];
 
 void panic(const char *msg) {
     fprintf(stderr, "[PANIC] %s\n", msg);
@@ -205,6 +211,13 @@ int mainp(int argc, char **argv) {
     scheduler_pid = Create(scheduler, 4096, "scheduler", NULL, HIGH, USR);
     if (scheduler_pid == PNUL) {
         panic("Unable to create scheduler thread.");
+    }
+
+    for (j = 0; j < PRIORITY_LEVELS; j++) {
+        priority_queues[j] = ListCreate();
+	if (priority_queues[j] == NULL) {
+	    panic("Unable to create priority queue");
+	}
     }
 
     for (i = 0; i < ptable.size; i++) {
