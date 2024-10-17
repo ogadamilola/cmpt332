@@ -3,7 +3,7 @@
 .PHONY: clean
 
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -std=gnu90
+CFLAGS = -Wall -Wextra -pedantic -std=gnu90 -I/student/cmpt332/pthreads
 UBCPTHREADS = /student/cmpt332/pthreads
 
 
