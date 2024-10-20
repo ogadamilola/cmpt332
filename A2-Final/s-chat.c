@@ -4,16 +4,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-/* #include <list.h> */
+#include <list.h> 
 #include <rtthreads.h>
 #include <RttCommon.h>
 #include <sys/socket.h>
 #include <netdb.h>
+#include <time.h>
 
 #define STACK_SIZE 16000
+#define MAX_MESSAGE_LEN 1024
+
+LIST *transmission_list;
+LIST *printing_list;
 
 static RttThreadId serverThread, keyboardThread, 
        receiveThread, screenThread, transmitThread;
+
+int send_sock, recv_sock;
+struct sockaddr_in my_addr, peer_addr;
+socklen_t peer_addr_size;
 
 static RttSem sem;
 
@@ -39,10 +48,31 @@ void format_time(time_t timestamp, char *time_str)
 }
 
 RTTTHREAD Server(void* arg) {
+    RttThreadId senderPid;
+    int transmission_busy;
+    int printing_busy;
+    char replyMessage[MAX_MESSAGE_LEN];
+    PKT data;
+    PKT keyboard;
+    PKT receiver;
+    PKT transmitter;
+    PKT printer;
+    PKT *trim;
+    char time_str[9];
+    u_int data_len, reply_len;
+
     if (arg != NULL) {
         perror("Error in Thread Creation: Server");
     }
-    printf("Created Server Thread\n");
+    /* printf("Created Server Thread\n"); */
+
+    data_len = sizeof(data);
+    reply_len = sizeof(replyMessage);
+    transmission_list = ListCreate();
+    printing_list = ListCreate();
+    transmission_busy = 0;
+    printing_busy = 0;
+
 }
 
 RTTTHREAD keyboardInput(void* arg ){
