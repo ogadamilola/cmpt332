@@ -19,6 +19,25 @@ static RttSem sem;
 
 int send_sock, recv_sock;
 
+struct UDPpacket;
+
+typedef struct UDPpacket
+{
+    char message[MAX_MESSAGE_LEN];
+    time_t timestamp;
+} PKT;
+
+void format_time(time_t timestamp, char *time_str)
+{
+    struct tm *timeinfo;
+
+    /* Convert to local time */
+    timeinfo = localtime(&timestamp);
+
+    /* Format the time  */
+    strftime(time_str, 9, "%H:%M:%S", timeinfo);
+}
+
 RTTTHREAD Server(void* arg) {
     if (arg != NULL) {
         perror("Error in Thread Creation: Server");
