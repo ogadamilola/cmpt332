@@ -1,3 +1,7 @@
+#Zach Sousa    zss473  11302839
+#Keven Kelly   klk808  11243173
+#Adam Jones    agj171  11235158
+
 CPPFLAGS = -c -g -I. -I/student/cmpt332/pthreads
 CFLAGS = -g
 LFLAGS = -L. -L/student/cmpt332/pthreads/lib/Linuxx86_64 -llist -lpthreads
