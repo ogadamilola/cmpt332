@@ -221,7 +221,7 @@ RTTTHREAD udpReceiving(void* arg) {
     }
     /* printf("Created udpReceiving Thread\n"); */
 
-    for (;;){
+    for (;;) {
 
         /* Recieve message from UDP */
         if (recvfrom(recv_sock, &UDP_received, sizeof(UDP_received), 0,
@@ -247,10 +247,42 @@ RTTTHREAD udpReceiving(void* arg) {
 }
 
 RTTTHREAD screenPrinting(void* arg) {
+    int temp;
+    PKT sData;
+    PKT rData;
+    PKT message_to_print;
+    char time_str[9];
+    u_int slen, rlen;
+
     if (arg != NULL) {
         perror("Error in Thread Creation: screenPrinting");
     } 
-    printf("Created screenPrinting Thread\n");
+    /* printf("Created screenPrinting Thread\n"); */
+
+    for (;;) {
+        memset(time_str, 0, sizeof(time_str));
+        slen = (u_int)sizeof(sData);
+        rlen = (u_int)sizeof(rData);
+
+        if (ListCount(printing_list) <= 0) {
+            RttUSleep(10000);
+	} else {
+            /* Send message asking permission */
+            strcpy(sData.message, "Permission");
+            temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+
+            if (temp != RTTOK) {
+                perror("RTTSEND error");
+	    }
+
+            message_to_print = rData;
+            format_time(message_to_print.timestamp, time_str);
+
+            /* Print the message received */
+            printf("Received: %s (Time: %s)\n",
+	    message_to_print.message, time_str);
+        }
+    }
 }
 
 RTTTHREAD udpTransmitting(void* arg) {
@@ -260,7 +292,7 @@ RTTTHREAD udpTransmitting(void* arg) {
     printf("Created udpTransmitting Thread\n");
 }
 
-void init() {
+void init(int port1, int port2, char *hostname) {
     struct protoent *protocol;
     int flags;
     struct hostent *server;
@@ -324,7 +356,33 @@ void init() {
 }
 
 int mainp() {
+
+    int tServer, tKeyboard, tReceive, 
+	tScreen, tTransmit;
+    int port1, port2;
+    char *hostname;
     RttSchAttr attrs;
+
+    if (argc < 3) {
+        printf("Usage: %s port1 port2\n", argv[0]);
+        return -1;
+    }
+
+    if (atoi(argv[1]) < 30001 || atoi(argv[1]) > 40000) {
+	printf("Usage: Invalid source port number\n");
+        return -1;
+    }
+
+    if (atoi(argv[3]) < 30001 || atoi(argv[3]) > 40000) {
+        printf("Usage: Invalid destination port number\n");
+        return -1;
+    }
+
+    port1 = atoi(argv[1]);
+    port2 = atoi(argv[3]);
+    hostname = argv[2];
+
+    init();
 
     RttAllocSem(&sem, 1, RTTFCFS);
 
@@ -332,18 +390,17 @@ int mainp() {
     attrs.priority = RTTHIGH;
     attrs.deadline = RTTNODEADLINE;
 
-    init();
 
-    RttCreate(&serverThread, (void (*)())Server, STACK_SIZE, "Server",
-                      (void *)NULL, attrs, RTTUSR);
-    RttCreate(&keyboardThread, (void (*)())keyboardInput, STACK_SIZE, 
-		    "Keyboard", (void *)NULL, attrs, RTTUSR);
-    RttCreate(&receiveThread, (void (*)())udpReceiving, STACK_SIZE, 
+    tServer = RttCreate(&serverThread, (void (*)())Server, STACK_SIZE, 
+		    "Server", (void *)NULL, attrs, RTTUSR);
+    tKeyboard = RttCreate(&keyboardThread, (void (*)())keyboardInput, 
+		    STACK_SIZE, "Keyboard", (void *)NULL, attrs, RTTUSR);
+    tReceive = RttCreate(&receiveThread, (void (*)())udpReceiving, STACK_SIZE, 
 		    "Receiving", (void *)NULL, attrs, RTTUSR);
-    RttCreate(&screenThread, (void (*)())screenPrinting, STACK_SIZE, "Screen",
-                      (void *)NULL, attrs, RTTUSR);
-    RttCreate(&transmitThread, (void (*)())udpTransmitting, STACK_SIZE, 
-		    "Transmit", (void *)NULL, attrs, RTTUSR);
+    tScreen = RttCreate(&screenThread, (void (*)())screenPrinting, 
+		    STACK_SIZE, "Screen", (void *)NULL, attrs, RTTUSR);
+    tTransmit = RttCreate(&transmitThread, (void (*)())udpTransmitting, 
+		    STACK_SIZE, "Transmit", (void *)NULL, attrs, RTTUSR);
     /* printf("Threads Created.\n"); */
 
     return 0;
