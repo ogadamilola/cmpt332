@@ -185,9 +185,13 @@ RTTTHREAD keyboardInput(void* arg) {
 	} else {
         if (strcmp(buffer, "!end!\n") == 0) {
 	    /* Close the sockets and exit */
-	    if (close(send_sock) == -1) perror("close");
-	    if (close (recv_sock) == -1) perror("close");
-	    exit(0);
+	    if (close(send_sock) == -1){ 
+		perror("close");
+	    }
+	    if (close (recv_sock) == -1) {
+		perror("close");
+	        exit(0);
+	    }
 	}
 
 	sData.timestamp = time(NULL); /* Get the time */
@@ -203,10 +207,43 @@ RTTTHREAD keyboardInput(void* arg) {
 }
 
 RTTTHREAD udpReceiving(void* arg) {
+    int temp;
+    PKT sData;
+    PKT rData;
+    u_int slen;
+    u_int rlen;
+    PKT UDP_received;
+    struct sockaddr_in peer_addrr;
+    socklen_t peer_addrr_size;
+
     if (arg != NULL) {
         perror("Error in Thread Creation: udpReceiving");
     }
-    printf("Created udpReceiving Thread\n");
+    /* printf("Created udpReceiving Thread\n"); */
+
+    for (;;){
+
+        /* Recieve message from UDP */
+        if (recvfrom(recv_sock, &UDP_received, sizeof(UDP_received), 0,
+                     (struct sockaddr *)&peer_addrr, &peer_addrr_size) <= 0) {
+            RttUSleep(10000);
+        } else {
+            strcpy(sData.message, UDP_received.message);
+
+            slen = (u_int)sizeof(sData);
+            rlen = (u_int)sizeof(rData);
+
+            sData.timestamp = time(NULL); /* Get the time */
+
+            /* Message the server with data received*/
+            temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+            if (temp != RTTOK) {
+                perror("RTTSEND error");
+	    }
+            /* Clear the buffer */
+            memset(&UDP_received, '\0', sizeof(UDP_received));
+        }
+    }
 }
 
 RTTTHREAD screenPrinting(void* arg) {
@@ -256,7 +293,7 @@ void init() {
         printf("Created UDP socket for receiving\n");
     }
 
-    /* init bruh address members */
+    /* init address members */
 
     /* my_addr */
     memset(&my_addr, 0, sizeof(my_addr));
@@ -284,8 +321,6 @@ void init() {
     /* Bind socket to receiver */
     if (bind(recv_sock, (struct sockaddr *)&my_addr, sizeof(my_addr)) == -1)
         perror("bind() error");
-
-
 }
 
 int mainp() {
