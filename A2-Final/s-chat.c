@@ -4,14 +4,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include <list.h> 
 #include <rtthreads.h>
 #include <RttCommon.h>
 #include <sys/socket.h>
 #include <netdb.h>
 #include <time.h>
+#include <fcntl.h>
+#include <sys/types.h>
+#include <netdb.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
 
-#define STACK_SIZE 16000
+#define STACK_SIZE (2 << 22)
 #define MAX_MESSAGE_LEN 1024
 
 LIST *transmission_list;
@@ -30,14 +36,12 @@ int send_sock, recv_sock;
 
 struct UDPpacket;
 
-typedef struct UDPpacket
-{
+typedef struct UDPpacket {
     char message[MAX_MESSAGE_LEN];
     time_t timestamp;
 } PKT;
 
-void format_time(time_t timestamp, char *time_str)
-{
+void format_time(time_t timestamp, char *time_str) {
     struct tm *timeinfo;
 
     /* Convert to local time */
@@ -137,11 +141,65 @@ RTTTHREAD Server(void* arg) {
     }
 }
 
-RTTTHREAD keyboardInput(void* arg ){
+RTTTHREAD keyboardInput(void* arg) { 
+    int temp;
+    int flags;
+    PKT sData;
+    PKT rData;
+    char buffer[MAX_MESSAGE_LEN];
+    u_int slen;
+    u_int rlen;
     if (arg != NULL) {
         perror("Error in Thread Creation: keyboardInput");
     }
-    printf("Created keyboardInput Thread\n");
+    /* printf("Created keyboardInput Thread\n"); */
+
+    for (;;) {
+        /* Initialize all structures */
+        memset(&sData, 0, sizeof(sData));
+        memset(&rData, 0, sizeof(rData));
+
+	/* Set to non-blocking */
+        flags = fcntl(STDIN_FILENO, F_GETFL, 0);
+
+	if (flags == -1) {
+            perror("fcntl");
+	}
+	flags |= O_NONBLOCK;
+
+	if (fcntl(STDIN_FILENO, F_SETFL, flags) == -1) {
+            perror("fcntl");
+	}
+
+	/* Get input*/
+        fgets(buffer, sizeof(buffer), stdin);
+
+	strcpy(buffer, sizeof(buffer), stdin);
+
+	slen = (u_int)sizeof(sData);
+        rlen = (u_int)sizeof(rData);
+
+	/* Send a message Server containing the input */
+        if (strlen(buffer) <= 0){
+	    RttUSleep(10000);
+	} else {
+        if (strcmp(buffer, "!end!\n") == 0) {
+	    /* Close the sockets and exit */
+	    if (close(send_sock) == -1) perror("close");
+	    if (close (recv_sock) == -1) perror("close");
+	    exit(0);
+	}
+
+	sData.timestamp = time(NULL); /* Get the time */
+        temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+        if (temp != RTTOK) {
+	    perror("RTTSEND error");
+	}
+
+        memset(buffer, '\0', sizeof(buffer)); /* Clear the buffer */
+
+	}
+    }
 }
 
 RTTTHREAD udpReceiving(void* arg) {
@@ -167,11 +225,20 @@ RTTTHREAD udpTransmitting(void* arg) {
 
 void init() {
     struct protoent *protocol;
+    int flags;
+    struct hostent *server;
 
     protocol = getprotobyname("udp");
     if (protocol == NULL) {
         perror("getprotobyname() error");
         exit(1);
+    }
+
+    /* gethostbyname: get the server's DNS entry */
+    server = gethostbyname(hostname);
+    if (server == NULL)
+    {
+        fprintf(stderr, "ERROR, no such host as %s\n", "hostname");
     }
 
     /* Create UDP socket for sending */
@@ -188,6 +255,37 @@ void init() {
     } else {
         printf("Created UDP socket for receiving\n");
     }
+
+    /* init bruh address members */
+
+    /* my_addr */
+    memset(&my_addr, 0, sizeof(my_addr));
+    my_addr.sin_family = AF_INET;
+    my_addr.sin_port = htons(port1);
+
+    /* peer_addr */
+    memset(&peer_addr, 0, sizeof(peer_addr));
+    peer_addr.sin_family = AF_INET;
+
+    memcpy(&peer_addr.sin_addr.s_addr, server->h_addr, server->h_length);
+    peer_addr.sin_port = htons(port2);
+
+    peer_addr_size = sizeof(peer_addr);
+
+    /* Set socket to non-blocking mode */
+    flags = fcntl(recv_sock, F_GETFL, 0);
+    if (flags == -1)
+        perror("fcntl");
+
+    flags |= O_NONBLOCK;
+    if (fcntl(recv_sock, F_SETFL, flags) == -1)
+        perror("fcntl");
+
+    /* Bind socket to receiver */
+    if (bind(recv_sock, (struct sockaddr *)&my_addr, sizeof(my_addr)) == -1)
+        perror("bind() error");
+
+
 }
 
 int mainp() {
