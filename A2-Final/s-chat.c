@@ -286,10 +286,42 @@ RTTTHREAD screenPrinting(void* arg) {
 }
 
 RTTTHREAD udpTransmitting(void* arg) {
+    int temp;
+    PKT sData;
+    PKT rData;
+    PKT UDP_transmitted;
+    u_int slen, rlen;
+
     if (arg != NULL) {
         perror("Error in Thread Creation: udpTransmitting");
     }
-    printf("Created udpTransmitting Thread\n");
+    /* printf("Created udpTransmitting Thread\n"); */
+
+    for (;;) {
+        slen = (u_int)sizeof(sData);
+        rlen = (u_int)sizeof(rData);
+
+        if (ListCount(transmission_list) <= 0){
+            RttUSleep(10000);
+	} else {
+            strcpy(sData.message, "Permission");
+
+            /* Send message asking permission */
+            temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+            if (temp != RTTOK) {
+                perror("RTTSEND error");
+	    }
+
+            strcpy(UDP_transmitted.message, rData.message);
+            UDP_transmitted.timestamp = time(NULL); /* Get the time */
+
+            /* Transmit the UDP datagram */
+            if (sendto(send_sock, &UDP_transmitted, sizeof(UDP_transmitted), 0,
+                       (struct sockaddr *)&peer_addr, peer_addr_size) < 0) {
+                printf("SendTo\n");
+            }
+        }
+    }
 }
 
 void init(int port1, int port2, char *hostname) {
@@ -382,7 +414,7 @@ int mainp() {
     port2 = atoi(argv[3]);
     hostname = argv[2];
 
-    init();
+    init(port1, port2, hostname);
 
     RttAllocSem(&sem, 1, RTTFCFS);
 
