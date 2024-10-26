@@ -1,0 +1,57 @@
+Keven Kelly   klk808  11243173
+Zach Sousa    zss473  11302839
+Adam Jones    agj171  11235158
+
+commit 067a6081272578d45d1ed16955c81c12f65e4e74 (HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Oct 21 16:15:25 2024 -0600
+
+    Talked to Troy and he explained -lm
+
+commit 802c48acf7b3d081754be91bbb9f2b6f43d18337 (HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 14:01:11 2024 -0600
+
+    Added output.txt
+
+commit dc5c00a38a1c9415f34d9b6452d9c69edfc38340
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 13:53:57 2024 -0600
+
+    Finished set_state func
+
+commit 8cb867ccf862fb743114480fb7bff1a3a26b10e9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 13:30:39 2024 -0600
+
+    Finished next_proc func
+
+commit c2b68c64e70a958dd63c679152d072f880eed5fd
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 13:24:25 2024 -0600
+
+    Added priority list initialization
+
+commit 734f0bd7af4950430b448191ad23c1b2edbd24db
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 13:17:44 2024 -0600
+
+    Finished Makefile
+
+commit 069cf837ee0dfd2d68e4ece1aa0da46189876eb4
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 13:09:42 2024 -0600
+
+    Created Makefile
+
+commit 45bbf5460690cfaa43750159d2d082847fe60495
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 13:08:43 2024 -0600
+
+    Added necessary list files to dir
+
+commit 9360d818ddf7454187bf99916e5bc2844058b907
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 17 13:07:25 2024 -0600
+
+    Added sim.c to dir

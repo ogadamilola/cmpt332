@@ -12,7 +12,14 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Formatted lines sub 80" />
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Talked to Troy and he explained -lm">
+      <change afterPath="$PROJECT_DIR$/lab5/gitlog.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab5/list.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab5/list.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab5/output.txt" beforeDir="false" afterPath="$PROJECT_DIR$/lab5/output.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab5/sim.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab5/sim.c" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -45,6 +52,9 @@
     &quot;second&quot;: &quot;06233e96-460c-4d09-9c3d-4418519ece27&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///student/zss473/332/labs/lab5/sim.c" root0="SKIP_HIGHLIGHTING" />
+  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -71,6 +81,7 @@
     &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;zachlabs&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/student/zss473/332/labs/lab5&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -81,16 +92,16 @@
 }</component>
   <component name="RdControllerToolWindowsLayoutState" isNewUi="true">
     <layout>
-      <window_info id="Bookmarks" show_stripe_button="false" side_tool="true" />
+      <window_info id="Bookmarks" side_tool="true" />
       <window_info id="Merge Requests" show_stripe_button="false" />
       <window_info id="Commit_Guest" show_stripe_button="false" />
-      <window_info id="Pull Requests" show_stripe_button="false" />
+      <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.795082" weight="0.16432291" />
-      <window_info active="true" id="Commit" order="1" sideWeight="0.5027174" visible="true" weight="0.18482718" />
-      <window_info active="true" id="Structure" order="2" sideWeight="0.49728262" side_tool="true" visible="true" weight="0.18482718" />
-      <window_info anchor="bottom" id="Database Changes" show_stripe_button="false" />
+      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.7939655" weight="0.13737552" />
+      <window_info active="true" id="Commit" order="1" sideWeight="0.50352734" visible="true" weight="0.13737552" />
+      <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
+      <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
       <window_info anchor="bottom" id="Profiler" show_stripe_button="false" />
       <window_info anchor="bottom" id="Python Packages" show_stripe_button="false" />
@@ -98,12 +109,12 @@
       <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
       <window_info anchor="bottom" id="Find" />
       <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
-      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.3192771" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.33023" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
       <window_info anchor="bottom" id="Terminal" order="3" />
-      <window_info anchor="bottom" id="TODO" order="4" weight="0.18127054" />
-      <window_info anchor="bottom" id="Run" order="5" weight="0.058598027" />
+      <window_info anchor="bottom" id="TODO" order="4" weight="0.14465725" />
+      <window_info anchor="bottom" id="Run" order="5" weight="0.18166849" />
       <window_info anchor="bottom" id="Services" order="6" />
       <window_info anchor="right" id="Endpoints" show_stripe_button="false" />
       <window_info anchor="right" id="make" show_stripe_button="false" side_tool="true" />
@@ -117,6 +128,11 @@
       <window_info anchor="right" id="Maven" order="4" weight="0.25" />
       <window_info anchor="right" id="Meson" order="5" show_stripe_button="false" />
     </layout>
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/lab5" />
+    </key>
   </component>
   <component name="RunManager" selected="Makefile Target.monitor">
     <configuration name="all" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
@@ -189,78 +205,13 @@
       <workItem from="1727996477887" duration="11780000" />
       <workItem from="1728339104597" duration="25522000" />
       <workItem from="1728410817419" duration="28445000" />
-    </task>
-    <task id="LOCAL-00025" summary="Added extra comments for mytestlist functions">
-      <option name="closed" value="true" />
-      <created>1727746234786</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1727746234786</updated>
-    </task>
-    <task id="LOCAL-00026" summary="Final testresults saved">
-      <option name="closed" value="true" />
-      <created>1727746301662</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1727746301662</updated>
-    </task>
-    <task id="LOCAL-00027" summary="Realized I forgot student info on TestResults file">
-      <option name="closed" value="true" />
-      <created>1727746363177</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
-      <option name="project" value="LOCAL" />
-      <updated>1727746363177</updated>
-    </task>
-    <task id="LOCAL-00028" summary="Moved ListCount to movers file">
-      <option name="closed" value="true" />
-      <created>1727746461449</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1727746461450</updated>
-    </task>
-    <task id="LOCAL-00029" summary="Adjusted tests to account for strings in lists">
-      <option name="closed" value="true" />
-      <created>1727748387350</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1727748387350</updated>
-    </task>
-    <task id="LOCAL-00030" summary="Changed testStringHandling test case num">
-      <option name="closed" value="true" />
-      <created>1727748528657</created>
-      <option name="number" value="00030" />
-      <option name="presentableId" value="LOCAL-00030" />
-      <option name="project" value="LOCAL" />
-      <updated>1727748528657</updated>
-    </task>
-    <task id="LOCAL-00031" summary="Formatted lines to be sub 80">
-      <option name="closed" value="true" />
-      <created>1727805340973</created>
-      <option name="number" value="00031" />
-      <option name="presentableId" value="LOCAL-00031" />
-      <option name="project" value="LOCAL" />
-      <updated>1727805340974</updated>
-    </task>
-    <task id="LOCAL-00032" summary="Created syncproblem file">
-      <option name="closed" value="true" />
-      <created>1727819052918</created>
-      <option name="number" value="00032" />
-      <option name="presentableId" value="LOCAL-00032" />
-      <option name="project" value="LOCAL" />
-      <updated>1727819052918</updated>
-    </task>
-    <task id="LOCAL-00033" summary="Renamed file to correct title since im dumb">
-      <option name="closed" value="true" />
-      <created>1727823515150</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1727823515150</updated>
+      <workItem from="1729191068390" duration="3572000" />
+      <workItem from="1729194721362" duration="2987000" />
+      <workItem from="1729283559538" duration="355000" />
+      <workItem from="1729297496015" duration="607000" />
+      <workItem from="1729545154465" duration="104000" />
+      <workItem from="1729548381601" duration="1802000" />
+      <workItem from="1729986261619" duration="5000" />
     </task>
     <task id="LOCAL-00034" summary="Started on design and implementation">
       <option name="closed" value="true" />
@@ -582,7 +533,79 @@
       <option name="project" value="LOCAL" />
       <updated>1728442148508</updated>
     </task>
-    <option name="localTasksCounter" value="74" />
+    <task id="LOCAL-00074" summary="Added sim.c to dir">
+      <option name="closed" value="true" />
+      <created>1729192048599</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1729192048600</updated>
+    </task>
+    <task id="LOCAL-00075" summary="Added necessary list files to dir">
+      <option name="closed" value="true" />
+      <created>1729192126005</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
+      <option name="project" value="LOCAL" />
+      <updated>1729192126005</updated>
+    </task>
+    <task id="LOCAL-00076" summary="Created Makefile">
+      <option name="closed" value="true" />
+      <created>1729192184569</created>
+      <option name="number" value="00076" />
+      <option name="presentableId" value="LOCAL-00076" />
+      <option name="project" value="LOCAL" />
+      <updated>1729192184569</updated>
+    </task>
+    <task id="LOCAL-00077" summary="Finished Makefile">
+      <option name="closed" value="true" />
+      <created>1729192666357</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
+      <option name="project" value="LOCAL" />
+      <updated>1729192666357</updated>
+    </task>
+    <task id="LOCAL-00078" summary="Added priority list initialization">
+      <option name="closed" value="true" />
+      <created>1729193067425</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1729193067425</updated>
+    </task>
+    <task id="LOCAL-00079" summary="Finished next_proc func">
+      <option name="closed" value="true" />
+      <created>1729193441649</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
+      <option name="project" value="LOCAL" />
+      <updated>1729193441650</updated>
+    </task>
+    <task id="LOCAL-00080" summary="Finished set_state func">
+      <option name="closed" value="true" />
+      <created>1729194839773</created>
+      <option name="number" value="00080" />
+      <option name="presentableId" value="LOCAL-00080" />
+      <option name="project" value="LOCAL" />
+      <updated>1729194839774</updated>
+    </task>
+    <task id="LOCAL-00081" summary="Added output.txt">
+      <option name="closed" value="true" />
+      <created>1729195273659</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1729195273660</updated>
+    </task>
+    <task id="LOCAL-00082" summary="Talked to Troy and he explained -lm">
+      <option name="closed" value="true" />
+      <created>1729548930136</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1729548930136</updated>
+    </task>
+    <option name="localTasksCounter" value="83" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -612,15 +635,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Design executable updated and design cleaned up" />
-    <MESSAGE value="Added test results file" />
-    <MESSAGE value="Added student info to test results" />
-    <MESSAGE value="Added starter files to dir" />
-    <MESSAGE value="Created Makefile" />
-    <MESSAGE value="Created monitor.c and monitor.h" />
-    <MESSAGE value="Monitor stubs and finished makefile" />
-    <MESSAGE value="Added provided files" />
-    <MESSAGE value="Created monitor.h" />
     <MESSAGE value="Created monitor.c" />
     <MESSAGE value="Created reader_writer_monitor.h" />
     <MESSAGE value="Populated header files with function prototypes" />
@@ -637,7 +651,16 @@
     <MESSAGE value="Fixed function prototype for Server again since im dumb" />
     <MESSAGE value="Added student info to all files" />
     <MESSAGE value="Formatted lines sub 80" />
-    <option name="LAST_COMMIT_MESSAGE" value="Formatted lines sub 80" />
+    <MESSAGE value="Added sim.c to dir" />
+    <MESSAGE value="Added necessary list files to dir" />
+    <MESSAGE value="Created Makefile" />
+    <MESSAGE value="Finished Makefile" />
+    <MESSAGE value="Added priority list initialization" />
+    <MESSAGE value="Finished next_proc func" />
+    <MESSAGE value="Finished set_state func" />
+    <MESSAGE value="Added output.txt" />
+    <MESSAGE value="Talked to Troy and he explained -lm" />
+    <option name="LAST_COMMIT_MESSAGE" value="Talked to Troy and he explained -lm" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

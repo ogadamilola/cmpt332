@@ -1,3 +1,6 @@
+Zach Sousa    zss473  11302839
+Keven Kelly   klk808  11243173
+Adam Jones    agj171  11235158
 
 zss473@tux5:~/labs/lab5> ./sim 4 7
 process_3 is running. (priority 0)

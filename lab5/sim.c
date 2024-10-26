@@ -1,4 +1,10 @@
 /*
+Zach Sousa    zss473  11302839
+Keven Kelly   klk808  11243173
+Adam Jones    agj171  11235158
+*/
+
+/*
  * Lab 6: Scheduler Simulator
  * CMPT 332 Fall 2018
  * University of Saskatchewan

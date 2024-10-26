@@ -1,4 +1,17 @@
-/* NAME, NSID, STUDENT # */
+/*
+Keven Kelly   klk808  11243173
+Zach Sousa    zss473  11302839
+Adam Jones    agj171  11235158
+
+This file (list.h) and list.a
+were provided by Dwight Makaroff
+within the starter code for cmpt332 lab4
+attributed here \/
+
+   Lab 4
+   CMPT 332 Fall 2024
+   University of Saskatchewan
+ */
 
 
 #include <stdio.h>
