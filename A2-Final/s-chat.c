@@ -73,6 +73,68 @@ RTTTHREAD Server(void* arg) {
     transmission_busy = 0;
     printing_busy = 0;
 
+    for (;;){
+        memset(time_str, 0, sizeof(time_str));
+        RttReceive(&senderPid, &data, &data_len);
+
+	if ((senderPid.hid == KeyBoardInput_pid.hid) &&
+            (senderPid.lid == KeyBoardInput_pid.lid)){
+	    keyboard = data;
+
+	    /* printf("KeyBoard reached here!\n"); */
+
+	    if (transmission_busy == 0){
+	        transmission_busy = 1;
+                ListPrepend(transmission_list, &keyboard);
+                transmission_busy = 0;
+                RttReply(senderPid, replyMessage, reply_len);
+	    }
+	}
+	/* If message is from UDPReceiver */
+        else if ((senderPid.hid == UDPReceiving_pid.hid) &&
+                 (senderPid.lid == UDPReceiving_pid.lid)) {
+	    receiver = data;
+	    format_time(keyboard.timestamp, time_str);
+            /* printf("UDPReceiver reached here!\n"); */
+
+	    if (printing_busy == 0){
+	        printing_busy = 1;
+                ListPrepend(printing_list, &receiver);
+                printing_busy = 0;
+                RttReply(senderPid, replyMessage, reply_len);
+	    }
+	}
+	/* If message is from UDPTransmitter */
+        else if ((senderPid.hid == UDPTransmitting_pid.hid) &&
+                 (senderPid.lid == UDPTransmitting_pid.lid)){
+	    
+	    /* printf("UDPTransmitter reached here!\n"); */
+
+	    if (transmission_busy == 0){
+                transmission_busy = 1;
+                trim = (PKT *)ListTrim(transmission_list);
+                transmission_busy = 0;
+                strcpy(transmitter.message, trim->message);
+                transmitter.timestamp = trim->timestamp;
+                RttReply(senderPid, &transmitter, sizeof(transmitter));
+            }
+	}
+
+	/* If message is from Printer */
+        else if ((senderPid.hid == ScreenPrinting_pid.hid) &&
+                 (senderPid.lid == ScreenPrinting_pid.lid)){
+            /*  printf("Printer reached here!\n");    */
+
+            if (printing_busy == 0){
+                printing_busy = 1;
+                trim = (PKT *)ListTrim(printing_list);
+                printing_busy = 0;
+                strcpy(printer.message, trim->message);
+                printer.timestamp = trim->timestamp;
+                RttReply(senderPid, &printer, sizeof(printer));
+            }
+	}
+    }
 }
 
 RTTTHREAD keyboardInput(void* arg ){
