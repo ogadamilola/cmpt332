@@ -11,6 +11,19 @@ CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 RTTHREADS = /student/cmpt332/rtt
 TIRPC = /usr/include/tirpc
 
+ifeq ($(ARCH), x86_64)
+    LIBDIR = $(RTTHREADS)/lib/Linuxx86_64/
+    ARCH_FLAGS = -L$(LIBDIR) -lRtt -ltirpc
+else ifeq ($(ARCH), ppc)
+    LIBDIR = $(RTTHREADS)/lib/Linuxppc/
+    ARCH_FLAGS = -L$(LIBDIR) -lRtt -ltirpc
+else ifeq ($(ARCH), arm)
+    LIBDIR = $(RTTHREADS)/lib/Linuxarm/
+    ARCH_FLAGS = -L$(LIBDIR) -lRtt -ltirpc
+else
+    $(error Unsupported architecture: $(ARCH))
+endif
+
 all: reader_writer_test liblist.a libMonitor.a s-chat
 
 liblist.a: list_adders.o list_movers.o list_removers.o
