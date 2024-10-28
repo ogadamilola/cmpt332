@@ -12,9 +12,18 @@ LIST* enterq, urgentq;
 LIST** cvlist;
 int* semcv;
 
-void MonInit(){
+void MonInit(int cv){
     printf("Initializing Monitor");
-    return;
+    enter = 1;
+    urgent = 0;
+    mutex = 1;
+    enterq = ListCreate();
+    urgentq = ListCreate();
+
+    for(i = 0; i < cv; i++){
+        semcv[i] = 0;
+        cvlist[i] = ListCreate();
+    }
 }
 
 void MonEnter(){
