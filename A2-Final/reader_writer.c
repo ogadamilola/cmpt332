@@ -67,7 +67,7 @@ int mainp()
     setbuf(stdout, 0);
 
     srand(71);
-
+    Initialize();
     tempPid = Create((void(*)()) reader, 16000, "R1", (void *) 1000,
 		      NORM, USR );
     if (tempPid == PNUL) perror("Create");
