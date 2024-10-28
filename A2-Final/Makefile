@@ -22,7 +22,7 @@ libMonitor.a: Monitor.o
 reader_writer_test: reader_writer.o reader_writer_monitor.o liblist.a \
 	libMonitor.a
 	gcc $(CFLAGS) reader_writer.o reader_writer_monitor.o -o \
- 	reader_writer_test $(LLFLAGS) -lMonitor
+ 	reader_writer_test $(LLFLAGS) -lMonitor -llist
 
 reader_writer.o: reader_writer.c Monitor.h list.h reader_writer_monitor.h
 	$(CC) $(CFLAGS) -c reader_writer.c -o reader_writer.o
