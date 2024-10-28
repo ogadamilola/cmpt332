@@ -4,7 +4,13 @@ Zach Sousa zss473 11302839 */
 #include <standards.h>
 #include <os.h>
 #include <stdio.h>
+#include <list.h>
 
+// shared data
+int enter, urgent, mutex;
+LIST* enterq, urgentq;
+LIST** cvlist;
+int* semcv;
 
 void MonInit(){
     printf("Initializing Monitor");
