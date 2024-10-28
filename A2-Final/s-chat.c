@@ -30,7 +30,6 @@ int send_sock, recv_sock;
 struct sockaddr_in my_addr, peer_addr;
 socklen_t peer_addr_size;
 
-/* static RttSem sem; */
 
 struct UDPpacket;
 
@@ -83,10 +82,10 @@ RTTTHREAD Server(void* arg) {
             continue; 
         }
 
-	if (strcmp(data.message, "!end!") == 0) {
+	/*if (strcmp(data.message, "!exit!") == 0) {
             printf("Termination message received. Exiting Server.\n");
             break;
-        }
+        } */
 
 	if ((senderPid.hid == keyboardThread.hid) &&
             (senderPid.lid == keyboardThread.lid)){
@@ -192,7 +191,7 @@ RTTTHREAD keyboardInput(void* arg) {
         if (strlen(buffer) <= 0){
 	    RttUSleep(10000);
 	} else {
-        if (strcmp(buffer, "!end!\n") == 0) {
+        if (strcmp(buffer, "!exit!\n") == 0) {
 	    /* Close the sockets and exit */
 	    if (close(send_sock) == -1){ 
 		perror("close");
@@ -438,8 +437,6 @@ int mainp(int argc, char *argv[]) {
     hostname = argv[2];
 
     init(port1, port2, hostname);
-
-    /* RttAllocSem(&sem, 1, RTTFCFS); */
 
     attrs.startingtime = RTTZEROTIME;
     attrs.priority = RTTHIGH;
