@@ -28,13 +28,22 @@ void MonInit(int cv){
 }
 
 void MonEnter(){
-    printf("Entering Monitor");
-    return;
+    PID id = MyPid();
+
+    P(mutex);
+    ListPrepend(enterq, (void *)(long)id);
+    P(mutex);
+
+    P(enter);
     }
 
 void MonLeave(){
     printf("Leaving Monitor");
-    return;
+    if (urgent > 0) {
+        V(urgent);
+    } else {
+        V(mutex);
+    }
 }
 
 void MonWait(int CV){
