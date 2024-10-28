@@ -5,25 +5,31 @@ Zach Sousa zss473 11302839 */
 #include <standards.h>
 #include <os.h>
 #include <stdio.h>
+#include <stdlib.h>
+
 
 int enter, urgent, mutex;
 LIST* enterq;
 LIST* urgentq;
-LIST** cvlist;
-int* semcv;
+LIST** cv_waitinglist;
 
-void MonInit(int cv){
+void MonInit(int numConds){
     int i;
+    enter = NewSem(1);
+    urgent = NewSem(0);
+    mutex = NewSem(1);
     printf("Initializing Monitor");
-    enter = 1;
-    urgent = 0;
-    mutex = 1;
+
     enterq = ListCreate();
     urgentq = ListCreate();
 
-    for(i = 0; i < cv; i++){
-        semcv[i] = 0;
-        cvlist[i] = ListCreate();
+    printf("%d", ListCount(enterq));
+
+    cv_waitinglist = (LIST **)malloc(numConds * sizeof(LIST *));
+
+
+    for(i = 0; i < numConds; i++){
+        cv_waitinglist[i] = ListCreate();
     }
 }
 
@@ -31,19 +37,27 @@ void MonEnter(){
     PID id = MyPid();
 
     P(mutex);
-    ListPrepend(enterq, (void *)(long)id);
-    P(mutex);
+    ListPrepend(enterq, (void *)(long)&id);
+    V(mutex);
 
     P(enter);
-    }
+}
 
 void MonLeave(){
     printf("Leaving Monitor");
-    if (urgent > 0) {
+    if (ListCount(urgentq) != 0) {
+        P(mutex);
+        ListTrim(urgentq);
+        V(mutex);
+
         V(urgent);
     } else {
-        V(mutex);
+        V(enter);
     }
+
+    P(mutex);
+    ListTrim(enterq);
+    V(mutex);
 }
 
 void MonWait(int CV){
