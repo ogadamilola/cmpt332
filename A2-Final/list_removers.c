@@ -90,20 +90,28 @@ void *ListTrim(LIST* list) {
 		return NULL;
 	}
 
-	itemToReturn = list->tail->item;
-	nodeToRemove = list->tail;
+	list->current = list->tail;
 
-	/* If list has one element sets params to null */
-	if (list->count == 1) {
-		list->head = NULL;
-		list->tail = NULL;
-		list->current = NULL;
-	/* Else adjusts pointers as usual */
+
+	nodeToRemove = list->current;
+	itemToReturn = list->current->item;
+
+	/* Adjusting previous pointer of deleted node */
+	if (nodeToRemove->prev != NULL) {
+		nodeToRemove->prev->next = nodeToRemove->next;
+	} else {
+		list->head = nodeToRemove->next;
+	}
+
+	/* Adjusting next pointer of deleted node */
+	if (nodeToRemove->next != NULL) {
+		nodeToRemove->next->prev = nodeToRemove->prev;
 	} else {
 		list->tail = nodeToRemove->prev;
-		list->tail->next = NULL;
-		list->current = list->tail;
 	}
+
+	/* Setting new current node */
+	list->current = nodeToRemove->next;
 
 	/* Decrementing count */
 	list->count--;

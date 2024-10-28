@@ -210,28 +210,40 @@ int ListPrepend(LIST* list, void* item){
 		return -1;
 	}
 
+	list->current = list->head;
+
+
 	/* Allocate new node from the node pool in the list */
 	new_node = &list->nodes[list->count];
 	new_node->item = item;
-	new_node->prev = NULL;
 
-	/* If list empty set as head and tail */
+	/* If pointer is at tail or list is empty insert at tail */
 	if (list->count == 0) {
 		new_node->next = NULL;
+		new_node->prev = NULL;
 
 		list->head = new_node;
 		list->tail = new_node;
 
-	/* Else set pointers for new head */
-	} else {
-		new_node->next = list->head;
+	} else if (list->current == list->tail) {
+		new_node->next = NULL;
+		new_node->prev = list->current;
 
-		list->head->prev = new_node;
-		list->head = new_node;
+		list->current->next = new_node;
+		list->tail = new_node;
+
+		/* Else set pointers as normal */
+	} else {
+		new_node->prev = list->current;
+		new_node->next = list->current->next;
+
+		list->current->next->prev = new_node;
+		list->current->next = new_node;
 	}
 
-	list->count++;
 	list->current = new_node;
+
+	list->count++;
 
 	return 0;
 }
