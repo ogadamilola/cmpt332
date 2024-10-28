@@ -42,9 +42,10 @@ list_movers.o: list_movers.c list.h
 list_removers.o: list_removers.c list.h
 	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
-s-chat: s-chat.o
+s-chat: s-chat.o liblist.a
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
-	       	-L$(RTTHREADS)/lib/Linuxx86_64 -ltirpc -o s-chat s-chat.o -lRtt
+	       	-L$(RTTHREADS)/lib/Linuxx86_64 -L. -ltirpc \
+		-o s-chat s-chat.o -lRtt -lRttUtils -llist
 s-chat.o: s-chat.c
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
 	       	-c s-chat.c -I. -o s-chat.o

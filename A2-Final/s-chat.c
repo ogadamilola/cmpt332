@@ -30,9 +30,7 @@ int send_sock, recv_sock;
 struct sockaddr_in my_addr, peer_addr;
 socklen_t peer_addr_size;
 
-static RttSem sem;
-
-int send_sock, recv_sock;
+/* static RttSem sem; */
 
 struct UDPpacket;
 
@@ -79,11 +77,15 @@ RTTTHREAD Server(void* arg) {
 
     for (;;) {
         memset(time_str, 0, sizeof(time_str));
-        RttReceive(&senderPid, &data, &data_len);
 
 	if (RttReceive(&senderPid, &data, &data_len) != RTTOK) {
             perror("RttReceive error");
             continue; 
+        }
+
+	if (strcmp(data.message, "!end!") == 0) {
+            printf("Termination message received. Exiting Server.\n");
+            break;
         }
 
 	if ((senderPid.hid == keyboardThread.hid) &&
@@ -117,16 +119,14 @@ RTTTHREAD Server(void* arg) {
         else if ((senderPid.hid == transmitThread.hid) &&
                  (senderPid.lid == transmitThread.lid)){
 	    
-	    /* printf("UDPTransmitter reached here!\n"); */
+	    /* printf("UDPTransmitter reached here!\n"); */ 
 
 	    if (transmission_busy == 0){
                 transmission_busy = 1;
                 trim = (PKT *)ListTrim(transmission_list);
                 transmission_busy = 0;
 		if (trim) {
-                strncpy(transmitter.message, trim->message, 
-				MAX_MESSAGE_LEN - 1);
-		transmitter.message[MAX_MESSAGE_LEN - 1] = '\0';
+                strcpy(transmitter.message, trim->message);
                 transmitter.timestamp = trim->timestamp;
                 RttReply(senderPid, &transmitter, sizeof(transmitter));
 		}
@@ -136,15 +136,14 @@ RTTTHREAD Server(void* arg) {
 	/* If message is from Printer */
         else if ((senderPid.hid == screenThread.hid) &&
                  (senderPid.lid == screenThread.lid)){
-            /*  printf("Printer reached here!\n");    */
+            /* printf("Printer reached here!\n"); */
 
             if (printing_busy == 0){
                 printing_busy = 1;
                 trim = (PKT *)ListTrim(printing_list);
                 printing_busy = 0;
 		if (trim) {
-                strncpy(printer.message, trim->message, MAX_MESSAGE_LEN - 1);
-		printer.message[MAX_MESSAGE_LEN - 1] = '\0';
+                strcpy(printer.message, trim->message);
                 printer.timestamp = trim->timestamp;
                 RttReply(senderPid, &printer, sizeof(printer));
 		}
@@ -205,14 +204,12 @@ RTTTHREAD keyboardInput(void* arg) {
 	}
 
 	sData.timestamp = time(NULL); /* Get the time */
-	strncpy(sData.message, buffer, MAX_MESSAGE_LEN - 1);
-	sData.message[MAX_MESSAGE_LEN - 1] = '\0';
+	strcpy(sData.message, buffer);
         temp = RttSend(serverThread, &sData, slen, &rData, &rlen);
 
         if (temp != RTTOK) {
 	    perror("RTTSEND error");
 	}
-
         memset(buffer, '\0', sizeof(buffer)); /* Clear the buffer */
 
 	}
@@ -246,7 +243,10 @@ RTTTHREAD udpReceiving(void* arg) {
             slen = (u_int)sizeof(sData);
             rlen = (u_int)sizeof(rData);
 
-            sData.timestamp = time(NULL); /* Get the time */
+	    sData.message[MAX_MESSAGE_LEN - 1] = '\0';
+            sData.timestamp = UDP_received.timestamp;
+
+            /* sData.timestamp = time(NULL); Get the time */
 
             /* Message the server with data received*/
             temp = RttSend(serverThread, &sData, slen, &rData, &rlen);
@@ -353,12 +353,14 @@ void init(int port1, int port2, char *hostname) {
     if (server == NULL)
     {
         fprintf(stderr, "ERROR, no such host as %s\n", "hostname");
+	exit(1);
     }
 
     /* Create UDP socket for sending */
     send_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto);
     if (send_sock == -1) {
         perror("sendSocket() error");
+	exit(1);
     } else {
         printf("Created UDP socket for sending\n");
     }
@@ -366,6 +368,7 @@ void init(int port1, int port2, char *hostname) {
     recv_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto);
     if (recv_sock == -1) {
         perror("recvSocket() error");
+	exit(1);
     } else {
         printf("Created UDP socket for receiving\n");
     }
@@ -388,16 +391,23 @@ void init(int port1, int port2, char *hostname) {
 
     /* Set socket to non-blocking mode */
     flags = fcntl(recv_sock, F_GETFL, 0);
-    if (flags == -1)
+    if (flags == -1) {
         perror("fcntl");
+	exit(1);
+    }
+    
 
     flags |= O_NONBLOCK;
-    if (fcntl(recv_sock, F_SETFL, flags) == -1)
+    if (fcntl(recv_sock, F_SETFL, flags) == -1) {
         perror("fcntl");
+	exit(1);
+    }
 
     /* Bind socket to receiver */
-    if (bind(recv_sock, (struct sockaddr *)&my_addr, sizeof(my_addr)) == -1)
+    if (bind(recv_sock, (struct sockaddr *)&my_addr, sizeof(my_addr)) == -1) {
         perror("bind() error");
+	exit(1);
+    }
 }
 
 int mainp(int argc, char *argv[]) {
@@ -429,7 +439,7 @@ int mainp(int argc, char *argv[]) {
 
     init(port1, port2, hostname);
 
-    RttAllocSem(&sem, 1, RTTFCFS);
+    /* RttAllocSem(&sem, 1, RTTFCFS); */
 
     attrs.startingtime = RTTZEROTIME;
     attrs.priority = RTTHIGH;
@@ -469,7 +479,7 @@ int mainp(int argc, char *argv[]) {
     if (tTransmit == RTTFAILED) {
         perror("RttCreate");
     }
-    /* printf("Threads Created.\n"); */
+    printf("All Processes Created.\n");
 
     return 0;
 }
