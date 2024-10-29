@@ -11,7 +11,7 @@ CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 RTTHREADS = /student/cmpt332/rtt
 TIRPC = /usr/include/tirpc
 
-all: reader_writer_test liblist.a libMonitor.a s-chat
+all: reader_writer_test liblist.a libMonitor.a dining_philosopher_test
 
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
@@ -29,6 +29,16 @@ reader_writer.o: reader_writer.c Monitor.h list.h reader_writer_monitor.h
 
 reader_writer_monitor.o: reader_writer_monitor.c Monitor.h list.h
 	$(CC) $(CFLAGS)  -c reader_writer_monitor.c -o reader_writer_monitor.o
+
+dining_philosopher_test: dining_philosopher.o dining_philosopher_monitor.o liblist.a libMonitor.a
+	gcc $(CFLAGS) dining_philosopher.o dining_philosopher_monitor.o -o \
+ 	dining_philosopher_test $(LLFLAGS) -lMonitor -llist
+
+dining_philosopher.o: dining_philosopher.c Monitor.h list.h dining_philosopher_monitor.h
+	$(CC) $(CFLAGS) -c dining_philosopher.c -o dining_philosopher.o
+
+dining_philosopher_monitor.o: dining_philosopher_monitor.c Monitor.h list.h
+	$(CC) $(CFLAGS)  -c dining_philosopher_monitor.c -o dining_philosopher_monitor.o
 
 Monitor.o: Monitor.c Monitor.h list.h
 	$(CC) $(CFLAGS) -c Monitor.c -o Monitor.o
