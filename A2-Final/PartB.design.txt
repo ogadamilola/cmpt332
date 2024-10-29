@@ -13,7 +13,7 @@ Design Document for Monitor
 2. System Architecture
 
    Monitor:
-           MonInit(CV): Initializes the monitor global vars.
+           MonInit(int CV): Initializes the monitor global vars.
            MonEnter(): Appends Id to enter list and gets enter lock
            MonLeave(): Decremetnnts from urgeqnt first el enterq and trims enterqse
            MonWait(int CV): Decrements semaphore and allows thread
@@ -33,7 +33,7 @@ Design Document for Monitor
         of which thread
        is waiting for a particular condition value.
        Also another array called semcv which is an array of
-       semaphores ie reading and writing
+       semaphores.
 
 3. Monitor Pseudocode
     global:
@@ -106,3 +106,13 @@ Design Document for Monitor
             Release semcv[CV] lock
             Get urgent lock
     }
+
+4. Proof of Correctness
+    It uses semaphores and lists to enforce mutual exclusion
+    and control thread access properly. Each function controls
+    safe entry, exit, and conditional waiting by locking critical
+    sections.  The MonWait and MonSignal functions handle condition
+    variables, releasing the right semaphores to allow only waiting
+    threads to proceed, which prevents deadlock and ensures correct
+    synchronization of threads.  As no two threads will be able to
+    grab eachothers resources leading to a circular wait situation.
