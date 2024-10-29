@@ -1,0 +1,118 @@
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+
+Design Document for Monitor
+
+1. Introduction
+    Overview: This will be a monitor implemented using UBC threads,
+    as well as semaphores.  It will provide an easier way to prevent deadlocks
+    without needing to understand the underlying code.
+
+
+2. System Architecture
+
+   Monitor:
+           MonInit(int CV): Initializes the monitor global vars.
+           MonEnter(): Appends Id to enter list and gets enter lock
+           MonLeave(): Decremetnnts from urgeqnt first el enterq and trims enterqse
+           MonWait(int CV): Decrements semaphore and allows thread
+            to start working.
+           MonSignal(int CV): Increments semaphore and allows thread
+            to stop working.
+
+   Data Structures:
+
+       Semaphores: Used to prevent the threads from entering deadlock
+        in this case 3 enter, urgent and mutex
+
+       Lists:  One list called enterq so threads can wait to enter.
+       Another list called urgentq so threads can quickly leave
+       to allow for more to enter.
+       A array of lists called cv_waiting_list which keeps track
+        of which thread
+       is waiting for a particular condition value.
+       Also another array called semcv which is an array of
+       semaphores.
+
+3. Monitor Pseudocode
+    global:
+       define all data structures listed above
+
+    void MonInit(int numConds){
+        int i;
+        Create sems for enter, urgent and mutex
+
+        Create enterq and urgentq lists
+
+        Allocate memory for cv_waitinglist and semcv
+
+        Intialize elements of cv_waitinglist and semcv
+    }
+
+    void MonEnter(){
+
+        Get mutex lock
+        Prepend id to enterq
+        Release mutex lock
+
+        Get enter lock
+    }
+
+    void MonLeave(){
+        If urgentq count > 0
+            Get mutex lock
+            Trim from urgentq
+            Release mutex lock
+
+            Release urgent lock
+        else
+            Release enter lock
+
+        Get mutex lock
+        Trim from enterq
+        Release mutex lock
+    }
+
+    void MonWait(int CV){
+
+        if CV < 0
+            error message and return
+
+        Get mutex lock
+        Prepend id to cv_waitinglist[CV]
+        Release mutex lock
+
+       if urgentq count > 0
+            Get mutex lock
+            Trim from urgentq
+            Release mutex lock
+            Release urgent lock
+       else
+            Release enter lock
+
+       Release semcv[CV] lock
+    }
+
+    void MonSignal(int CV){
+        if CV < 0
+            error message and return
+
+        if cv_waitinglist[CV] count != 0
+            Get mutex lock
+            Prepend id to urgent q
+            Trim from cv_waitinglist[CV]
+            Release mutex lock
+            Release semcv[CV] lock
+            Get urgent lock
+    }
+
+4. Proof of Correctness
+    It uses semaphores and lists to enforce mutual exclusion
+    and control thread access properly. Each function controls
+    safe entry, exit, and conditional waiting by locking critical
+    sections.  The MonWait and MonSignal functions handle condition
+    variables, releasing the right semaphores to allow only waiting
+    threads to proceed, which prevents deadlock and ensures correct
+    synchronization of threads.  As no two threads will be able to
+    grab eachothers resources leading to a circular wait situation.
