@@ -16,17 +16,24 @@ ARCH := $(shell uname -m | tr -d '\n')
 ifeq ($(ARCH), x86_64)
     LIBDIR = $(RTTHREADS)/lib/Linuxx86_64/
     ARCH_FLAGS = -L$(LIBDIR) -lRtt -lRttUtils -ltirpc -llist
+    BUILD_READER_WRITER = yes
 else ifeq ($(ARCH), ppc)
     LIBDIR = $(RTTHREADS)/lib/Linuxppc/
     ARCH_FLAGS = -L$(LIBDIR) -lRtt -lRttUtils -ltirpc -llist
+    BUILD_READER_WRITER = no
 else ifeq ($(ARCH), armv7l)
     LIBDIR = $(RTTHREADS)/lib/Linuxarmv7l/
     ARCH_FLAGS = -L$(LIBDIR) -lRtt -lRttUtils -ltirpc -llist
+    BUILD_READER_WRITER = no
 else
     $(error Unsupported architecture: $(ARCH))
 endif
 
+ifeq ($(BUILD_READER_WRITER), yes)
 all: reader_writer_test liblist.a libMonitor.a s-chat
+else
+all: liblist.a s-chat
+endif
 
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
@@ -62,6 +69,6 @@ s-chat: s-chat.o liblist.a
 s-chat.o: s-chat.c
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
 	       	-c s-chat.c -o s-chat.o
-
 clean:
-	rm -f *.o *.a s-chat readers_writers reader_writer_test
+	rm -f *.o *.a s-chat-x86 s-chat-ppc s-chat-arm readers_writers \
+		reader_writer_test
