@@ -3,6 +3,8 @@
 
 Solution Strategy Documentation
 
+#### PLEASE SEE FINAL NOTES AT THE BOTTOM ###
+
 This code implements a simple chat system using multiple threads and the UDP 
 protocol. Each thread has a specific responsibility, ensuring that input, 
 output, network communication, and message management are handled concurrently.
@@ -40,6 +42,70 @@ The code spawns multiple threads, each with a unique role in the chat system.
      mode.
    - Initializes lists (transmission_list and printing_list) for message 
      handling.
+void init(port1, port2, hostname)
+    declare protocol as struct protoent*
+    declare flags as integer
+    declare server as struct hostent*
+
+    /* step 1: retrieve the udp protocol information */
+    protocol = getprotobyname("udp")
+    if protocol is null then
+        print "error: unable to retrieve udp protocol"
+        exit with status 1
+
+    /* step 2: resolve the hostname to server address */
+    server = gethostbyname(hostname)
+    if server is null then
+        print "error: hostname not found", hostname
+        exit with status 1
+
+    /* step 3: create a udp socket for sending */
+    send_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto)
+    if send_sock is -1 then
+        print "error: unable to create sending socket"
+        exit with status 1
+    else
+        print "sending socket created successfully"
+
+    /* step 4: create a udp socket for receiving */
+    recv_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto)
+    if recv_sock is -1 then
+        print "error: unable to create receiving socket"
+        exit with status 1
+    else
+        print "receiving socket created successfully"
+
+    /* step 5: configure the socket addresses */
+    /* configure my_addr for the receiving socket */
+    set my_addr to zeroed struct
+    my_addr.sin_family = AF_INET
+    my_addr.sin_port = htons(port1)
+
+    /* configure peer_addr for the sending socket */
+    set peer_addr to zeroed struct
+    peer_addr.sin_family = AF_INET
+    copy server->h_addr to peer_addr.sin_addr.s_addr
+    peer_addr.sin_port = htons(port2)
+    peer_addr_size = sizeof(peer_addr)
+
+    /* step 6: set the receiving socket to non-blocking mode */
+    flags = fcntl(recv_sock, F_GETFL, 0)
+    if flags is -1 then
+        print "error: fcntl() failed to retrieve flags"
+        exit with status 1
+
+    /* update flags to enable non-blocking mode on recv_sock */
+    flags = flags | O_NONBLOCK
+    if fcntl(recv_sock, F_SETFL, flags) is -1 then
+        print "error: unable to set non-blocking mode"
+        exit with status 1
+
+    /* step 7: bind the receiving socket to my_addr */
+    if bind(recv_sock, (struct sockaddr *)&my_addr, sizeof(my_addr)) is -1 then
+        print "error: bind() failed"
+        exit with status 1
+    end function
+
 
 2. Main Program Execution (mainp function):
    - Parses command-line arguments to set up local and peer ports.
@@ -52,7 +118,7 @@ The code spawns multiple threads, each with a unique role in the chat system.
      - udpTransmitting - sends messages to the peer.
    - Displays "All Processes Created" once all threads are initialized.
 
-4. Thread Functions 
+4. Server/Thread Functions 
 
 Server Thread
 Handles requests from other threads and coordinates access to shared resources.
@@ -165,3 +231,28 @@ function format_time(timestamp, time_str) {
     format time as HH:MM:SS
 }
 
+6. Final Notes
+
+- Use the sequence "!exit!" to end the session
+
+- Cross compilation works to a certain degree. That degree is that you must
+compile on one arch and execute, then in the target one run "make clean" and 
+"make" then execute.
+
+For example:
+
+*** in x86 ***
+make
+./s-chat arg1 arg2 arg3
+
+The s-chat binary will show up in arm for example, but you can't run that one
+directly because it was built in a different arch.
+
+Now, *** in arm *** (while s-chat in x86 is still running)
+make clean
+make
+./s-chat arg1 arg2 arg3
+
+From this point on, connection will be established and messages can be passed
+along with no problem. It's a bit inconvenient (I know, trust me I know) but
+make just wasn't cooperating. Sorry.

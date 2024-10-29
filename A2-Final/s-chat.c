@@ -237,6 +237,11 @@ RTTTHREAD udpReceiving(void* arg) {
                      (struct sockaddr *)&peer_addrr, &peer_addrr_size) <= 0) {
             RttUSleep(10000);
         } else {
+	    if (strlen(UDP_received.message) >= MAX_MESSAGE_LEN) {
+                fprintf(stderr, "Received msg too big. Discarding msg.\n");
+                continue;
+            }
+
             strcpy(sData.message, UDP_received.message);
 
             slen = (u_int)sizeof(sData);
@@ -278,6 +283,8 @@ RTTTHREAD screenPrinting(void* arg) {
 
         if (ListCount(printing_list) <= 0) {
             RttUSleep(10000);
+	} else if (strlen(rData.message) >= MAX_MESSAGE_LEN) {
+                fprintf(stderr, "Received msg too big. Discarding msg.\n");
 	} else {
             /* Send message asking permission */
             strcpy(sData.message, "Permission");
@@ -315,6 +322,8 @@ RTTTHREAD udpTransmitting(void* arg) {
 
         if (ListCount(transmission_list) <= 0){
             RttUSleep(10000);
+	} else if (strlen(rData.message) >= MAX_MESSAGE_LEN) {
+                fprintf(stderr, "Received msg too big. Discarding msg.\n");
 	} else {
             strcpy(sData.message, "Permission");
 

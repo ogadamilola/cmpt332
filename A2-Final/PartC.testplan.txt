@@ -1,0 +1,40 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Test Plan
+1. Initialization and Setup
+Objective:Verify that all components initialize correctly.
+
+2. Socket Initialization
+Objective: Confirm server and client sockets initialize correctly.
+Procedure: Start s-chat and check socket creation logs.
+Expected Outcome: Sockets initialize without errors.
+
+3. Data Structure Initialization
+Objective: Ensure message queues, user lists, and other data structures are 
+empty and correctly initialized at startup.
+Procedure: Inspect initial states of message queues and user lists after 
+starting s-chat.
+Expected Outcome: Data structures are empty and ready.
+
+4. Message Sending and Receiving
+Objective
+Confirm that messages are sent, received, and logged correctly, handling large
+messages as well as high message volume.
+
+5. Message Logging
+Objective: Verify that sent and received messages are accurately logged.
+Procedure: Send test messages between clients and check logs for correct 
+entries.
+Expected Outcome: Messages are logged without data loss.
+
+6. Message Exchange
+Objective: Ensure valid message exchange between clients.
+Procedure: Send messages between two or more clients and observe delivery.
+Expected Outcome: Messages are received in the correct order.
+
+7. Concurrent Messaging
+Objective: Test stability under simultaneous messaging from multiple clients.
+Procedure: Send messages from multiple clients at the same time.
+Expected Outcome: System remains stable, with accurate logs.
+

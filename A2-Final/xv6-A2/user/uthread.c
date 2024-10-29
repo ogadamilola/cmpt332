@@ -9,6 +9,7 @@
 
 #define STACK_SIZE  8192
 #define MAX_THREAD  4
+#define MAX_MUTEXES 10
 
 
 struct thread {
@@ -17,6 +18,13 @@ struct thread {
   uint64     sp;                /* stack pointer for context switch */
   uint64     ra;                /* return address for context switch */
 };
+
+typedef struct {
+    int locked;          // 0 = unlocked, 1 = locked
+    struct thread *owner; // Pointer to the owning thread (if any)
+} mutex_t;
+
+mutex_t all_mutexes[MAX_MUTEXES];
 struct thread all_thread[MAX_THREAD];
 struct thread *current_thread;
 extern void thread_switch(uint64, uint64);
@@ -36,41 +44,6 @@ thread_init(void)
   current_thread = &all_thread[0];
   current_thread->state = RUNNING;
 }
-
-/* CMPT 332 GROUP 70 Change, Fall 2024 */
-int mtx_create(int locked) {
-    for (int i = 0; i < MAX_MUTEXES; i++) {
-        if (all_mutexes[i].owner == 0) {  /* Check if the mutex is available */
-            all_mutexes[i].locked = locked;
-            all_mutexes[i].owner = 0;     /* No thread owns the lock initially */
-            return i;                     /* Mutex ID is the index */
-        }
-    }
-    return -1;  /* Return -1 if no available mutexes */
-}
-
-/* CMPT 332 GROUP 70 Change, Fall 2024 */
-void mtx_lock(int mutex_id) {
-    if (mutex_id < 0 || mutex_id >= MAX_MUTEXES) return; /* Invalid mutex ID */
-
-    mutex_t *mutex = &all_mutexes[mutex_id];
-    while (__sync_lock_test_and_set(&mutex->locked, 1)) {
-        thread_yield();  /* Yield until the mutex is unlocked */
-    }
-    mutex->owner = current_thread;  /* Set current thread as the owner */
-}
-
-/* CMPT 332 GROUP 70 Change, Fall 2024 */
-void mtx_unlock(int mutex_id) {
-    if (mutex_id < 0 || mutex_id >= MAX_MUTEXES) return; /* Invalid mutex ID */
-
-    mutex_t *mutex = &all_mutexes[mutex_id];
-    if (mutex->owner == current_thread) {  /* Ensure the current thread holds the lock */
-        mutex->owner = 0;                  /* Release ownership */
-        __sync_lock_release(&mutex->locked); /* Unlock the mutex */
-    }
-}
-
 
 void 
 thread_schedule(void)
@@ -140,6 +113,40 @@ thread_yield(void)
 {
   current_thread->state = RUNNABLE;
   thread_schedule();
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+int mtx_create(int locked) {
+    for (int i = 0; i < MAX_MUTEXES; i++) {
+        if (all_mutexes[i].owner == 0) {  /* Check if the mutex is available */
+            all_mutexes[i].locked = locked;
+            all_mutexes[i].owner = 0;     /* No thread owns the lock initially */
+            return i;                     /* Mutex ID is the index */
+        }
+    }
+    return -1;  /* Return -1 if no available mutexes */
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void mtx_lock(int mutex_id) {
+    if (mutex_id < 0 || mutex_id >= MAX_MUTEXES) return; /* Invalid mutex ID */
+
+    mutex_t *mutex = &all_mutexes[mutex_id];
+    while (__sync_lock_test_and_set(&mutex->locked, 1)) {
+        thread_yield();  /* Yield until the mutex is unlocked */
+    }
+    mutex->owner = current_thread;  /* Set current thread as the owner */
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void mtx_unlock(int mutex_id) {
+    if (mutex_id < 0 || mutex_id >= MAX_MUTEXES) return; /* Invalid mutex ID */
+
+    mutex_t *mutex = &all_mutexes[mutex_id];
+    if (mutex->owner == current_thread) {  /* Ensure the current thread holds the lock */
+        mutex->owner = 0;                  /* Release ownership */
+        __sync_lock_release(&mutex->locked); /* Unlock the mutex */
+    }
 }
 
 volatile int a_started, b_started, c_started;
@@ -235,3 +242,4 @@ main(int argc, char *argv[])
   thread_schedule();
   exit(0);
 }
+

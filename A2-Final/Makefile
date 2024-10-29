@@ -70,5 +70,4 @@ s-chat.o: s-chat.c
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
 	       	-c s-chat.c -o s-chat.o
 clean:
-	rm -f *.o *.a s-chat-x86 s-chat-ppc s-chat-arm readers_writers \
-		reader_writer_test
+	rm -f *.o *.a s-chat readers_writers reader_writer_test
