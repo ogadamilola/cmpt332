@@ -107,6 +107,15 @@ $U/usys.S : $U/usys.pl
 $U/usys.o : $U/usys.S
 	$(CC) $(CFLAGS) -c -o $U/usys.o $U/usys.S
 
+# /* CMPT 332 GROUP XX Change, Fall 2024 */
+$U/uthread_switch.o : $U/uthread_switch.S
+	$(CC) $(CFLAGS) -c -o $U/uthread_switch.o $U/uthread_switch.S
+
+$U/_uthread: $U/uthread.o $U/uthread_switch.o $(ULIB)
+	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $U/_uthread $U/uthread.o $U/uthread_switch.o \
+	       	$(ULIB) $(OBJDUMP) -S $U/_uthread > $U/uthread.asm
+
+
 $U/_forktest: $U/forktest.o $(ULIB)
 	# forktest has less library code linked in - needs to be small
 	# in order to be able to max out the proc table.
@@ -138,6 +147,8 @@ UPROGS=\
 	$U/_stressfs\
 	$U/_trace\
 	$U/_usertests\
+	# /* CMPT 332 GROUP XX Change, Fall 2024 */
+	$U/_uthread\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
