@@ -1,0 +1,85 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+### PART A DOES NOT WORK ###
+### DOC JUST GIVES AN OVERVIEW OF BASIC STRUCTURE/IDEA ###
+Overview
+This design document describes the approach for implementing user-level threads
+ and mutex locks in xv6. The goal of this implementation is to enable 
+concurrent execution within a single user-level process and introduce a basic 
+synchronization mechanism to manage critical sections.
+
+Thread Implementation
+The user-level thread implementation is designed to allow multiple threads to 
+execute within a single process in xv6. Each thread is represented by a struct 
+thread, whichcontains its stack, state, stack pointer (sp), and return 
+address (ra). The threads run cooperatively, meaning that a thread voluntarily 
+yields control, allowing other threads to execute.
+
+Data Structures
+The following structures and definitions are used:
+
+Thread States: Defined as constants FREE, RUNNING, and RUNNABLE, representing 
+the different states a thread can be in.
+Thread Structure (struct thread):
+stack: A dedicated stack for each thread.
+state: The current state of the thread.
+sp: Stack pointer for context switching.
+ra: Return address for context switching.
+An array all_thread[MAX_THREAD] stores all thread instances, allowing up to 
+MAX_THREAD threads to be created. The current_thread pointer tracks the thread 
+currently executing.
+
+Thread Functions
+thread_init(): Initializes the main thread and sets it to RUNNING. The main 
+thread makes the first call to thread_schedule(), which selects the next 
+RUNNABLE thread.
+
+thread_create(): Creates a new thread, allocating a stack for it and 
+initializing the stack pointer (sp) and return address (ra). It sets the 
+thread’s state to RUNNABLE, allowing it to be scheduled by thread_schedule().
+
+thread_schedule(): This function selects the next RUNNABLE thread and performs 
+a context switch if necessary. Context switching is handled by thread_switch in 
+assembly, which saves the current thread's state and loads the next thread's 
+state.
+
+thread_yield(): Marks the current thread as RUNNABLE and invokes 
+thread_schedule() to yield control to another thread.
+
+Context Switching
+The thread_switch function (implemented in assembly) is responsible for saving 
+the current thread's context (return address, stack pointer, and callee-saved 
+registers) and restoring the context of the next thread.
+
+Mutex Lock Implementation
+Mutex locks are implemented to provide basic synchronization, allowing threads 
+to safely access shared resources. The mutex lock implementation uses a simple 
+spinlock mechanism to manage critical sections.
+
+mutex_t Structure:
+locked: A flag indicating whether the lock is held.
+owner: Pointer to the thread that currently owns the lock.
+An array all_mutexes[MAX_MUTEXES] stores all mutex instances, allowing up to 
+MAX_MUTEXES locks.
+
+Mutex Functions
+mtx_create(int locked): Initializes a mutex, setting its initial lock state. 
+Returns an identifier for the mutex or -1 if no mutex is available.
+
+mtx_lock(int mutex_id): Blocks the calling thread until the lock is acquired. 
+If the lock is already held, the thread yields until the lock is released. The 
+__sync_lock_test_and_set atomic operation is used to acquire the lock.
+
+mtx_unlock(int mutex_id): Releases the lock if the calling thread is the lock 
+owner, potentially unblocking other threads waiting on the lock.
+
+Issues
+Stack Alignment: Stack pointer alignment issues were encountered, potentially 
+causing stack corruption during context switching. Further alignment handling 
+is necessary for stable operation.
+Context Switching: The thread_switch function has not been fully validated, 
+and issues with preserving/restoring register states could cause unexpected 
+behavior during context switches.
+Mutex Safeguards: Additional checks are needed to ensure correct mutex 
+operations, including validation of the mutex owner during unlocking.

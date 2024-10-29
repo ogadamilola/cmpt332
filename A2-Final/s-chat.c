@@ -30,9 +30,6 @@ int send_sock, recv_sock;
 struct sockaddr_in my_addr, peer_addr;
 socklen_t peer_addr_size;
 
-static RttSem sem;
-
-int send_sock, recv_sock;
 
 struct UDPpacket;
 
@@ -77,12 +74,21 @@ RTTTHREAD Server(void* arg) {
     transmission_busy = 0;
     printing_busy = 0;
 
-    for (;;){
+    for (;;) {
         memset(time_str, 0, sizeof(time_str));
-        RttReceive(&senderPid, &data, &data_len);
 
-	if ((senderPid.hid == KeyBoardInput_pid.hid) &&
-            (senderPid.lid == KeyBoardInput_pid.lid)){
+	if (RttReceive(&senderPid, &data, &data_len) != RTTOK) {
+            perror("RttReceive error");
+            continue; 
+        }
+
+	/*if (strcmp(data.message, "!exit!") == 0) {
+            printf("Termination message received. Exiting Server.\n");
+            break;
+        } */
+
+	if ((senderPid.hid == keyboardThread.hid) &&
+            (senderPid.lid == keyboardThread.lid)){
 	    keyboard = data;
 
 	    /* printf("KeyBoard reached here!\n"); */
@@ -95,8 +101,8 @@ RTTTHREAD Server(void* arg) {
 	    }
 	}
 	/* If message is from UDPReceiver */
-        else if ((senderPid.hid == UDPReceiving_pid.hid) &&
-                 (senderPid.lid == UDPReceiving_pid.lid)) {
+        else if ((senderPid.hid == receiveThread.hid) &&
+                 (senderPid.lid == receiveThread.lid)) {
 	    receiver = data;
 	    format_time(keyboard.timestamp, time_str);
             /* printf("UDPReceiver reached here!\n"); */
@@ -109,33 +115,37 @@ RTTTHREAD Server(void* arg) {
 	    }
 	}
 	/* If message is from UDPTransmitter */
-        else if ((senderPid.hid == UDPTransmitting_pid.hid) &&
-                 (senderPid.lid == UDPTransmitting_pid.lid)){
+        else if ((senderPid.hid == transmitThread.hid) &&
+                 (senderPid.lid == transmitThread.lid)){
 	    
-	    /* printf("UDPTransmitter reached here!\n"); */
+	    /* printf("UDPTransmitter reached here!\n"); */ 
 
 	    if (transmission_busy == 0){
                 transmission_busy = 1;
                 trim = (PKT *)ListTrim(transmission_list);
                 transmission_busy = 0;
+		if (trim) {
                 strcpy(transmitter.message, trim->message);
                 transmitter.timestamp = trim->timestamp;
                 RttReply(senderPid, &transmitter, sizeof(transmitter));
+		}
             }
 	}
 
 	/* If message is from Printer */
-        else if ((senderPid.hid == ScreenPrinting_pid.hid) &&
-                 (senderPid.lid == ScreenPrinting_pid.lid)){
-            /*  printf("Printer reached here!\n");    */
+        else if ((senderPid.hid == screenThread.hid) &&
+                 (senderPid.lid == screenThread.lid)){
+            /* printf("Printer reached here!\n"); */
 
             if (printing_busy == 0){
                 printing_busy = 1;
                 trim = (PKT *)ListTrim(printing_list);
                 printing_busy = 0;
+		if (trim) {
                 strcpy(printer.message, trim->message);
                 printer.timestamp = trim->timestamp;
                 RttReply(senderPid, &printer, sizeof(printer));
+		}
             }
 	}
     }
@@ -174,8 +184,6 @@ RTTTHREAD keyboardInput(void* arg) {
 	/* Get input*/
         fgets(buffer, sizeof(buffer), stdin);
 
-	strcpy(buffer, sizeof(buffer), stdin);
-
 	slen = (u_int)sizeof(sData);
         rlen = (u_int)sizeof(rData);
 
@@ -183,23 +191,24 @@ RTTTHREAD keyboardInput(void* arg) {
         if (strlen(buffer) <= 0){
 	    RttUSleep(10000);
 	} else {
-        if (strcmp(buffer, "!end!\n") == 0) {
+        if (strcmp(buffer, "!exit!\n") == 0) {
 	    /* Close the sockets and exit */
 	    if (close(send_sock) == -1){ 
 		perror("close");
 	    }
 	    if (close (recv_sock) == -1) {
 		perror("close");
-	        exit(0);
 	    }
+	    exit(0);
 	}
 
 	sData.timestamp = time(NULL); /* Get the time */
-        temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+	strcpy(sData.message, buffer);
+        temp = RttSend(serverThread, &sData, slen, &rData, &rlen);
+
         if (temp != RTTOK) {
 	    perror("RTTSEND error");
 	}
-
         memset(buffer, '\0', sizeof(buffer)); /* Clear the buffer */
 
 	}
@@ -228,15 +237,23 @@ RTTTHREAD udpReceiving(void* arg) {
                      (struct sockaddr *)&peer_addrr, &peer_addrr_size) <= 0) {
             RttUSleep(10000);
         } else {
+	    if (strlen(UDP_received.message) >= MAX_MESSAGE_LEN) {
+                fprintf(stderr, "Received msg too big. Discarding msg.\n");
+                continue;
+            }
+
             strcpy(sData.message, UDP_received.message);
 
             slen = (u_int)sizeof(sData);
             rlen = (u_int)sizeof(rData);
 
-            sData.timestamp = time(NULL); /* Get the time */
+	    sData.message[MAX_MESSAGE_LEN - 1] = '\0';
+            sData.timestamp = UDP_received.timestamp;
+
+            /* sData.timestamp = time(NULL); Get the time */
 
             /* Message the server with data received*/
-            temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+            temp = RttSend(serverThread, &sData, slen, &rData, &rlen);
             if (temp != RTTOK) {
                 perror("RTTSEND error");
 	    }
@@ -266,10 +283,12 @@ RTTTHREAD screenPrinting(void* arg) {
 
         if (ListCount(printing_list) <= 0) {
             RttUSleep(10000);
+	} else if (strlen(rData.message) >= MAX_MESSAGE_LEN) {
+                fprintf(stderr, "Received msg too big. Discarding msg.\n");
 	} else {
             /* Send message asking permission */
             strcpy(sData.message, "Permission");
-            temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+            temp = RttSend(serverThread, &sData, slen, &rData, &rlen);
 
             if (temp != RTTOK) {
                 perror("RTTSEND error");
@@ -303,11 +322,13 @@ RTTTHREAD udpTransmitting(void* arg) {
 
         if (ListCount(transmission_list) <= 0){
             RttUSleep(10000);
+	} else if (strlen(rData.message) >= MAX_MESSAGE_LEN) {
+                fprintf(stderr, "Received msg too big. Discarding msg.\n");
 	} else {
             strcpy(sData.message, "Permission");
 
             /* Send message asking permission */
-            temp = RttSend(Server_pid, &sData, slen, &rData, &rlen);
+            temp = RttSend(serverThread, &sData, slen, &rData, &rlen);
             if (temp != RTTOK) {
                 perror("RTTSEND error");
 	    }
@@ -340,12 +361,14 @@ void init(int port1, int port2, char *hostname) {
     if (server == NULL)
     {
         fprintf(stderr, "ERROR, no such host as %s\n", "hostname");
+	exit(1);
     }
 
     /* Create UDP socket for sending */
     send_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto);
     if (send_sock == -1) {
         perror("sendSocket() error");
+	exit(1);
     } else {
         printf("Created UDP socket for sending\n");
     }
@@ -353,6 +376,7 @@ void init(int port1, int port2, char *hostname) {
     recv_sock = socket(AF_INET, SOCK_DGRAM, protocol->p_proto);
     if (recv_sock == -1) {
         perror("recvSocket() error");
+	exit(1);
     } else {
         printf("Created UDP socket for receiving\n");
     }
@@ -375,19 +399,26 @@ void init(int port1, int port2, char *hostname) {
 
     /* Set socket to non-blocking mode */
     flags = fcntl(recv_sock, F_GETFL, 0);
-    if (flags == -1)
+    if (flags == -1) {
         perror("fcntl");
+	exit(1);
+    }
+    
 
     flags |= O_NONBLOCK;
-    if (fcntl(recv_sock, F_SETFL, flags) == -1)
+    if (fcntl(recv_sock, F_SETFL, flags) == -1) {
         perror("fcntl");
+	exit(1);
+    }
 
     /* Bind socket to receiver */
-    if (bind(recv_sock, (struct sockaddr *)&my_addr, sizeof(my_addr)) == -1)
+    if (bind(recv_sock, (struct sockaddr *)&my_addr, sizeof(my_addr)) == -1) {
         perror("bind() error");
+	exit(1);
+    }
 }
 
-int mainp() {
+int mainp(int argc, char *argv[]) {
 
     int tServer, tKeyboard, tReceive, 
 	tScreen, tTransmit;
@@ -416,8 +447,6 @@ int mainp() {
 
     init(port1, port2, hostname);
 
-    RttAllocSem(&sem, 1, RTTFCFS);
-
     attrs.startingtime = RTTZEROTIME;
     attrs.priority = RTTHIGH;
     attrs.deadline = RTTNODEADLINE;
@@ -425,15 +454,38 @@ int mainp() {
 
     tServer = RttCreate(&serverThread, (void (*)())Server, STACK_SIZE, 
 		    "Server", (void *)NULL, attrs, RTTUSR);
+
+    if (tServer == RTTFAILED) {
+        perror("RttCreate");
+    }
+
     tKeyboard = RttCreate(&keyboardThread, (void (*)())keyboardInput, 
 		    STACK_SIZE, "Keyboard", (void *)NULL, attrs, RTTUSR);
+
+    if (tKeyboard == RTTFAILED) {
+        perror("RttCreate");
+    }
+
     tReceive = RttCreate(&receiveThread, (void (*)())udpReceiving, STACK_SIZE, 
 		    "Receiving", (void *)NULL, attrs, RTTUSR);
+    if (tReceive == RTTFAILED) {
+        perror("RttCreate");
+    }
+
     tScreen = RttCreate(&screenThread, (void (*)())screenPrinting, 
 		    STACK_SIZE, "Screen", (void *)NULL, attrs, RTTUSR);
+
+    if (tScreen == RTTFAILED) {
+        perror("RttCreate");
+    }
+
     tTransmit = RttCreate(&transmitThread, (void (*)())udpTransmitting, 
 		    STACK_SIZE, "Transmit", (void *)NULL, attrs, RTTUSR);
-    /* printf("Threads Created.\n"); */
+
+    if (tTransmit == RTTFAILED) {
+        perror("RttCreate");
+    }
+    printf("All Processes Created.\n");
 
     return 0;
 }

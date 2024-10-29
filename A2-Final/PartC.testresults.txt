@@ -1,0 +1,71 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+#### Same arch testing example: x86 <---> x86 ####
+ola746@tux6:~/CMPT332/cmpt332-2024-group70/A2-Final> ./s-chat 30004 tux6 30005
+Created UDP socket for sending
+Created UDP socket for receiving
+All Processes Created.
+Testing   Testing
+ (Time: 07:27:01)
+Received: Hello!
+ (Time: 07:27:10)
+Hi!
+Received: yo
+ (Time: 07:27:23)
+Received: yo
+ (Time: 07:27:26)
+hi
+!exit!
+
+ola746@tux6:~/CMPT332/cmpt332-2024-group70/A2-Final> ./s-chat 30005 tux6 30004
+Created UDP socket for sending
+Created UDP socket for receiving
+All Processes Created.
+Received: Testing
+ (Time: 07:26:55)
+Testing
+Hello!
+Received: Hi!
+ (Time: 07:27:15)
+yo
+yo
+Received: hi
+ (Time: 07:27:29)
+!exit!
+
+Users, sockets created
+Data structures intitialized correctly because messages are being transmitted
+Message logging is done correctly, as well as exchange 
+Concurrent messaging is possible
+
+#### Cross platform messaging example: tux6 <---> arm ####
+
+ola746@tux6:~/CMPT332/cmpt332-2024-group70/A2-Final> ./s-chat 30004 cmpt332-arm 30
+005
+Created UDP socket for sending
+Created UDP socket for receiving
+All Processes Created.
+Testing send from tux6 to arm
+Received: Testing send from arm to tux6
+ (Time: 07:39:55)
+Received: very good
+ (Time: 07:40:01)
+very good
+!exit!
+ola746@tux6:~/CMPT332/cmpt332-2024-group70/A2-Final>
+
+
+
+ola746@cmpt332-arm:~/CMPT332/cmpt332-2024-group70/A2-Final> ./s-chat 30005 tux6 30004
+Created UDP socket for sending
+Created UDP socket for receiving
+All Processes Created.
+Received: Testing send from tux6 to arm
+ (Time: 07:39:44)
+Testing send from arm to tux6
+very good
+Received: very good
+ (Time: 07:40:04)
+!exit!
+ola746@cmpt332-arm:~/CMPT332/cmpt332-2024-group70/A2-Final> 

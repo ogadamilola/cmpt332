@@ -11,7 +11,29 @@ CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 RTTHREADS = /student/cmpt332/rtt
 TIRPC = /usr/include/tirpc
 
-all: reader_writer_test liblist.a libMonitor.a dining_philosopher_test
+ARCH := $(shell uname -m | tr -d '\n')
+
+ifeq ($(ARCH), x86_64)
+    LIBDIR = $(RTTHREADS)/lib/Linuxx86_64/
+    ARCH_FLAGS = -L$(LIBDIR) -lRtt -lRttUtils -ltirpc -llist
+    BUILD_READER_WRITER = yes
+else ifeq ($(ARCH), ppc)
+    LIBDIR = $(RTTHREADS)/lib/Linuxppc/
+    ARCH_FLAGS = -L$(LIBDIR) -lRtt -lRttUtils -ltirpc -llist
+    BUILD_READER_WRITER = no
+else ifeq ($(ARCH), armv7l)
+    LIBDIR = $(RTTHREADS)/lib/Linuxarmv7l/
+    ARCH_FLAGS = -L$(LIBDIR) -lRtt -lRttUtils -ltirpc -llist
+    BUILD_READER_WRITER = no
+else
+    $(error Unsupported architecture: $(ARCH))
+endif
+
+ifeq ($(BUILD_READER_WRITER), yes)
+all: reader_writer_test liblist.a libMonitor.a s-chat
+else
+all: liblist.a s-chat
+endif
 
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar rcs liblist.a list_adders.o list_movers.o list_removers.o
@@ -52,12 +74,10 @@ list_movers.o: list_movers.c list.h
 list_removers.o: list_removers.c list.h
 	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
-s-chat: s-chat.o
-	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
-	       	-L$(RTTHREADS)/lib/Linuxx86_64 -ltirpc -o s-chat s-chat.o -lRtt
+s-chat: s-chat.o liblist.a
+	$(CC) $(CFLAGS) -o s-chat s-chat.o $(ARCH_FLAGS) -L.
 s-chat.o: s-chat.c
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
-	       	-c s-chat.c -I. -o s-chat.o
-
+	       	-c s-chat.c -o s-chat.o
 clean:
 	rm -f *.o *.a s-chat readers_writers reader_writer_test
