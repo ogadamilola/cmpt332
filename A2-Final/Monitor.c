@@ -12,23 +12,23 @@ int enter, urgent, mutex;
 LIST* enterq;
 LIST* urgentq;
 LIST** cv_waitinglist;
+int* semcv;
 
 void MonInit(int numConds){
     int i;
     enter = NewSem(1);
     urgent = NewSem(0);
     mutex = NewSem(1);
-    printf("Initializing Monitor");
 
     enterq = ListCreate();
     urgentq = ListCreate();
 
-    printf("%d", ListCount(enterq));
-
     cv_waitinglist = (LIST **)malloc(numConds * sizeof(LIST *));
+    semcv = (int *)malloc(numConds * sizeof(int));
 
 
     for(i = 0; i < numConds; i++){
+        semcv[i] = NewSem(0);
         cv_waitinglist[i] = ListCreate();
     }
 }
@@ -37,15 +37,14 @@ void MonEnter(){
     PID id = MyPid();
 
     P(mutex);
-    ListPrepend(enterq, (void *)(long)&id);
+    ListPrepend(enterq, &id);
     V(mutex);
 
     P(enter);
 }
 
 void MonLeave(){
-    printf("Leaving Monitor");
-    if (ListCount(urgentq) != 0) {
+    if (ListCount(urgentq) > 0) {
         P(mutex);
         ListTrim(urgentq);
         V(mutex);
@@ -61,19 +60,41 @@ void MonLeave(){
 }
 
 void MonWait(int CV){
+    PID id = MyPid();
     if (CV < 0) {
-        printf("Condition value cannot be negative!");
+        printf("Condition value cannot be negative!/n");
         return;
     }
-    printf("Monitor Waiting");
-    return;
+
+    P(mutex);
+    ListPrepend(cv_waitinglist[CV], &id);
+    V(mutex);
+
+    if(ListCount(urgentq) > 0){
+        P(mutex);
+        ListTrim(urgentq);
+        V(mutex);
+        V(urgent);
+    } else {
+        V(enter);
+    }
+    P(semcv[CV]);
 }
 
 void MonSignal(int CV){
-    printf("Monitor Signalled");
+    PID id = MyPid();
     if (CV < 0) {
-        printf("Condition value cannot be negative!");
+        printf("Condition value cannot be negative!/n");
         return;
     }
-    return;
+
+
+    if (ListCount(cv_waitinglist[CV]) != 0){
+        P(mutex);
+        ListPrepend(urgentq, &id);
+        ListTrim(cv_waitinglist[CV]);
+        V(mutex);
+        V(semcv[CV]);
+        P(urgent);
+    }
 }
