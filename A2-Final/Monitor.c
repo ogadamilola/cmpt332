@@ -16,6 +16,13 @@ int* semcv;
 
 void MonInit(int numConds){
     int i;
+    if (numConds < 0) {
+        printf("Condition value cannot be negative!/n");
+        return;
+    }
+
+    /* Initializes semaphores and queues */
+
     enter = NewSem(1);
     urgent = NewSem(0);
     mutex = NewSem(1);
@@ -36,6 +43,8 @@ void MonInit(int numConds){
 void MonEnter(){
     PID id = MyPid();
 
+    /* prepends thread to enterq */
+
     P(mutex);
     ListPrepend(enterq, &id);
     V(mutex);
@@ -44,12 +53,18 @@ void MonEnter(){
 }
 
 void MonLeave(){
+    /* If urgent q is not empty handles
+ *     will handle those first */
+
     if (ListCount(urgentq) > 0) {
         P(mutex);
         ListTrim(urgentq);
         V(mutex);
 
         V(urgent);
+
+    /* else handles enterq */
+
     } else {
         V(enter);
     }
@@ -66,9 +81,14 @@ void MonWait(int CV){
         return;
     }
 
+    /* Prepends CV type to cvwaitlist */
+
     P(mutex);
     ListPrepend(cv_waitinglist[CV], &id);
     V(mutex);
+
+    /* If urgent q is not empty handles
+*     will handle those first */
 
     if(ListCount(urgentq) > 0){
         P(mutex);
@@ -76,8 +96,13 @@ void MonWait(int CV){
         V(mutex);
         V(urgent);
     } else {
+
+        /* releases enter lock */
         V(enter);
     }
+
+    /* grabs semcv[cv] lock */
+
     P(semcv[CV]);
 }
 
@@ -88,6 +113,7 @@ void MonSignal(int CV){
         return;
     }
 
+    /* Handles any thread waiting on cv lock */
 
     if (ListCount(cv_waitinglist[CV]) != 0){
         P(mutex);

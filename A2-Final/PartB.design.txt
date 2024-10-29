@@ -114,5 +114,5 @@ Design Document for Monitor
     sections.  The MonWait and MonSignal functions handle condition
     variables, releasing the right semaphores to allow only waiting
     threads to proceed, which prevents deadlock and ensures correct
-    synchronization of threads.  As no two threads will be able to
-    grab eachothers resources leading to a circular wait situation.
+    synchronization of threads.  As no two threads won't be able to
+    grab resources the other needs leading to a circular wait situation.

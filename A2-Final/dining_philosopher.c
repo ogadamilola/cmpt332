@@ -35,15 +35,20 @@ int mainp() {
     srand(71);
     Initialize();
 
-    tempPid = Create((void (*)())philosopher, 16000, "Philosopher", (void *) 0, NORM, USR) == PNUL;
+    tempPid = Create((void (*)())philosopher, 16000, "Philosopher",
+                     (void *) 0, NORM, USR) == PNUL;
     if (tempPid == PNUL) perror("Create");
-    tempPid = Create((void (*)())philosopher, 16000, "Philosopher", (void *) 1, NORM, USR) == PNUL;
+    tempPid = Create((void (*)())philosopher, 16000, "Philosopher",
+                     (void *) 1, NORM, USR) == PNUL;
     if (tempPid == PNUL) perror("Create");
-    tempPid = Create((void (*)())philosopher, 16000, "Philosopher", (void *) 2, NORM, USR) == PNUL;
+    tempPid = Create((void (*)())philosopher, 16000, "Philosopher",
+                     (void *) 2, NORM, USR) == PNUL;
     if (tempPid == PNUL) perror("Create");
-    tempPid = Create((void (*)())philosopher, 16000, "Philosopher", (void *) 3, NORM, USR) == PNUL;
+    tempPid = Create((void (*)())philosopher, 16000, "Philosopher",
+                     (void *) 3, NORM, USR) == PNUL;
     if (tempPid == PNUL) perror("Create");
-    tempPid = Create((void (*)())philosopher, 16000, "Philosopher", (void *) 4, NORM, USR) == PNUL;
+    tempPid = Create((void (*)())philosopher, 16000, "Philosopher",
+                     (void *) 4, NORM, USR) == PNUL;
     if (tempPid == PNUL) perror("Create");
 
 

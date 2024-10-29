@@ -30,7 +30,7 @@ else
 endif
 
 ifeq ($(BUILD_READER_WRITER), yes)
-all: reader_writer_test liblist.a libMonitor.a s-chat
+all: reader_writer_test liblist.a libMonitor.a s-chat dining_philosopher_test
 else
 all: liblist.a s-chat
 endif
@@ -80,4 +80,4 @@ s-chat.o: s-chat.c
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
 	       	-c s-chat.c -o s-chat.o
 clean:
-	rm -f *.o *.a s-chat readers_writers reader_writer_test
+	rm -f *.o *.a s-chat readers_writers reader_writer_test dining_philosopher_test

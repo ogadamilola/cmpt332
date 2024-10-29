@@ -1,0 +1,76 @@
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+zss473@tux8:~/labs/A2-Final> ./reader_writer_test
+Reader and Writer processes created
+1000 start read
+starting value of numReaders = 1
+1000 Reading
+500 start write
+1001 start read
+starting value of numReaders = 2
+1001 Reading
+1002 start read
+starting value of numReaders = 3
+1002 Reading
+501 start write
+stopping value of numReaders = 2
+1000 stop read
+stopping value of numReaders = 1
+1002 stop read
+stopping value of numReaders = 0
+500 writing
+1001 stop read
+1001 start read
+1000 start read
+1002 start read
+starting value of numReaders = 1
+starting value of numReaders = 2
+starting value of numReaders = 3
+1002 Reading
+500 stop write
+1000 Reading
+1001 Reading
+500 start write
+stopping value of numReaders = 2
+1002 stop read
+stopping value of numReaders = 1
+1001 stop read
+1001 start read
+starting value of numReaders = 2
+1001 Reading
+1002 start read
+starting value of numReaders = 3
+1002 Reading
+stopping value of numReaders = 2
+1001 stop read
+stopping value of numReaders = 1
+1000 stop read
+1000 start read
+starting value of numReaders = 2
+1000 Reading
+1001 start read
+starting value of numReaders = 3
+1001 Reading
+stopping value of numReaders = 2
+1002 stop read
+stopping value of numReaders = 1
+1000 stop read
+stopping value of numReaders = 0
+501 writing
+1001 stop read
+1001 start read
+1002 start read
+1000 start read
+starting value of numReaders = 1
+starting value of numReaders = 2
+starting value of numReaders = 3
+1000 Reading
+501 stop write
+1002 Reading
+1001 Reading
+stopping value of numReaders = 2
+1001 stop read
+stopping value of numReaders = 1
+1002 stop read
+^C
