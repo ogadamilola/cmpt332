@@ -44,13 +44,23 @@ libMonitor.a: Monitor.o
 reader_writer_test: reader_writer.o reader_writer_monitor.o liblist.a \
 	libMonitor.a
 	gcc $(CFLAGS) reader_writer.o reader_writer_monitor.o -o \
- 	reader_writer_test $(LLFLAGS) -lMonitor
+ 	reader_writer_test $(LLFLAGS) -lMonitor -llist
 
 reader_writer.o: reader_writer.c Monitor.h list.h reader_writer_monitor.h
 	$(CC) $(CFLAGS) -c reader_writer.c -o reader_writer.o
 
 reader_writer_monitor.o: reader_writer_monitor.c Monitor.h list.h
 	$(CC) $(CFLAGS)  -c reader_writer_monitor.c -o reader_writer_monitor.o
+
+dining_philosopher_test: dining_philosopher.o dining_philosopher_monitor.o liblist.a libMonitor.a
+	gcc $(CFLAGS) dining_philosopher.o dining_philosopher_monitor.o -o \
+ 	dining_philosopher_test $(LLFLAGS) -lMonitor -llist
+
+dining_philosopher.o: dining_philosopher.c Monitor.h list.h dining_philosopher_monitor.h
+	$(CC) $(CFLAGS) -c dining_philosopher.c -o dining_philosopher.o
+
+dining_philosopher_monitor.o: dining_philosopher_monitor.c Monitor.h list.h
+	$(CC) $(CFLAGS)  -c dining_philosopher_monitor.c -o dining_philosopher_monitor.o
 
 Monitor.o: Monitor.c Monitor.h list.h
 	$(CC) $(CFLAGS) -c Monitor.c -o Monitor.o
