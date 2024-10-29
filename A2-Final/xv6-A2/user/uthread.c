@@ -57,6 +57,8 @@ thread_schedule(void)
   if (current_thread != next_thread) {         /* switch threads?  */
     next_thread->state = RUNNING;
     t = current_thread;
+    /* CMPT 332 GROUP 70 Change, Fall 2024 */
+    t->state = RUNNABLE;
     current_thread = next_thread;
     /* YOUR CODE HERE
      * Invoke thread_switch to switch from t to next_thread:
@@ -65,7 +67,6 @@ thread_schedule(void)
 
     /* CMPT 332 GROUP 70 Change, Fall 2024 */
     thread_switch((uint64)&t->sp, (uint64)&next_thread->sp);
-    t->state = RUNNABLE;
 
   } else
     next_thread = 0;
@@ -82,9 +83,14 @@ thread_create(void (*func)())
   t->state = RUNNABLE;
   // YOUR CODE HERE
   /* CMPT 332 GROUP 70 Change, Fall 2024 */
-  uint64 stack_top = (uint64)&t->stack[STACK_SIZE - 1];
-  *((uint64 *)(stack_top - sizeof(uint64))) = (uint64)func;
-  t->sp = stack_top - sizeof(uint64);
+  uint64 stack_ptr = (uint64)(t->stack + STACK_SIZE);
+  *(uint64 *)(stack_ptr - 8) = (uint64)func;
+  stack_ptr -= 8;
+
+  /*  Initialize the thread's registers, including the stack pointer (sp) and 
+   *  return address (ra) */
+  t->sp = stack_ptr;
+  t->ra = (uint64)func;
 }
 
 void 
