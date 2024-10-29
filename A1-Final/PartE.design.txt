@@ -1,0 +1,32 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Introduction:
+    Part E of the project involves enhancing the xv6 kernel by adding a new 
+system call for tracing other system calls. This feature will aid in debugging 
+and understanding the behavior of system calls.
+
+Design Decisions:
+    - A new system call named trace is introduced, which takes an integer 
+    "mask" as an argument. The bits of this mask specify which system calls
+    to trace.
+    - The trace system call enables tracing for the calling process and any 
+    child processes it forks.
+    - The kernel is modified to print a trace message just before a system call 
+    returns if its number is set in the mask.
+
+Code Structure:
+    - The system call prototype is added to "user/user.h".
+    - A syscall number for trace is defined in "kernel/syscall.h".
+    - The implementation of the sys_trace function is located in 
+    "kernel/sysproc.c".
+    - The syscall function in "kernel/syscall.c" is modified to print the 
+    trace message based on the mask set by the trace system call.
+
+Testing Strategy:
+    - The kernel will be tested using the provided trace user-level program.
+    - Different masks will be used to trace various system calls, and the 
+    output will be verified against the expected trace messages.
+    - The kernel's behavior will be observed to ensure that only the specified 
+    system calls are traced and that the tracing does not affect other 
+    processes.

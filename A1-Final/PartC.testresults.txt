@@ -1,0 +1,102 @@
+
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+zss473@tux8:~/labs/A1-Final> ./mytestlist
+Starting test cases...
+Test Case 1: List created successfully.
+Added 10 to the list.
+Added 20 to the list.
+Added 30 to the list.
+Prepended 5 to the list.
+Appended 40 to the list.
+Inserted 25 to the list before the current item.
+List count after additions: 6 (Expected: 6)
+Current list contents: 5 10 20 30 25 40
+(Expected: 5 10 20 30 25 40)
+
+Test Case 2: List count after reaching MAX_NODE: 50 (Expected: 50)
+Error in procedure "ListAdd", Max number of nodes reached.
+Adding item beyond MAX_NODE failed as expected.
+
+Test Case 3: Traversal tests
+First item: 10 (Expected: 10)
+Previous item: NULL (Expected: NULL)
+Next item: 20 (Expected: 20)
+Last item: 50 (Expected: 50)
+Next item: NULL (Expected: NULL)
+Previous item: 40 (Expected: 40)
+
+Test Case 4: Deletion and Trim tests
+Trimmed item: 50 (Expected: 50)
+Removed item: 10
+List count after removal: 3 (Expected: 3)
+Removed item: 20
+List count after removal: 2 (Expected: 2)
+Removed item: 30
+List count after removal: 1 (Expected: 1)
+Removed item: 40
+List count after removal: 0 (Expected: 0)
+
+Test Case 5: Concatenation tests
+List count after concatenation: 5
+List count of second list (should be 0): 0
+Current list contents: 10 20 30 40 50
+(Expected: 10 20 30 40 50)
+
+Test Case 6: Search tests
+Found item: 20 (Expected: 20)
+Item 20 not found. (Expected: Not found)
+
+Test Case 7: Error handling tests
+Testing ListCount on NULL list: Error in procedure "ListCount", null list acquired.
+No Error (Expected: Error)
+Testing ListAdd on NULL list: Error in procedure "ListAdd", null list acquired.
+-1 (Expected: -1)
+Testing ListRemove on NULL list: Error: "ListRemove", null list acquired.
+NULL returned (Expected: NULL)
+Testing ListFirst on NULL list: Error: "ListFirst", null list acquired.
+NULL returned (Expected: NULL)
+Testing ListCount on empty list: 0 (Expected: 0)
+Testing ListFirst on empty list: Warning: "ListFirst", list is empty.
+NULL returned (Expected: NULL)
+Testing ListLast on empty list: Warning: "ListLast", list is empty.
+NULL returned (Expected: NULL)
+Testing ListRemove on empty list: Error: "ListRemove", no current item to remove.
+NULL returned (Expected: NULL)
+Testing ListNext on empty list: Warning: "ListNext", current node is NULL.
+NULL returned (Expected: NULL)
+Testing ListPrev on empty list: Warning: "ListPrev", current node is NULL.
+NULL returned (Expected: NULL)
+Testing ListNext on single item list: NULL returned (Expected: NULL)
+Testing ListPrev on single item list: NULL returned (Expected: NULL)
+Testing ListRemove on single item list: 10 (Expected: 10)
+Testing ListCount after removal on single item list: 0 (Expected: 0)
+
+Test Case 7: List created successfully.
+Added "laptop" to the list.
+Added "keys" to the list.
+Added "chips" to the list.
+Prepended "hello" to the list.
+Appended "cat" to the list.
+Inserted "bowl" to the list before the current item.
+List count after additions: 6 (Expected: 6)
+Current list contents: "hello" "laptop" "keys" "chips" "bowl" "cat"
+(Expected contents: "hello", "laptop", "keys", "bowl", "chips", "cat")
+Test Case 7: Search tests
+Item "laptop" not found. (Expected: "laptop")
+Item "notfound" not found. (Expected: Not found)
+Removed item: "hello"
+List count after removal: 5 (Expected: 5)
+Removed item: "laptop"
+List count after removal: 4 (Expected: 4)
+Removed item: "keys"
+List count after removal: 3 (Expected: 3)
+Removed item: "chips"
+List count after removal: 2 (Expected: 2)
+Removed item: "bowl"
+List count after removal: 1 (Expected: 1)
+Removed item: "cat"
+List count after removal: 0 (Expected: 0)
+
+Finished test cases.

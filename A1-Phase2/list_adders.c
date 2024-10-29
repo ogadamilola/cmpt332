@@ -10,14 +10,21 @@ LIST *ListCreate() {
     static int initialized = 0;   
     static int available_list_index = 0;
     int i;
+    int j;
 
-    /* Ensure lists are initialized only once */
+    /* Ensures lists are initialized only once */
     if (!initialized) {
         for (i = 0; i < MAX_LIST; i++) {
             lists[i].head = NULL;
             lists[i].tail = NULL;
             lists[i].current = NULL;
             lists[i].count = 0;
+
+	    for (j = 0; j < MAX_NODE; j++) {
+                lists[i].nodes[j].item = NULL;
+                lists[i].nodes[j].next = NULL;
+                lists[i].nodes[j].prev = NULL;
+            }
         }
         initialized = 1;
     }
@@ -43,20 +50,53 @@ int ListCount(LIST* list){
 
 }
 
-int ListAdd(LIST* list, void* item){
-	if (list == NULL){
-	    printf("Error in procedure \"ListCount\", null list acquired. \n"); 
-	}		
-	if (item == NULL){
-	    printf("Error in procedure \"ListCount\", null item acquired. \n"); 
-	} 
-	
-	else{
-	    printf("Got to procedure \"Entering ListAdd argument(s)\" \n"); 
-	}
-	return 0;
+int ListAdd(LIST* list, void* item) {
+    NODE *new_node;
 
+    if (list == NULL) {
+        printf("Error in procedure \"ListAdd\", null list acquired.\n");
+        return -1;
+    }
+
+    if (item == NULL) {
+        printf("Error in procedure \"ListAdd\", null item acquired.\n");
+        return -1;
+    }
+
+    if (list->count >= MAX_NODE) {
+        printf("Error in procedure \"ListAdd\", Max number of nodes reached.\n");
+        return -1;
+    }
+
+    /* Allocate new node from the node pool in the list */
+    new_node = &list->nodes[list->count];
+
+    new_node->item = item;
+    new_node->next = (list->current != NULL) ? list->current->next : NULL;
+    new_node->prev = list->current;
+
+    if (list->current != NULL) {
+        list->current->next = new_node;
+    }
+
+    list->current = new_node;
+
+    /* If the list is empty, set the head */
+    if (list->head == NULL) {
+        list->head = new_node;
+    }
+
+    /* If adding to the end, update the tail */
+    if (new_node->next == NULL) {
+        list->tail = new_node;
+    }
+
+    list->count++;
+    printf("Added item: %p, List count is now: %d\n", item, list->count);
+
+    return 0;
 }
+
 
 int ListInsert(LIST* list, void* item){
 	if (list == NULL){
@@ -90,10 +130,12 @@ int ListAppend(LIST* list, void* item){
 
 int ListPrepend(LIST* list, void* item){
 	if (list == NULL){
-	    printf("Error in procedure \"ListPrepend\", null list acquired. \n"); 
+	    printf("Error in procedure \"ListPrepend\", null list acquired. \
+			    \n"); 
 	}		
 	if (item == NULL){
-	    printf("Error in procedure \"ListPrepend\", null item acquired. \n"); 
+	    printf("Error in procedure \"ListPrepend\", null item acquired. \
+			    \n"); 
 	}
 	
 	else{
@@ -106,10 +148,12 @@ int ListPrepend(LIST* list, void* item){
 
 void ListConcat(LIST* list1, LIST* list2){
 	if (list1 == NULL){
-	    printf("Error in procedure \"ListConcat\", null list acquired. \n"); 
+	    printf("Error in procedure \"ListConcat\", null list acquired. \
+			    \n"); 
 	}		
 	if (list2 == NULL){
-	    printf("Error in procedure \"ListConcat\", null list acquired. \n"); 
+	    printf("Error in procedure \"ListConcat\", null list acquired. \
+			    \n"); 
 	}
 	
 	else{

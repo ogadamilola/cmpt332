@@ -1,0 +1,99 @@
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+
+Design Document for Monitor
+
+1. Introduction
+    Overview: This will be a monitor implemented using UBC threads,
+    as well as semaphores.  It will provide an easier way to prevent deadlocks
+    without needing to understand the underlying code.
+
+
+2. System Architecture
+
+   Monitor:
+           MonInit(): Initializes the monitor.
+           MonEnter(): Fakes entering the monitor to simulate
+            lower level code.
+           MonLeave(): Fakes leaving the monitor to simulate
+            lower level code.
+           MonWait(int CV): Decrements semaphore and allows thread
+            to start working.
+           MonSignal(int CV): Increments semaphore and allows thread
+            to stop working.
+
+   Data Structures:
+
+       Semaphores: Used to prevent the threads from entering deadlock
+        in this case 2
+       semaphores will be used one for reading and one for writing
+
+       Lists:  One list called enterq so threads can wait to enter.
+       Another list called urgentq so threads can quickly leave
+       to allow for more to enter.
+       A final array of lists called cv_waiting_list which keeps track
+        of which thread
+       is waiting for a particular condition value.
+
+3. Monitor Pseudocode
+    global:
+       all data structures
+       monbusy
+
+    void MonInit(){
+        printf("Initializing Monitor");
+        Create enterq list
+        Create urgentq list
+        Create cv_waiting_array.
+            for each cv create a list
+
+        Create read semaphore
+        Create write semaphore
+    }
+
+    void MonEnter(){
+        printf("Entering Monitor");
+        If the monitor is busy
+            add thread to queue
+        else
+            allow it to enter
+        }
+
+    void MonLeave(){
+        printf("Leaving Monitor");
+        if urgentq.count != 0
+           remove first element of urgentq
+        else if enterq != 0
+            remove first element of enterq
+        else
+            monBusy = 0
+    }
+
+    void MonWait(int CV){
+        if (CV < 0) {
+            printf("Condition value cannot be negative!");
+            return;
+        }
+        printf("Monitor Waiting");
+        append threadID to cv_waiting_list
+        if urgentq.count != 0
+            remove first element of urgentq
+        else if enterq != 0
+            remove first element of enterq
+        else
+            monbusy = 0
+        return;
+    }
+
+    void MonSignal(int CV){
+        printf("Monitor Signalled");
+        if (CV < 0) {
+            printf("Condition value cannot be negative!");
+            return;
+        }
+        for lists in cv_waiting_list
+            remove first elements in lists
+            append thread id to urgentq
+        return;
+    }

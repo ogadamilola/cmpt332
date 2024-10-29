@@ -1,0 +1,78 @@
+# Dami Adetula ola746 11279065
+# Zach Sousa zss zss473 11302839
+
+Test Plan for Part C
+
+***** Introduction *****
+The goal of this test plan is to validate the functionality of the program 
+developed in Part C. The plan will ensure that the program behaves correctly 
+under various conditions, 
+covering normal use cases, edge cases, and error scenarios.
+
+***** Test Cases *****
+
+***** Test Case 1: Basic List Creation and Addition *****
+Test if a list can be created and if items can be added to it.
+Create a new list and add a few items.
+Expected Output:
+     - The list is created successfully.
+     - The items are added successfully.
+     - The list count increases correctly after each addition.
+  
+***** Test Case 2: Maximum Node Limit *****
+Test adding items up to the maximum allowed node limit (MAX_NODE).
+Create a list and add MAX_NODE items.
+Expected Output:
+     - The list accepts items up to the MAX_NODE limit.
+     - Once MAX_NODE is reached, further additions fail.
+
+
+3. ***** Test Case 3: List Traversal *****
+Test the list traversal functions (list_movers).
+Create a list with multiple items and traverse through the list.
+Expected Output:
+     - ListFirst() should return the first item.
+     - ListLast() should return the last item.
+     - ListNext() should return subsequent items or NULL at the end.
+     - ListPrev() should return previous items or NULL at the start.
+
+
+4. ***** Test Case 4: List Deletion *****
+Test removing items from the list and ensure the count decreases correctly.
+Add multiple items to the list, then remove them one by one using
+ListRemove().
+Expected Output:
+     - Items are removed successfully.
+     - The count decreases by 1 after each removal.
+     - ListRemove() returns NULL when the list is empty.
+
+5. ***** Test Case 5: List Concatenation *****
+Test the concatenation of two lists.
+Create two lists, add items to both, and concatenate them using ListConcat().
+     - The first list contains all items after concatenation.
+     - The second list is empty after concatenation.
+
+***** 6. Test Case 6: List Search *****
+Test searching for an item using ListSearch() with a comparator function.
+Add several items to the list, then search for a specific item.
+Expected Output:
+     - The correct item is returned when found.
+     - If the item is not found, ListSearch() returns NULL.
+
+***** Test Case 7: String Handling *****
+Test the error handling for invalid operations.
+Input: Attempt to perform invalid operations such as testing empty list or
+calling functions on a NULL list.
+Expected Output:
+     - Appropriate error messages or return values are returned for invalid 
+     operations.
+
+***** Test Case 8: String Handling *****
+Description:
+Test traversing, adding, removing, etc with strings.
+
+Expected Output:
+    Strings can be added to the list without issue.
+    Searching for an existing string returns the correct string.
+    Removing a string successfully decreases the count and returns
+     the removed string.

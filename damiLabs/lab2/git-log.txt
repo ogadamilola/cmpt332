@@ -1,0 +1,68 @@
+/* Dami Adetula ola746 11279065 CMPT 332 lab 2 */
+
+commit 41fe5fa0efdb60a4778d9d807b4eb06a74afbec9
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 18:18:32 2024 -0600
+
+    Added tasks.png
+
+commit 6140cb5f5c0e852ec06365d68c6ed8f7e3f2fd2e
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 18:09:44 2024 -0600
+
+    Finished part b of lab
+
+commit cf836eb274a05efb136d90504712e4bb674d552f
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 18:08:57 2024 -0600
+
+    Fixed makefile to create gdbinit.tmpl-riscv
+
+commit 5bbbd2eea5e9545d71d1bd4a7331784607f44a7a
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 16:36:22 2024 -0600
+
+    Finished A4
+
+commit 093a2416e8dea977aa979760f1830fb0183195e1
+Author: Dami <ola746@usask.ca>
+Date:   Thu Sep 19 16:17:35 2024 -0600
+
+    Completed up to A3
+
+commit 3bea6448708a16feb719c2ae18cd8e6009ecd285
+Author: Dami <ola746@usask.ca>
+Date:   Wed Sep 18 20:35:06 2024 -0600
+
+    Makefile compiles program now
+
+commit 37cb8e59fcd579ad6b39e286e5d0068b6b5ddfa3
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 17 11:23:46 2024 -0600
+
+    Made necessary changes to makefile to build xv6
+
+commit ef283c2a335713980e226ebfe77304b853144ed9
+Author: Dami <ola746@usask.ca>
+Date:   Tue Sep 17 11:22:57 2024 -0600
+
+    Added xv6-qemu.png
+
+commit c12e147ac16001e95e950f85f80d88345a14895a
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Sep 16 17:13:24 2024 -0600
+
+    cleaned files
+
+commit faa0b473713c47053ba3fa6e9a1dd217b3650511
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Sep 16 16:55:37 2024 -0600
+
+    modified makefile
+
+commit 4c90307626a80cfc3db94bc1b62b5ac0a0da538a
+Merge: 13b1f41 eb94345
+Author: Dami <ola746@usask.ca>
+Date:   Mon Sep 16 16:05:40 2024 -0600
+
+    add xv6

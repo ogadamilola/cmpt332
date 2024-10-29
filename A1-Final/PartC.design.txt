@@ -1,0 +1,41 @@
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+Introduction
+
+Part C of the project involves implementing a List Library in C that allows
+for the manipulation of a linked list. Each node holds
+one item of the same data type, and the library is designed to
+work without allocating memory for new lists or nodes.
+
+Design Decisions
+    -The List Library will define two static memory blocks on start,
+     one for lists and one for nodes.
+    -The library will support multiple lists where each list
+     can hold a max num of nodes.
+    -The library will not allow dynamic memory allocation.
+    -Each list will be manipulated through defined functions.
+
+Code Structure
+    -list.h: This file contains definitions for LIST and NODE,
+    along with function prototypes for the list manipulation functions.
+
+    -list_adders.c: This file will contain functions related to adding items
+     to the list, such as ListAdd, ListAppend, ListPrepend, and ListInsert.
+    -list_movers.c: This file will contain functions that manage the current
+     position in the list, such as ListCurr, ListFirst, ListLast, ListNext,
+     and ListPrev.
+    -list_removers.c: This file will include functions for removing items from
+     the list, such as ListRemove, ListTrim, ListConcat, and ListFree.
+    -mytestlist.c: This is the test program that implements the main function
+     which creates, populates, and manipulates the lists.
+
+Testing Strategy
+    Tests to be conducted
+    -Creation, addition of nodes, and count of nodes.
+    -Adding nodes until maximum limit is reached
+    -Traversal of list using list_movers functions
+    -Varying removals on list.
+    -Concatenation of two lists.
+    -Searching for items in the list.
+    -Basic error handling

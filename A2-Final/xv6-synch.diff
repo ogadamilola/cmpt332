@@ -1,0 +1,23 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+diff -r ../xv6-A1/Makefile xv6-A2/Makefile
+109a110,119
+> # /* CMPT 332 GROUP 70 Change, Fall 2024 */
+> $U/uthread_switch.o : $U/uthread_switch.S
+> 	$(CC) $(CFLAGS) -c -o $U/uthread_switch.o $U/uthread_switch.S
+> 
+> 
+> $U/_uthread: $U/uthread.o $U/uthread_switch.o $(ULIB)
+> 	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $U/_uthread $U/uthread.o $U/uthread_switch.o $(ULIB)
+> 	$(OBJDUMP) -S $U/_uthread > $U/uthread.asm
+> 
+> 
+114c124
+< 	$(OBJDUMP) -S $U/_forktest > $U/forktest.asm
+---
+> 		$(OBJDUMP) -S $U/_forktest > $U/forktest.asm
+140a151
+> 	$U/_uthread\
+Only in xv6-A2/user: uthread.c
+Only in xv6-A2/user: uthread_switch.S

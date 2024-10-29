@@ -1,0 +1,100 @@
+# Dami Adetula ola746 11279065
+# Zach Sousa zss473 11302839
+
+Args: 4 10 10
+
+A1:
+Creating threads
+Thread 10932: Square(1) = 1
+Thread 10932: Square(2) = 4
+Thread 10932: Square(3) = 9
+Thread 10932: Square(4) = 16
+Thread 10932: Square(5) = 25
+Thread 10932: Square(6) = 36
+Thread 10932: Square(7) = 49
+Thread 10932: Square(8) = 64
+Thread 10932: Square(9) = 81
+Thread 10932: Square(10) = 100
+
+Thread 23784: Square(1) = 1
+Thread 23784: Square(2) = 4
+Thread 23784: Square(3) = 9
+Thread 23784: Square(4) = 16
+Thread 23784: Square(5) = 25
+Thread 23784: Square(6) = 36
+Thread 23784: Square(7) = 49
+Thread 23784: Square(8) = 64
+Thread 23784: Square(9) = 81
+Thread 23784: Square(10) = 100
+
+Thread 13450: Square(1) = 1
+Thread 13450: Square(2) = 4
+Thread 13450: Square(3) = 9
+Thread 13450: Square(4) = 16
+Thread 13450: Square(5) = 25
+Thread 13450: Square(6) = 36
+Thread 13450: Square(7) = 49
+Thread 13450: Square(8) = 64
+Thread 13450: Square(9) = 81
+Thread 13450: Square(10) = 100
+
+Thread 30588: Square(1) = 1
+Thread 30588: Square(2) = 4
+Thread 30588: Square(3) = 9
+Thread 30588: Square(4) = 16
+Thread 30588: Square(5) = 25
+Thread 30588: Square(6) = 36
+Thread 30588: Square(7) = 49
+Thread 30588: Square(8) = 64
+Thread 30588: Square(9) = 81
+Thread 30588: Square(10) = 100
+
+Thread 10932 completed with counter: 10
+Thread 23784 completed with counter: 10
+Thread 13450 completed with counter: 10
+Thread 30588 completed with counter: 10
+
+All threads have been signaled to stop. Program exiting.
+
+We completed all of Part A2 and A3 to utilize UBCpthreads and pthreads, so test
+results will show more than dummy thread output
+
+A2:
+Creating thread 0
+Creating thread 1
+Creating thread 2
+Creating thread 3
+Canceling thread 0
+Thread 0 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 91737510
+Thread 1 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 18150070
+Thread 2 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 47725260
+Thread 3 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 34728780
+All threads have completed.
+
+A3:
+Creating thread 0
+Creating thread 1
+Creating thread 2
+Creating thread 3
+Thread 0 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 146811590
+Thread 1 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 14601130
+Thread 2 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 39645270
+Thread 3 (unfinished):
+        Elapsed Time: 5000 ms
+        Number of Invocations of Square(): 27045620
+All threads have completed.
+

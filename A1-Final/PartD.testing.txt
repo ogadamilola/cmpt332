@@ -1,0 +1,15 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Test Plan for pingpong program:
+1. Objective: Validate the correct execution of the pingpong program.
+   Test Case: Run the `pingpong` program in the xv6 environment.
+   Expected Result: The child process should print its PID followed by 
+   "received ping", and the parent process should print its PID followed by 
+   "received pong".
+
+Test Results:
+Test Case 1: Successful. 
+
+The child process printed "4: received ping" and
+the parent process printed "3: received pong".

@@ -1,0 +1,56 @@
+
+Dami Adetula ola746 11279065
+Zach Sousa zss473 11302839
+
+Starting list function tests...
+Testing ListCreate:
+List created successfully
+
+Testing ListCount:
+Got to procedure "Entering ListCount argument(s)"
+List count: 0
+
+Testing ListAdd:
+Added item: 0x7fff4d9aa75c, List count is now: 1
+ListAdd returned: 0
+
+Testing ListFirst:
+Got to procedure "ListFirst".
+ListFirst returned: (nil)
+
+Testing ListLast:
+Got to procedure "ListLast".
+ListLast returned: (nil)
+
+Testing ListNext:
+Got to procedure "ListNext".
+ListNext returned: (nil)
+
+Testing ListPrev:
+Got to procedure "ListPrev".
+ListPrev returned: (nil)
+
+Testing ListCurr:
+Got to procedure "ListCurr".
+ListCurr returned: (nil)
+
+Testing ListRemove:
+Got to procedure "ListRemove".
+ListRemove returned: (nil)
+
+Testing ListConcat:
+Got to procedure "Entering ListConcat argument(s)"
+ ListConcat completed.
+
+Testing ListFree:
+Error in procedure "ListFree", null item acquired.
+ListFree completed.
+
+Testing ListTrim:
+Got to procedure "ListTrim".
+ListTrim returned: (nil)
+
+Testing ListSearch:
+Got to procedure "ListSearch".
+ListSearch returned: (nil)
+Finished list function tests.

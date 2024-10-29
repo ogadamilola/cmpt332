@@ -1,0 +1,33 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Introduction:
+Part D of the assignment involves creating an xv6 user program named "pingpong"
+that demonstrates inter-process communication using pipes. The program will
+"ping-pong" a byte between two processes, showcasing the parent-child process
+interaction.
+
+Design Decisions:
+    - The program utilizes the UNIX system calls, specifically pipe, fork, 
+	read, write, and getpid.
+    - The parent process sends a byte to the child process using a pipe.
+    - Upon receiving the byte, the child process prints its process ID and the 
+	message "received ping", then sends the byte back to the parent process
+    - The parent process, after receiving the byte back, prints its process ID
+	and the message "received pong" before exiting.
+
+Code Structure:
+    - The program is located in the file "user/pingpong.c".
+    - The main function initializes the pipes and forks a child process.
+    - Depending on the process (parent or child), the program either sends or
+	receives a byte through the pipe and prints the corresponding message.
+    - Proper error handling is implemented to handle any issues with 
+	system calls.
+
+Testing Strategy:
+    - The program will be tested in the xv6 environment.
+    - The expected output after running the pingpong program should be:
+        4: received ping
+        3: received pong
+    - Any deviation from the expected output will be considered a test failure.
+
