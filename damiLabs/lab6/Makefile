@@ -1,0 +1,34 @@
+# Dami Adetula ola746 11279065
+
+.PHONY: clean
+
+CC = gcc
+CFLAGS = -Wall -Wextra -pedantic -std=gnu90
+LIB = liblist.a
+RTTHREADS = /student/cmpt332/rtt
+TIRPC = /usr/include/tirpc
+
+reader-writer: reader-writer.o reader-writer-monitor.o liblist.a libmonitor.a
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+		-o reader-writer reader-writer.o \
+		reader-writer-monitor.o -L. -lmonitor -llist \
+		-L$(RTTHREADS)/lib/Linuxx86_64 -lRtt -lRttUtils -ltirpc
+libmonitor.a: monitor.o
+	ar rcs libmonitor.a monitor.o
+
+reader-writer-monitor.o: reader-writer-monitor.c reader-writer-monitor.h \
+	monitor.h list.h
+	$(CC) $(CFLAGS) -c reader-writer-monitor.c -I. \
+	       	-o reader-writer-monitor.o
+
+reader-writer.o: reader-writer.c list.h monitor.h
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+	       	-c reader-writer.c -I. -o reader-writer.o
+
+monitor.o: monitor.c monitor.h list.h
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+		-c monitor.c -I. -o monitor.o
+# Clean
+clean:
+	rm -f *.o reader-writer libmonitor.a
+
