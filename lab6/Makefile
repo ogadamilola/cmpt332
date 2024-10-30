@@ -1,6 +1,7 @@
 .PHONY: clean
 
 CC = gcc
+UBCPTHREADS = /student/cmpt332/pthreads
 CPPFLAGS = -I. -I$(UBCPTHREADS)
 CFLAGS = -std=gnu90 -Wall -Wextra -pedantic $(CPPFLAGS)
 LLFLAGS = -L. -L$(UBCPTHREADS) -L$(UBCPTHREADS)/lib/Linuxx86_64/ -lpthreads
@@ -19,7 +20,7 @@ Monitor.o: Monitor.c Monitor.h list.h
 bestfit: BestFit.o BestFitMonitor.o liblist.a\
 	libMonitor.a
 	gcc $(CFLAGS) BestFit.o BestFitMonitor.o -o \
- 	bestfit $(LLFLAGS) -lMonitor
+ 	bestfit $(LLFLAGS) -lMonitor -llist
 
 BestFit.o: BestFit.c Monitor.h BestFitMonitor.h list.h
 	$(CC) $(CFLAGS) -c BestFit.c -o BestFit.o
