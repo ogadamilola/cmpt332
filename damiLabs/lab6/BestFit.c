@@ -9,6 +9,7 @@
 #include <BestFitMonitor.h>
 
 RttThreadId *threadId;
+static RttSem sem; /* signal completion */
 
 /* Default Simulation Parameters */
 int numThreads = 5;
@@ -44,6 +45,7 @@ void memoryRoutine(void *arg) {
             Free(address);
         }
     }
+    RttV(sem);
     RttExit();
 }
 
@@ -67,14 +69,21 @@ void mainp(int argc, char *argv[]) {
 	numIterations = atoi(argv[5]);
     }
 
-    printf("Starting simulation with %d threads, max sleep time %d, \
-		    max allocation %d, free probability %d%%, \
-		    %d iterations per thread\n",
-           numThreads, maxSleepTime, maxAllocation, freeProbability, 
-	   numIterations);
+    printf("Starting simulation with %d threads\n", numThreads);
+    printf("Max sleep time: %d seconds\n", maxSleepTime);
+    printf("Max allocation size: %d bytes\n", maxAllocation);
+    printf("Free probability: %d%%\n", freeProbability);
+    printf("Number of iterations per thread: %d\n", numIterations);
 
+    RttAllocSem(&sem, 1, RTTFCFS);
     RttMonInit(1);
     initializeMemory();
+
+    threadId = malloc(numThreads * sizeof(RttThreadId));
+    if (threadId == NULL) {
+        perror("Error allocating memory for thread IDs.\n");
+        exit(1);
+    }
 
     threadAttrs.startingtime = RTTZEROTIME;
     threadAttrs.priority = RTTHIGH;
@@ -85,9 +94,16 @@ void mainp(int argc, char *argv[]) {
 				(void *)(intptr_t)i, threadAttrs, 
 				RTTUSR) == RTTFAILED) {
             perror("Error creating thread.\n");
+	    free(threadId);
+	    RttFreeSem(sem);
             exit(1);
         }
     }
+
+    for (i = 0; i < numThreads; i++) {
+        RttP(sem);
+    }
+
     printf("Simulation complete.\n");
     free(threadId);
 }

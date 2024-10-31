@@ -10,8 +10,7 @@ TIRPC = /usr/include/tirpc
 
 BestFit: BestFit.o BestFitMonitor.o liblist.a libmonitor.a
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
-		-o reader-writer reader-writer.o \
-		reader-writer-monitor.o -L. -lmonitor -llist \
+		-o BestFit BestFit.o BestFitMonitor.o -L. -lmonitor -llist \
 		-L$(RTTHREADS)/lib/Linuxx86_64 -lRtt -lRttUtils -ltirpc
 
 libmonitor.a: monitor.o
