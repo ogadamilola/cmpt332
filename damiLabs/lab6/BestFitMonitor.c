@@ -41,3 +41,88 @@ MemBlock* createNewBlock(int start, int size) {
     return block;
 }
 
+/* Find an allocated block by its start address */
+MemBlock* findAllocatedBlock(int address) {
+    ListFirst(allocatedMemoryList);
+    MemBlock *block = ListCurr(allocatedMemoryList);
+    while (block != NULL) {
+        if (block->start == address) {
+            ListRemove(allocatedMemoryList);
+            return block;
+        }
+        block = ListNext(allocatedMemoryList);
+    }
+    return NULL;
+}
+
+/* Coalesces free blocks to minimize fragmentation */
+void coalesceFreeBlocks() {
+    ListFirst(freeMemoryList);
+    MemBlock *current = ListCurr(freeMemoryList);
+
+    while (current != NULL && ListNext(freeMemoryList) != NULL) {
+        MemBlock *next = ListCurr(freeMemoryList);
+        if (current->start + current->size == next->start) {
+            /* Merge blocks */
+            current->size += next->size;
+            ListRemove(freeMemoryList);
+        } else {
+            current = next;
+        }
+    }
+}
+
+void BF_Allocate(int size) {
+    RttMonEnter();
+
+    MemBlock *bestBlock = NULL;
+    int minSizeDifference = INT_MAX;
+
+    /* Find the best-fit block */
+    ListFirst(freeMemoryList);
+    MemBlock *currentBlock = ListCurr(freeMemoryList);
+    while (currentBlock != NULL) {
+        if (currentBlock->size >= size && 
+			(currentBlock->size - size) < minSizeDifference) {
+            bestBlock = currentBlock;
+            minSizeDifference = currentBlock->size - size;
+        }
+        currentBlock = ListNext(freeMemoryList);
+    }
+
+    if (bestBlock != NULL) {
+        /* Allocate memory by adjusting the block */
+        int startAddress = bestBlock->start;
+        if (bestBlock->size > size) {
+            bestBlock->start += size;
+            bestBlock->size -= size;
+        } else {
+            ListRemove(freeMemoryList);  /* Perfect fit */
+        }
+        MemBlock *allocatedBlock = createNewBlock(startAddress, size);
+        ListAppend(allocatedMemoryList, allocatedBlock);
+    } else {
+        /* No suitable block, wait for memory to be freed */
+        RttMonWait(0); 
+    }
+    RttMonLeave();
+}
+
+/* Free allocated memory */
+void Free(int address) {
+    RttMonEnter();
+
+    MemBlock *blockToFree = findAllocatedBlock(address);
+    if (blockToFree == NULL) {
+        printf("Error: Invalid address in Free.\n");
+        RttMonLeave();
+        return;
+    }
+
+    /* Free the block by moving it back to the freeMemoryList */
+    ListAppend(freeMemoryList, blockToFree);
+    coalesceFreeBlocks();  /* Merge blocks */
+
+    RttMonSignal(0);
+    RttMonLeave();
+}
