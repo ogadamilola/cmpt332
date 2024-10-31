@@ -7,7 +7,7 @@ Zach Sousa zss473 11302839 */
 PROCESS memthread(void *arg);
 
 void Initialize(void);
-void Allocate();
-void Free();
+void AllocateMem();
+void FreeMem();
 
 #endif

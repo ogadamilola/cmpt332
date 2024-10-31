@@ -12,6 +12,13 @@
 
 #define numThreads 5
 
+typedef struct Block {
+    int start;
+    int size;
+    struct Block *next;
+} Block;
+
+
 PROCESS memthread(void *arg)
 {
     int i;
@@ -21,12 +28,12 @@ PROCESS memthread(void *arg)
     for(i = 0; i < numberOfIterations; i++)
     {
         printf("%ld Allocating\n", myId);
-        Allocate();
-        Sleep((int) (rand() % SLEEPMAX));
+        AllocateMem();
+        Sleep((int) (rand() % maxSleepTime));
 
-        if (randRange(100) < freeProbability){
+        if ((rand() % (101)) < freeProbability){
             printf("%ld Freeing\n", myId);
-            Free()
+            FreeMem();
         }
 
     }
@@ -35,14 +42,14 @@ PROCESS memthread(void *arg)
 int mainp()
 {
     int i;
-    PID temp
+    PID temp;
     setbuf(stdout, 0);
 
     srand(71);
     Initialize();
 
-    for(i = 0; i < NUMTHREADS; i++){
-        temp = Create((void(*)()) reader, &i, "R1", (void *) 1000,
+    for(i = 0; i < numThreads; i++){
+        temp = Create((void(*)()) memthread, i, "R1", (void *) 1000,
               NORM, USR );
         if (temp == PNUL) perror("Create");
     }
