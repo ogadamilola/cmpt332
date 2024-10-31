@@ -1,0 +1,43 @@
+/* Dami Adetula ola746 11279065 Lab 6 */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+#include <rtthreads.h>
+#include <RttCommon.h>
+#include <monitor.h>
+#include <list.h>
+
+#define TOTAL_MEMORY_SIZE 1024
+
+typedef struct mem_block {
+    int start;  
+    int size;   
+} MemBlock;
+
+LIST *freeMemoryList;
+LIST *allocatedMemoryList;
+
+/* Initialize the memory by creating one large free block */
+void initializeMemory() {
+    MemBlock *initialBlock = createNewBlock(0, TOTAL_MEMORY_SIZE);
+    freeMemoryList = ListCreate();
+    allocatedMemoryList = ListCreate();
+    if (ListAppend(freeMemoryList, initialBlock) == -1) {
+        perror("Error: Initial block not added to free memory list.\n");
+        exit(1);
+    }
+}
+
+/* Create a new memory block */
+MemBlock* createNewBlock(int start, int size) {
+    MemBlock *block = (MemBlock*)malloc(sizeof(MemBlock));
+    if (block == NULL) {
+        perror("Error: Memory allocation for new block failed.\n");
+        exit(1);
+    }
+    block->start = start;
+    block->size = size;
+    return block;
+}
+

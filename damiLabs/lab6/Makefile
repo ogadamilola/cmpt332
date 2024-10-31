@@ -21,6 +21,16 @@ reader-writer-monitor.o: reader-writer-monitor.c reader-writer-monitor.h \
 	$(CC) $(CFLAGS) -c reader-writer-monitor.c -I. \
 	       	-o reader-writer-monitor.o
 
+list_adders.o: list_adders.c list.h
+	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
+
+list_movers.o: list_movers.c list.h
+	$(CC) $(CFLAGS) -c list_movers.c -I. -o list_movers.o
+
+list_removers.o: list_removers.c list.h
+	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
+
+
 reader-writer.o: reader-writer.c list.h monitor.h
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
 	       	-c reader-writer.c -I. -o reader-writer.o
