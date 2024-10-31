@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <os.h>
 
 #include <Monitor.h>
@@ -8,8 +9,6 @@
 #define OKtoAllocate  0
 #define numConds  2
 
-
-
 static int numAllocaters = 0;
 static int busyAllocating = 0;
 
@@ -17,42 +16,27 @@ static int busyAllocating = 0;
 void Initialize(void)
 {
     MonInit(numConds);
+
+    freeList = (Block *)malloc(sizeof(Block));
+    freeList->start = 0;
+    freeList->size = totalMemory;
+    freeList->next = NULL;
 }
 
-void Allocate()
-{
-    MonEnter();
 
-    /* if there is a writer */
-    if (busyAllocating)
-    {
+void AllocateMem(int size) {
+    MonEnter();
+    while (!is_memory_available(size)) {
         MonWait(OKtoAllocate);
     }
-    /* once we are signaled, we can continue.
-     * There will be at least one reader, so we can be assured
-     * that no writers will get to go. No other readers will get
-     * to go if we do not signal the rest of the readers, so each
-     * reader that wakes up does a signal on OKtoRead. This will be OK
-     * since the last signal will have no effect on a late-coming
-     * reader.
-     */
-    numAllocaters++;
-    printf("starting value of numAllocaters = %d\n", numAllocaters);
-
-    MonSignal(OKtoAllocate);
-
+    allocate_best_fit(size);
     MonLeave();
-
 }
 
 
-void Free()
-{
+void FreeMem(int address) {
     MonEnter();
-
-    /* if there are any readers or a writer */
-    if ((numAllocaters != 0) || busyAllocating)
-        MonWait(OKtoFree);
-    busyAllocating = 1;
+    free_block(address);
+    MonSignal(OKtoAllocate);
     MonLeave();
 }
