@@ -24,7 +24,8 @@ BestFit.o: BestFit.c BestFitMonitor.h monitor.h
 	       	-c BestFit.c -I. -o BestFit.o
 
 BestFitMonitor.o: BestFitMonitor.c BestFitMonitor.h monitor.h list.h
-	$(CC) $(CFLAGS) -c BestFitMonitor.c -I. -o BestFitMonitor.o
+	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
+		-c BestFitMonitor.c -I. -o BestFitMonitor.o
 
 list_adders.o: list_adders.c list.h
 	$(CC) $(CFLAGS) -c list_adders.c -I. -o list_adders.o
@@ -35,15 +36,10 @@ list_movers.o: list_movers.c list.h
 list_removers.o: list_removers.c list.h
 	$(CC) $(CFLAGS) -c list_removers.c -I. -o list_removers.o
 
-
-reader-writer.o: reader-writer.c list.h monitor.h
-	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
-	       	-c reader-writer.c -I. -o reader-writer.o
-
 monitor.o: monitor.c monitor.h list.h
 	$(CC) $(CFLAGS) -I$(RTTHREADS)/include -I$(TIRPC) \
 		-c monitor.c -I. -o monitor.o
 # Clean
 clean:
-	rm -f *.o reader-writer libmonitor.a
+	rm -f *.o BestFit liblist.a libmonitor.a
 

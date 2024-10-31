@@ -5,7 +5,10 @@
 #include <time.h>
 #include <rtthreads.h>
 #include <RttCommon.h>
+#include <monitor.h>
 #include <BestFitMonitor.h>
+
+RttThreadId *threadId;
 
 /* Default Simulation Parameters */
 int numThreads = 5;
@@ -16,22 +19,28 @@ int numIterations = 10;
 
 /* Allocates and frees memory in a loop */
 void memoryRoutine(void *arg) {
-    for (int i = 0; i < numIterations; i++) {
-        int allocationSize = (rand() % maxAllocation) + 1;
-        printf("Thread %d: Attempting to allocate %d bytes\n", RttMyThreadId(),
-		       	allocationSize);
+    int i;
+    int allocationSize;
+    int sleepTime;
+    int address;
+    int threadIndex = (int)(intptr_t)arg;
+
+    for (i = 0; i < numIterations; i++) {
+        allocationSize = (rand() % maxAllocation) + 1;
+        printf("Thread %d: Attempting to allocate %d bytes\n", 
+			 threadIndex, allocationSize);
 
         BF_Allocate(allocationSize);
 
         /* Sleep for a random time */
-        int sleepTime = rand() % maxSleepTime + 1;
+        sleepTime = rand() % maxSleepTime + 1;
         RttSleep(sleepTime);
 
         /* Decide whether to free memory based on freeProbability */
         if ((rand() % 100) < freeProbability) {
-            int address = rand() % TOTAL_MEMORY_SIZE;  /* Random seeding */
+            address = rand() % TOTAL_MEMORY_SIZE;  /* Random seeding */
             printf("Thread %d: Freeing memory at address %d\n", 
-			    RttMyThreadId(), address);
+			    threadIndex, address);
             Free(address);
         }
     }
@@ -39,6 +48,9 @@ void memoryRoutine(void *arg) {
 }
 
 void mainp(int argc, char *argv[]) {
+    int i;
+    RttSchAttr threadAttrs;
+
     if (argc > 1) {
         numThreads = atoi(argv[1]);
     }
@@ -55,8 +67,8 @@ void mainp(int argc, char *argv[]) {
 	numIterations = atoi(argv[5]);
     }
 
-    printf("Starting simulation with %d threads, max sleep time %d,
-		    max allocation %d, free probability %d%%,
+    printf("Starting simulation with %d threads, max sleep time %d, \
+		    max allocation %d, free probability %d%%, \
 		    %d iterations per thread\n",
            numThreads, maxSleepTime, maxAllocation, freeProbability, 
 	   numIterations);
@@ -64,20 +76,19 @@ void mainp(int argc, char *argv[]) {
     RttMonInit(1);
     initializeMemory();
 
-    RttSchAttr threadAttrs;
     threadAttrs.startingtime = RTTZEROTIME;
-    threadAttrs.priority = RTTNORM;
+    threadAttrs.priority = RTTHIGH;
     threadAttrs.deadline = RTTNODEADLINE;
 
-    for (int i = 0; i < numThreads; i++) {
-        RttThreadId threadId;
-        if (RttCreate(&threadId, memoryRoutine, 16000, "MemoryThread", NULL, 
-				threadAttrs, RTTUSR) == RTTFAILED) {
+    for (i = 0; i < numThreads; i++) {
+        if (RttCreate(&threadId[i], memoryRoutine, 16000, "MemoryThread", 
+				(void *)(intptr_t)i, threadAttrs, 
+				RTTUSR) == RTTFAILED) {
             perror("Error creating thread.\n");
             exit(1);
         }
     }
-
     printf("Simulation complete.\n");
+    free(threadId);
 }
 
