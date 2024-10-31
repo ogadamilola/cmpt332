@@ -14,7 +14,8 @@ LIST *allocatedMemoryList;
 
 /* Initialize the memory by creating one large free block */
 void initializeMemory() {
-    MemBlock *initialBlock = createNewBlock(0, TOTAL_MEMORY_SIZE);
+    MemBlock *initialBlock;
+    initialBlock = createNewBlock(0, TOTAL_MEMORY_SIZE);
     freeMemoryList = ListCreate();
     allocatedMemoryList = ListCreate();
     if (ListAppend(freeMemoryList, initialBlock) == -1) {
@@ -25,7 +26,8 @@ void initializeMemory() {
 
 /* Create a new memory block */
 MemBlock* createNewBlock(int start, int size) {
-    MemBlock *block = (MemBlock*)malloc(sizeof(MemBlock));
+    MemBlock *block; 
+    block = (MemBlock*)malloc(sizeof(MemBlock));
     if (block == NULL) {
         perror("Error: Memory allocation for new block failed.\n");
         exit(1);
@@ -37,8 +39,9 @@ MemBlock* createNewBlock(int start, int size) {
 
 /* Find an allocated block by its start address */
 MemBlock* findAllocatedBlock(int address) {
+    MemBlock *block;
     ListFirst(allocatedMemoryList);
-    MemBlock *block = ListCurr(allocatedMemoryList);
+    block = ListCurr(allocatedMemoryList);
     while (block != NULL) {
         if (block->start == address) {
             ListRemove(allocatedMemoryList);
@@ -51,11 +54,13 @@ MemBlock* findAllocatedBlock(int address) {
 
 /* Coalesces free blocks to minimize fragmentation */
 void coalesceFreeBlocks() {
+    MemBlock *current;
+    MemBlock *next;
     ListFirst(freeMemoryList);
-    MemBlock *current = ListCurr(freeMemoryList);
+    current = ListCurr(freeMemoryList);
 
     while (current != NULL && ListNext(freeMemoryList) != NULL) {
-        MemBlock *next = ListCurr(freeMemoryList);
+        next = ListCurr(freeMemoryList);
         if (current->start + current->size == next->start) {
             /* Merge blocks */
             current->size += next->size;
@@ -67,14 +72,18 @@ void coalesceFreeBlocks() {
 }
 
 void BF_Allocate(int size) {
-    RttMonEnter();
+    MemBlock *currentBlock;
+    MemBlock *allocatedBlock;
+    MemBlock *bestBlock;
+    int minSizeDifference;
 
-    MemBlock *bestBlock = NULL;
-    int minSizeDifference = INT_MAX;
+    RttMonEnter();
+    bestBlock = NULL;
+    minSizeDifference = INT_MAX;
 
     /* Find the best-fit block */
     ListFirst(freeMemoryList);
-    MemBlock *currentBlock = ListCurr(freeMemoryList);
+    currentBlock = ListCurr(freeMemoryList);
     while (currentBlock != NULL) {
         if (currentBlock->size >= size && 
 			(currentBlock->size - size) < minSizeDifference) {
@@ -93,7 +102,7 @@ void BF_Allocate(int size) {
         } else {
             ListRemove(freeMemoryList);  /* Perfect fit */
         }
-        MemBlock *allocatedBlock = createNewBlock(startAddress, size);
+        allocatedBlock = createNewBlock(startAddress, size);
         ListAppend(allocatedMemoryList, allocatedBlock);
     } else {
         /* No suitable block, wait for memory to be freed */
@@ -104,9 +113,10 @@ void BF_Allocate(int size) {
 
 /* Free allocated memory */
 void Free(int address) {
+    MemBlock *blockToFree;
     RttMonEnter();
 
-    MemBlock *blockToFree = findAllocatedBlock(address);
+    blockToFree = findAllocatedBlock(address);
     if (blockToFree == NULL) {
         printf("Error: Invalid address in Free.\n");
         RttMonLeave();
