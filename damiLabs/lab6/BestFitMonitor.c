@@ -7,13 +7,7 @@
 #include <RttCommon.h>
 #include <monitor.h>
 #include <list.h>
-
-#define TOTAL_MEMORY_SIZE 1024
-
-typedef struct mem_block {
-    int start;  
-    int size;   
-} MemBlock;
+#include <BestFitMonitor.h>
 
 LIST *freeMemoryList;
 LIST *allocatedMemoryList;
@@ -126,3 +120,4 @@ void Free(int address) {
     RttMonSignal(0);
     RttMonLeave();
 }
+
