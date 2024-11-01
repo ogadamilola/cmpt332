@@ -22,10 +22,10 @@ bestfit: BestFit.o BestFitMonitor.o liblist.a\
 	gcc $(CFLAGS) BestFit.o BestFitMonitor.o -o \
  	bestfit $(LLFLAGS) -lMonitor -llist
 
-BestFit.o: BestFit.c Monitor.h BestFitMonitor.h list.h
+BestFit.o: BestFit.c Monitor.h BestFitMonitor.h list.h BestFit.h
 	$(CC) $(CFLAGS) -c BestFit.c -o BestFit.o
 
-BestFitMonitor.o: BestFitMonitor.c Monitor.h
+BestFitMonitor.o: BestFitMonitor.c Monitor.h BestFit.h
 	$(CC) $(CFLAGS)  -c BestFitMonitor.c -o BestFitMonitor.o
 
 list_adders.o: list_adders.c list.h

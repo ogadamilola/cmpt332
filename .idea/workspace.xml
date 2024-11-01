@@ -12,13 +12,14 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Talked to Troy and he explained -lm">
-      <change afterPath="$PROJECT_DIR$/lab5/gitlog.txt" afterDir="false" />
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="allocate_best_free error fixed where each element shared same address">
+      <change afterPath="$PROJECT_DIR$/lab6/BestFit.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab5/list.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab5/list.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab5/output.txt" beforeDir="false" afterPath="$PROJECT_DIR$/lab5/output.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab5/sim.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab5/sim.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab6/BestFit.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/BestFit.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab6/BestFitMonitor.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/BestFitMonitor.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab6/BestFitMonitor.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/BestFitMonitor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab6/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/Makefile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,7 +54,11 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///student/zss473/332/labs/lab5/sim.c" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab6/BestFit.c" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab6/BestFit.c" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab6/BestFitMonitor.c" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab6/BestFitMonitor.h" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab6/BestFitMonitor.h" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
@@ -81,7 +86,7 @@
     &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;zachlabs&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/student/zss473/332/labs/lab5&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/student/zss473/332/labs/lab6&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -98,8 +103,8 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.7939655" weight="0.13737552" />
-      <window_info active="true" id="Commit" order="1" sideWeight="0.50352734" visible="true" weight="0.13737552" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.12975982" />
+      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.14616285" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
@@ -109,16 +114,16 @@
       <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
       <window_info anchor="bottom" id="Find" />
       <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
-      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.33023" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.18802083" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
-      <window_info anchor="bottom" id="Terminal" order="3" />
+      <window_info anchor="bottom" id="Terminal" order="3" weight="0.15338276" />
       <window_info anchor="bottom" id="TODO" order="4" weight="0.14465725" />
       <window_info anchor="bottom" id="Run" order="5" weight="0.18166849" />
       <window_info anchor="bottom" id="Services" order="6" />
       <window_info anchor="right" id="Endpoints" show_stripe_button="false" />
       <window_info anchor="right" id="make" show_stripe_button="false" side_tool="true" />
-      <window_info anchor="right" id="documentation.v2" show_stripe_button="false" side_tool="true" />
+      <window_info anchor="right" id="documentation.v2" side_tool="true" />
       <window_info anchor="right" id="Coverage" show_stripe_button="false" side_tool="true" />
       <window_info anchor="right" id="Python Console" show_stripe_button="false" />
       <window_info anchor="right" content_ui="combo" id="Notifications" order="0" weight="0.25" />
@@ -131,7 +136,11 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/lab6" />
       <recent name="$PROJECT_DIR$/lab5" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/lab6" />
     </key>
   </component>
   <component name="RunManager" selected="Makefile Target.monitor">
@@ -212,102 +221,11 @@
       <workItem from="1729545154465" duration="104000" />
       <workItem from="1729548381601" duration="1802000" />
       <workItem from="1729986261619" duration="5000" />
-    </task>
-    <task id="LOCAL-00034" summary="Started on design and implementation">
-      <option name="closed" value="true" />
-      <created>1727828735695</created>
-      <option name="number" value="00034" />
-      <option name="presentableId" value="LOCAL-00034" />
-      <option name="project" value="LOCAL" />
-      <updated>1727828735695</updated>
-    </task>
-    <task id="LOCAL-00035" summary="Started on function defs and pseudo code">
-      <option name="closed" value="true" />
-      <created>1727886434277</created>
-      <option name="number" value="00035" />
-      <option name="presentableId" value="LOCAL-00035" />
-      <option name="project" value="LOCAL" />
-      <updated>1727886434277</updated>
-    </task>
-    <task id="LOCAL-00036" summary="Print statements to track program progress">
-      <option name="closed" value="true" />
-      <created>1727890365130</created>
-      <option name="number" value="00036" />
-      <option name="presentableId" value="LOCAL-00036" />
-      <option name="project" value="LOCAL" />
-      <updated>1727890365130</updated>
-    </task>
-    <task id="LOCAL-00037" summary="Created Makefile">
-      <option name="closed" value="true" />
-      <created>1727890674882</created>
-      <option name="number" value="00037" />
-      <option name="presentableId" value="LOCAL-00037" />
-      <option name="project" value="LOCAL" />
-      <updated>1727890674882</updated>
-    </task>
-    <task id="LOCAL-00038" summary="Finished basic makefile to compile problem (no test yet)">
-      <option name="closed" value="true" />
-      <created>1727891481718</created>
-      <option name="number" value="00038" />
-      <option name="presentableId" value="LOCAL-00038" />
-      <option name="project" value="LOCAL" />
-      <updated>1727891481718</updated>
-    </task>
-    <task id="LOCAL-00039" summary="Properly linked makefile and got running synchproblem solution">
-      <option name="closed" value="true" />
-      <created>1727909920037</created>
-      <option name="number" value="00039" />
-      <option name="presentableId" value="LOCAL-00039" />
-      <option name="project" value="LOCAL" />
-      <updated>1727909920038</updated>
-    </task>
-    <task id="LOCAL-00040" summary="Code finally runs as intended s&#10;thank god">
-      <option name="closed" value="true" />
-      <created>1727913366584</created>
-      <option name="number" value="00040" />
-      <option name="presentableId" value="LOCAL-00040" />
-      <option name="project" value="LOCAL" />
-      <updated>1727913366584</updated>
-    </task>
-    <task id="LOCAL-00041" summary="Created test file">
-      <option name="closed" value="true" />
-      <created>1727913515150</created>
-      <option name="number" value="00041" />
-      <option name="presentableId" value="LOCAL-00041" />
-      <option name="project" value="LOCAL" />
-      <updated>1727913515150</updated>
-    </task>
-    <task id="LOCAL-00042" summary="Completed makefile to compile synch and synchtest">
-      <option name="closed" value="true" />
-      <created>1727928877427</created>
-      <option name="number" value="00042" />
-      <option name="presentableId" value="LOCAL-00042" />
-      <option name="project" value="LOCAL" />
-      <updated>1727928877428</updated>
-    </task>
-    <task id="LOCAL-00043" summary="Fixed all passengers sharing the same ID">
-      <option name="closed" value="true" />
-      <created>1727929658333</created>
-      <option name="number" value="00043" />
-      <option name="presentableId" value="LOCAL-00043" />
-      <option name="project" value="LOCAL" />
-      <updated>1727929658333</updated>
-    </task>
-    <task id="LOCAL-00044" summary="Edited makefile to build a single defined exec (I should've read the doc better)">
-      <option name="closed" value="true" />
-      <created>1727971749081</created>
-      <option name="number" value="00044" />
-      <option name="presentableId" value="LOCAL-00044" />
-      <option name="project" value="LOCAL" />
-      <updated>1727971749081</updated>
-    </task>
-    <task id="LOCAL-00045" summary="Test and problem files finally function together">
-      <option name="closed" value="true" />
-      <created>1727973351516</created>
-      <option name="number" value="00045" />
-      <option name="presentableId" value="LOCAL-00045" />
-      <option name="project" value="LOCAL" />
-      <updated>1727973351516</updated>
+      <workItem from="1730236332266" duration="1636000" />
+      <workItem from="1730321314722" duration="8313000" />
+      <workItem from="1730342956789" duration="10165000" />
+      <workItem from="1730390387842" duration="13166000" />
+      <workItem from="1730494726798" duration="2473000" />
     </task>
     <task id="LOCAL-00046" summary="Working but semaphore isnt holding second test back">
       <option name="closed" value="true" />
@@ -605,7 +523,103 @@
       <option name="project" value="LOCAL" />
       <updated>1729548930136</updated>
     </task>
-    <option name="localTasksCounter" value="83" />
+    <task id="LOCAL-00083" summary="Created lab6 dir and Makefile">
+      <option name="closed" value="true" />
+      <created>1730236444891</created>
+      <option name="number" value="00083" />
+      <option name="presentableId" value="LOCAL-00083" />
+      <option name="project" value="LOCAL" />
+      <updated>1730236444892</updated>
+    </task>
+    <task id="LOCAL-00084" summary="Created rest of necessary files">
+      <option name="closed" value="true" />
+      <created>1730322638905</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
+      <option name="project" value="LOCAL" />
+      <updated>1730322638905</updated>
+    </task>
+    <task id="LOCAL-00085" summary="Started on Bestfit implementation">
+      <option name="closed" value="true" />
+      <created>1730326892922</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
+      <option name="project" value="LOCAL" />
+      <updated>1730326892922</updated>
+    </task>
+    <task id="LOCAL-00086" summary="Started on BestfitMonitor.c implementation">
+      <option name="closed" value="true" />
+      <created>1730327373746</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
+      <option name="project" value="LOCAL" />
+      <updated>1730327373746</updated>
+    </task>
+    <task id="LOCAL-00087" summary="Finished BestfitMonitor.h implementation">
+      <option name="closed" value="true" />
+      <created>1730327466712</created>
+      <option name="number" value="00087" />
+      <option name="presentableId" value="LOCAL-00087" />
+      <option name="project" value="LOCAL" />
+      <updated>1730327466712</updated>
+    </task>
+    <task id="LOCAL-00088" summary="Got majority of makefile done">
+      <option name="closed" value="true" />
+      <created>1730328359010</created>
+      <option name="number" value="00088" />
+      <option name="presentableId" value="LOCAL-00088" />
+      <option name="project" value="LOCAL" />
+      <updated>1730328359010</updated>
+    </task>
+    <task id="LOCAL-00089" summary="Added list implementation files">
+      <option name="closed" value="true" />
+      <created>1730328502628</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1730328502628</updated>
+    </task>
+    <task id="LOCAL-00090" summary="Finished Makefile">
+      <option name="closed" value="true" />
+      <created>1730328823246</created>
+      <option name="number" value="00090" />
+      <option name="presentableId" value="LOCAL-00090" />
+      <option name="project" value="LOCAL" />
+      <updated>1730328823247</updated>
+    </task>
+    <task id="LOCAL-00091" summary="Majority of main thread logic finished">
+      <option name="closed" value="true" />
+      <created>1730343634699</created>
+      <option name="number" value="00091" />
+      <option name="presentableId" value="LOCAL-00091" />
+      <option name="project" value="LOCAL" />
+      <updated>1730343634699</updated>
+    </task>
+    <task id="LOCAL-00092" summary="Fixed errors when compiling">
+      <option name="closed" value="true" />
+      <created>1730343662486</created>
+      <option name="number" value="00092" />
+      <option name="presentableId" value="LOCAL-00092" />
+      <option name="project" value="LOCAL" />
+      <updated>1730343662486</updated>
+    </task>
+    <task id="LOCAL-00093" summary="I think allocate_best_fit func is done but damn I declared a lot of vars">
+      <option name="closed" value="true" />
+      <created>1730352994346</created>
+      <option name="number" value="00093" />
+      <option name="presentableId" value="LOCAL-00093" />
+      <option name="project" value="LOCAL" />
+      <updated>1730352994346</updated>
+    </task>
+    <task id="LOCAL-00094" summary="allocate_best_free error fixed where each element shared same address">
+      <option name="closed" value="true" />
+      <created>1730392953404</created>
+      <option name="number" value="00094" />
+      <option name="presentableId" value="LOCAL-00094" />
+      <option name="project" value="LOCAL" />
+      <updated>1730392953404</updated>
+    </task>
+    <option name="localTasksCounter" value="95" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -622,7 +636,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="zachlabs" />
+                        <option value="origin/zachlabs" />
                       </list>
                     </value>
                   </entry>
@@ -635,18 +649,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Created monitor.c" />
-    <MESSAGE value="Created reader_writer_monitor.h" />
-    <MESSAGE value="Populated header files with function prototypes" />
-    <MESSAGE value="Print statements and Semaphore operators in monitor.c" />
-    <MESSAGE value="Started on RttMonInit" />
-    <MESSAGE value="Finished RttMonInit func" />
-    <MESSAGE value="Adjusted Monserver Prototype" />
-    <MESSAGE value="Adjusted Makefile to compile with list.h" />
-    <MESSAGE value="Starting on sending/recieving monitor.c" />
-    <MESSAGE value="Added -Wextra to makefile and defined data struct for messages" />
-    <MESSAGE value="Finished MonServer function" />
-    <MESSAGE value="Changed monBusy to int" />
     <MESSAGE value="Added ifndef to reader-writer-monitor" />
     <MESSAGE value="Fixed function prototype for Server again since im dumb" />
     <MESSAGE value="Added student info to all files" />
@@ -654,13 +656,36 @@
     <MESSAGE value="Added sim.c to dir" />
     <MESSAGE value="Added necessary list files to dir" />
     <MESSAGE value="Created Makefile" />
-    <MESSAGE value="Finished Makefile" />
     <MESSAGE value="Added priority list initialization" />
     <MESSAGE value="Finished next_proc func" />
     <MESSAGE value="Finished set_state func" />
     <MESSAGE value="Added output.txt" />
     <MESSAGE value="Talked to Troy and he explained -lm" />
-    <option name="LAST_COMMIT_MESSAGE" value="Talked to Troy and he explained -lm" />
+    <MESSAGE value="Cleanup" />
+    <MESSAGE value="Created lab6 dir and Makefile" />
+    <MESSAGE value="Created rest of necessary files" />
+    <MESSAGE value="Started on Bestfit implementation" />
+    <MESSAGE value="Started on BestfitMonitor.c implementation" />
+    <MESSAGE value="Finished BestfitMonitor.h implementation" />
+    <MESSAGE value="Got majority of makefile done" />
+    <MESSAGE value="Added list implementation files" />
+    <MESSAGE value="Finished Makefile" />
+    <MESSAGE value="Majority of main thread logic finished" />
+    <MESSAGE value="Fixed errors when compiling" />
+    <MESSAGE value="I think allocate_best_fit func is done but damn I declared a lot of vars" />
+    <MESSAGE value="allocate_best_free error fixed where each element shared same address" />
+    <option name="LAST_COMMIT_MESSAGE" value="allocate_best_free error fixed where each element shared same address" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/lab6/BestFit.c</url>
+          <line>10</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

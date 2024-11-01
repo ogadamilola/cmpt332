@@ -1,34 +1,27 @@
 #include <stdio.h>
-
 #include <os.h>
 #include <standards.h>
-
 #include <BestFitMonitor.h>
+#include <BestFit.h>
 
-#define maxSleepTime 20
-#define maxAllocation 640
-#define freeProbability 10
+#define maxSleepTime 200
+#define freeProbability 50
 #define numberOfIterations 20
 
 #define numThreads 5
 
-typedef struct Block {
-    int start;
-    int size;
-    struct Block *next;
-} Block;
-
-
 PROCESS memthread(void *arg)
 {
     int i;
+    int size;
     long myId;
     myId = (long) arg;
 
     for(i = 0; i < numberOfIterations; i++)
     {
+        size = (rand() % (100));
         printf("%ld Allocating\n", myId);
-        AllocateMem();
+        AllocateMem(size);
         Sleep((int) (rand() % maxSleepTime));
 
         if ((rand() % (101)) < freeProbability){
@@ -41,18 +34,24 @@ PROCESS memthread(void *arg)
 
 int mainp()
 {
-    int i;
     PID temp;
     setbuf(stdout, 0);
 
-    srand(71);
     Initialize();
 
-    for(i = 0; i < numThreads; i++){
-        temp = Create((void(*)()) memthread, i, "R1", (void *) 1000,
-              NORM, USR );
-        if (temp == PNUL) perror("Create");
-    }
+    temp = Create((void(*)()) memthread, 16000, "mem", (void *)1,
+          NORM, USR );
+    if (temp == PNUL) perror("Create");
+    temp = Create((void(*)()) memthread, 16000, "mem", (void *)2,
+      NORM, USR );
+    if (temp == PNUL) perror("Create");
+    temp = Create((void(*)()) memthread, 16000, "mem", (void *)3,
+      NORM, USR );
+    if (temp == PNUL) perror("Create");
+    temp = Create((void(*)()) memthread, 16000, "mem", (void *)4,
+      NORM, USR );
+    if (temp == PNUL) perror("Create");
+
 
     printf("All processes created\n");
 
