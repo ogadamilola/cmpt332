@@ -1,4 +1,16 @@
-/* Dami Adetula ola746 11279065 */
+/* Dami Adetula ola746 11279065 Lab 6 */
+
+commit 548100c727a14e96bd6264951bb1e89cd7b24490
+Author: Dami <ola746@usask.ca>
+Date:   Fri Nov 1 15:39:57 2024 -0600
+
+    Updated design doc
+
+commit 8d5c80b8a6891133cbaac877bede2c0351e19eb2
+Author: Dami <ola746@usask.ca>
+Date:   Fri Nov 1 14:39:51 2024 -0600
+
+    Added gitlog and output
 
 commit 327e58ab0b309eb3fd91feca84440ed371878ce6
 Author: Dami <ola746@usask.ca>
