@@ -65,17 +65,18 @@ void coalesceFreeBlocks() {
             /* Merge blocks */
             current->size += next->size;
             ListRemove(freeMemoryList);
+	    printf("Blocks merged\n");
         } else {
             current = next;
         }
     }
 }
 
-void BF_Allocate(int size) {
+int BF_Allocate(int size) {
     MemBlock *currentBlock;
-    MemBlock *allocatedBlock;
     MemBlock *bestBlock;
     int minSizeDifference;
+    int allocatedAddress;
 
     RttMonEnter();
     bestBlock = NULL;
@@ -95,20 +96,21 @@ void BF_Allocate(int size) {
 
     if (bestBlock != NULL) {
         /* Allocate memory by adjusting the block */
-        int startAddress = bestBlock->start;
+        allocatedAddress = bestBlock->start;
         if (bestBlock->size > size) {
             bestBlock->start += size;
             bestBlock->size -= size;
         } else {
             ListRemove(freeMemoryList);  /* Perfect fit */
         }
-        allocatedBlock = createNewBlock(startAddress, size);
-        ListAppend(allocatedMemoryList, allocatedBlock);
+        RttMonLeave();
+        return allocatedAddress;
     } else {
         /* No suitable block, wait for memory to be freed */
-        RttMonWait(0); 
+        RttMonWait(0);
+        RttMonLeave();
+	return -1; 
     }
-    RttMonLeave();
 }
 
 /* Free allocated memory */

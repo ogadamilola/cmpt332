@@ -15,7 +15,7 @@ void initializeMemory();
 MemBlock* createNewBlock(int start, int size);
 MemBlock* findAllocatedBlock(int address);
 void coalesceFreeBlocks();
-void BF_Allocate(int size);
+int BF_Allocate(int size);
 void Free(int address);
 
 #endif
