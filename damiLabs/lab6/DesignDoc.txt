@@ -1,0 +1,57 @@
+/* Dami Adetula ola746 11279065 Lab 6 */
+
+Components
+1. Main Program (mainp)
+Initializes simulation parameters from command-line arguments 
+(number of threads, max sleep time, max allocation size, free probability, 
+and iteration count).
+
+Example: ./BestFit 5 3 128 50 10
+
+Sets up necessary resources, including semaphores, thread IDs, and tracking 
+arrays.
+Creates worker threads that perform memory allocation and deallocation 
+operations.
+Waits for all threads to complete before printing "Simulation complete" and 
+cleaning up allocated resources.
+
+2. Memory Routine (memoryRoutine)
+Function: Runs in each thread, handling memory allocation and deallocation.
+
+Process:
+Attempts to allocate memory using BF_Allocate
+Tracks successfully allocated memory addresses in a list specific to each 
+thread.
+Decides whether to free a randomly chosen allocated block based on a 
+probability parameter.
+Signals the main program upon completion via a semaphore.
+
+3. Memory Allocation Functions
+BF_Allocate(int size):
+Implements a best-fit algorithm to find and allocate a block of memory.
+Searches freeMemoryList for the smallest available block that fits the 
+requested size.
+Returns the starting address of the allocated block or -1 if no suitable block 
+is found.
+
+Free(int address):
+Frees a block at a given address, merging adjacent free blocks to reduce 
+fragmentation.
+
+4. Synchronization Mechanisms
+Monitor (RttMonInit and Monitor Functions):
+Ensures thread-safe access to shared memory structures during allocation and 
+deallocation.
+
+Semaphore (RttAllocSem for sem):
+Used to signal the main program once each thread has completed its operations.
+Data Structures
+
+freeMemoryList: A list of free memory blocks, represented by their starting 
+address and size.
+
+allocatedBlocks: A 2D array where each row represents a thread’s list of 
+allocated memory addresses.
+
+allocationsCount: An array of counters, tracking the number of allocated 
+blocks per thread.
