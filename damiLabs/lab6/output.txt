@@ -1,0 +1,77 @@
+/* Dami Adetula ola746 11279065 */
+Starting simulation with 5 threads
+Max sleep time: 3 seconds
+Max allocation size: 128 bytes
+Free probability: 50%
+Number of iterations per thread: 10
+Thread 0: Attempting to allocate 104 bytes
+Thread 1: Attempting to allocate 106 bytes
+Thread 2: Attempting to allocate 82 bytes
+Thread 3: Attempting to allocate 75 bytes
+Thread 4: Attempting to allocate 42 bytes
+Thread 3: Allocated 75 bytes at address 292
+Thread 3: Attempting to allocate 44 bytes
+Thread 0: Allocated 104 bytes at address 0
+Thread 0: Attempting to allocate 100 bytes
+Thread 1: Allocated 106 bytes at address 104
+Thread 1: Freeing memory at address 104
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 1: Attempting to allocate 85 bytes
+Thread 2: Allocated 82 bytes at address 210
+Thread 2: Freeing memory at address 210
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 2: Attempting to allocate 104 bytes
+Thread 4: Allocated 42 bytes at address 367
+Thread 4: Attempting to allocate 91 bytes
+Thread 2: Allocated 104 bytes at address 638
+Thread 2: Freeing memory at address 638
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 2: Attempting to allocate 32 bytes
+Thread 0: Allocated 100 bytes at address 453
+Thread 0: Freeing memory at address 0
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 0: Attempting to allocate 51 bytes
+Thread 3: Allocated 44 bytes at address 409
+Thread 3: Attempting to allocate 50 bytes
+Thread 1: Allocated 85 bytes at address 553
+Thread 1: Freeing memory at address 553
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 1: Attempting to allocate 38 bytes
+Thread 4: Allocated 91 bytes at address 742
+Thread 4: Freeing memory at address 742
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 4: Attempting to allocate 89 bytes
+Thread 1: Allocated 38 bytes at address 966
+Thread 1: Freeing memory at address 966
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 1: Attempting to allocate 85 bytes
+Thread 2: Allocated 32 bytes at address 833
+Thread 2: Freeing memory at address 833
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 2: Attempting to allocate 78 bytes
+Thread 3: Allocated 50 bytes at address 916
+Thread 3: Freeing memory at address 409
+Warning: "ListFirst", list is empty.
+Warning: "ListCurr", list is empty.
+Error: Invalid address in Free.
+Thread 3: Attempting to allocate 53 bytes
+Thread 0: Allocated 51 bytes at address 865
+Thread 0: Attempting to allocate 18 bytes
+Thread 0: Allocated 18 bytes at address 1004
+Thread 0: Attempting to allocate 117 bytes

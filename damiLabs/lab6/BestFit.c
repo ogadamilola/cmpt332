@@ -1,5 +1,5 @@
 /* Dami Adetula ola746 11279065 Lab 6 */
-
+/**/
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
