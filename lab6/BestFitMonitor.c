@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <os.h>
 #include <BestFit.h>
 #include <BestFitMonitor.h>
@@ -13,7 +14,6 @@
 #define maxAllocation 640
 
 LIST* memBlocks = NULL;
-LIST* allocatedTracker = NULL;
 static int busyAllocating = 0;
 static int busyFreeing = 0;
 
@@ -27,36 +27,38 @@ void Initialize(void) {
     block.allocated = 0;
 
     memBlocks = ListCreate();
-    allocatedTracker = ListCreate();
 
     ListAdd(memBlocks, &block);
 
     printf("Initialization complete: Free list starts with %d bytes.\n", maxAllocation);
 }
 
-void AllocateMem(int size) {
+int AllocateMem(int size) {
+    int startAdr;
     MonEnter();
-    while (busyAllocating) {
+    while (busyFreeing) {
         MonWait(OKtoAllocate);
     }
 
     busyAllocating = 1;
-    allocate_best_fit(size);
+    startAdr = allocate_best_fit(size);
     busyAllocating = 0;
 
     MonSignal(OKtoAllocate);
     MonLeave();
+
+    return startAdr;
 }
 
-void FreeMem() {
+void FreeMem(int adr) {
     MonEnter();
 
-    while (busyFreeing) {
+    while (busyAllocating) {
         MonWait(OKtoFree);
     }
 
     busyFreeing = 1;
-    free_block();
+    free_block(adr);
     busyFreeing = 0;
 
     MonSignal(OKtoFree);
@@ -64,7 +66,7 @@ void FreeMem() {
     MonLeave();
 }
 
-void allocate_best_fit(int size) {
+int allocate_best_fit(int size) {
     int bestSize;
     int curSize;
     int bestIndex = -1;
@@ -93,7 +95,7 @@ void allocate_best_fit(int size) {
 
     if (!foundSpace) {
         printf("Allocation failed. No suitable block found.\n");
-        return;
+        return -1;
     }
 
     ListFirst(memBlocks);
@@ -105,13 +107,12 @@ void allocate_best_fit(int size) {
     if (curBlock->size != size) {
         if (!newBlock) {
             fprintf(stderr, "Memory allocation failed\n");
-            return;
+            return -1;
         }
 
         newBlock->start = curBlock->start;
         newBlock->size = size;
         newBlock->allocated = 1;
-        ListAdd(allocatedTracker, &newBlock);
 
         ListPrev(memBlocks);
         ListAdd(memBlocks, newBlock);
@@ -120,48 +121,61 @@ void allocate_best_fit(int size) {
         curBlock->size -= size;
     } else {
         curBlock->allocated = 1;
-        ListAdd(allocatedTracker, &curBlock);
     }
 
     printf("Allocated %d bytes at address %d.\n", size, newBlock->start);
+    return curBlock->start;
 }
 
 
-void free_block() {
+void free_block(int adr) {
     int i;
     Block *curBlock;
     Block *prevBlock;
     Block *nextBlock;
-    Block *newBlock;
 
-    ListFirst(allocatedTracker);
-    for (i = 0; i < (rand() % (ListCount(allocatedTracker))); i++) {
-        ListNext(allocatedTracker);
+    ListFirst(memBlocks);
+    while (ListCurr(memBlocks) != NULL) {
+        curBlock = (Block*)ListCurr(memBlocks);
+        if (curBlock->start == adr) {
+            break;
+        }
+        ListNext(memBlocks);
     }
 
-    curBlock = (Block*)ListCurr(allocatedTracker);
-
-    newBlock = (Block*)malloc(sizeof(Block));
-    newBlock->start = curBlock->start;
-    newBlock->size = curBlock->size;
-    newBlock->allocated = 0;
+    if (curBlock == NULL || curBlock->start != adr) {
+        printf("Error: Block not found at address %d\n", adr);
+        return;
+    }
 
     curBlock->allocated = 0;
 
-    if ((prevBlock = (Block*)ListPrev(memBlocks)) != NULL && prevBlock->allocated == 0) {
-        prevBlock->size += newBlock->size;
+    prevBlock = (Block*)ListPrev(memBlocks);
+    if (prevBlock != NULL && prevBlock->allocated == 0) {
+        prevBlock->size += curBlock->size;
         ListNext(memBlocks);
         ListRemove(memBlocks);
         curBlock = prevBlock;
+        ListPrev(memBlocks);
+    } else {
+        ListNext(memBlocks);
     }
 
-    if ((nextBlock = (Block*)ListNext(memBlocks)) != NULL && nextBlock->allocated == 0) {
+    nextBlock = (Block*)ListNext(memBlocks);
+    if (nextBlock != NULL && nextBlock->allocated == 0) {
         curBlock->size += nextBlock->size;
-        ListPrev(memBlocks);
         ListRemove(memBlocks);
     }
+    ListPrev(memBlocks);
 
-    printf("Freed memory at address %d.\n", curBlock->start);
+    ListFirst(memBlocks);
+    for (i = 0; i < ListCount(memBlocks); i++) {
+        curBlock = ListCurr(memBlocks);
+        printf("(siz: %d, sta: %d, alo: %d)",
+               curBlock->size, curBlock->start, curBlock->allocated);
+        ListNext(memBlocks);
+    }
+
+    printf("\nFreed memory at address %d.\n", adr);
 }
-
 

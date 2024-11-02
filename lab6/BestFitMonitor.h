@@ -6,10 +6,10 @@ Zach Sousa zss473 11302839 */
 
 PROCESS memthread(void *arg);
 
-void allocate_best_fit(int size);
-void free_block();
+int allocate_best_fit(int size);
+void free_block(int adr);
 void Initialize(void);
-void AllocateMem(int size);
-void FreeMem();
+int AllocateMem(int size);
+void FreeMem(int adr);
 
 #endif
