@@ -12,11 +12,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Still deadlocks but im so tired.  I need beer.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab6/BestFit.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/BestFit.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab6/list.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/list.h" afterDir="false" />
-    </list>
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Cleanup" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -99,8 +95,8 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.12975982" />
-      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.12975982" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.105155244" />
+      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.105155244" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
@@ -110,7 +106,7 @@
       <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
       <window_info anchor="bottom" id="Find" />
       <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
-      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.18782517" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.17798467" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
       <window_info anchor="bottom" id="Terminal" order="3" weight="0.15338276" />
@@ -222,15 +218,7 @@
       <workItem from="1730342956789" duration="10165000" />
       <workItem from="1730390387842" duration="13166000" />
       <workItem from="1730494726798" duration="13071000" />
-      <workItem from="1730757059552" duration="7000" />
-    </task>
-    <task id="LOCAL-00048" summary="Added student info to files">
-      <option name="closed" value="true" />
-      <created>1728004921176</created>
-      <option name="number" value="00048" />
-      <option name="presentableId" value="LOCAL-00048" />
-      <option name="project" value="LOCAL" />
-      <updated>1728004921176</updated>
+      <workItem from="1730757059552" duration="709000" />
     </task>
     <task id="LOCAL-00049" summary="Design executable updated and design cleaned up">
       <option name="closed" value="true" />
@@ -616,7 +604,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730508186667</updated>
     </task>
-    <option name="localTasksCounter" value="97" />
+    <task id="LOCAL-00097" summary="Cleanup">
+      <option name="closed" value="true" />
+      <created>1730757105980</created>
+      <option name="number" value="00097" />
+      <option name="presentableId" value="LOCAL-00097" />
+      <option name="project" value="LOCAL" />
+      <updated>1730757105981</updated>
+    </task>
+    <option name="localTasksCounter" value="98" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -656,7 +652,6 @@
     <MESSAGE value="Finished set_state func" />
     <MESSAGE value="Added output.txt" />
     <MESSAGE value="Talked to Troy and he explained -lm" />
-    <MESSAGE value="Cleanup" />
     <MESSAGE value="Created lab6 dir and Makefile" />
     <MESSAGE value="Created rest of necessary files" />
     <MESSAGE value="Started on Bestfit implementation" />
@@ -671,7 +666,8 @@
     <MESSAGE value="allocate_best_free error fixed where each element shared same address" />
     <MESSAGE value="Got most of the monitor working but seg faults when removing from alloTracker" />
     <MESSAGE value="Still deadlocks but im so tired.  I need beer." />
-    <option name="LAST_COMMIT_MESSAGE" value="Still deadlocks but im so tired.  I need beer." />
+    <MESSAGE value="Cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="Cleanup" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
