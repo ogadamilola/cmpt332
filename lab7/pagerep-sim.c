@@ -1,4 +1,10 @@
 /*
+Zach Sousa
+Zss473
+11302839
+ */
+
+/*
 Identification:
 
 Author: Jarrod Pas
@@ -31,8 +37,23 @@ struct page *slots;
 /* Handles a page fault via the second-chance algorithm.
  * Returns the pointer to the slot the victim is in. */
 struct page *find_victim_slot() {
-    /* TODO: implement second chance page replacement algorithm */
-    return slots + (rand() % nslots);
+    struct page *p;
+
+    for (p = slots; p < &slots[nslots]; p++) {
+        if (p->reference) {
+            p->reference = false;
+            continue;
+        } else if (p->dirty) {
+            p->dirty = false;
+            continue;
+        } else {
+            return p;
+        }
+        if (p == &slots[nslots-1]){
+            p = slots;
+        }
+    }
+    return p;
 }
 
 int main(int argc, char **argv) {
