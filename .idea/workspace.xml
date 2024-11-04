@@ -12,11 +12,10 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Got most of the monitor working but seg faults when removing from alloTracker">
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Still deadlocks but im so tired.  I need beer.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lab6/BestFit.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/BestFit.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab6/BestFitMonitor.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/BestFitMonitor.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab6/BestFitMonitor.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/BestFitMonitor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab6/list.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab6/list.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,8 +99,8 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.7939655" weight="0.12975982" />
-      <window_info active="true" id="Commit" order="1" sideWeight="0.50352734" visible="true" weight="0.12975982" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.12975982" />
+      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.12975982" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
@@ -222,15 +221,8 @@
       <workItem from="1730321314722" duration="8313000" />
       <workItem from="1730342956789" duration="10165000" />
       <workItem from="1730390387842" duration="13166000" />
-      <workItem from="1730494726798" duration="12314000" />
-    </task>
-    <task id="LOCAL-00047" summary="Synch is able to complete tests">
-      <option name="closed" value="true" />
-      <created>1728004831629</created>
-      <option name="number" value="00047" />
-      <option name="presentableId" value="LOCAL-00047" />
-      <option name="project" value="LOCAL" />
-      <updated>1728004831629</updated>
+      <workItem from="1730494726798" duration="13071000" />
+      <workItem from="1730757059552" duration="7000" />
     </task>
     <task id="LOCAL-00048" summary="Added student info to files">
       <option name="closed" value="true" />
@@ -616,7 +608,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730497713212</updated>
     </task>
-    <option name="localTasksCounter" value="96" />
+    <task id="LOCAL-00096" summary="Still deadlocks but im so tired.  I need beer.">
+      <option name="closed" value="true" />
+      <created>1730508186667</created>
+      <option name="number" value="00096" />
+      <option name="presentableId" value="LOCAL-00096" />
+      <option name="project" value="LOCAL" />
+      <updated>1730508186667</updated>
+    </task>
+    <option name="localTasksCounter" value="97" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -646,7 +646,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fixed function prototype for Server again since im dumb" />
     <MESSAGE value="Added student info to all files" />
     <MESSAGE value="Formatted lines sub 80" />
     <MESSAGE value="Added sim.c to dir" />
@@ -671,7 +670,8 @@
     <MESSAGE value="I think allocate_best_fit func is done but damn I declared a lot of vars" />
     <MESSAGE value="allocate_best_free error fixed where each element shared same address" />
     <MESSAGE value="Got most of the monitor working but seg faults when removing from alloTracker" />
-    <option name="LAST_COMMIT_MESSAGE" value="Got most of the monitor working but seg faults when removing from alloTracker" />
+    <MESSAGE value="Still deadlocks but im so tired.  I need beer." />
+    <option name="LAST_COMMIT_MESSAGE" value="Still deadlocks but im so tired.  I need beer." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

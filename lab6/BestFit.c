@@ -42,7 +42,6 @@ PROCESS memthread(void *arg)
 
         Sleep((int) (rand() % maxSleepTime));
 
-        /* Try to free memory with probability freeProbability */
         if ((rand() % 101) < freeProbability && addressCount > 0) {
             printf("%ld Freeing\n", myId);
             randIndex = rand() % addressCount;
@@ -50,7 +49,6 @@ PROCESS memthread(void *arg)
 
             FreeMem(addresses[randIndex]);
 
-            /* Remove the freed address from our tracking */
             addresses[randIndex] = addresses[--addressCount];
         }
     }
@@ -65,8 +63,8 @@ int mainp()
     Initialize();
 
     for(i = 1; i <= numThreads; i++) {
-        temp = Create((void(*)()) memthread, 16000, "mem", (void *)(intptr_t)i,
-              NORM, USR );
+        temp = Create((void(*)()) memthread, 16000, "mem",
+                    (void *)(intptr_t)i, NORM, USR );
         if (temp == PNUL) {
             perror("Create");
             return 1;

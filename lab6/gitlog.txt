@@ -1,0 +1,82 @@
+Zach Sousa
+ZSS473
+11302839
+
+zss473@tux6:~/labs/lab6> git log
+commit ce9e210edf27adde78bd3faa979d591af0acec43 (HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 1 18:43:04 2024 -0600
+
+    Still deadlocks but im so tired.  I need beer.
+
+commit a468853a81cf1d4aac62c8a8e4ca4109a4ef8cab
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 1 15:48:30 2024 -0600
+
+    Got most of the monitor working but seg faults when removing from alloTracker
+
+commit bd8e2d280f106c2f9f2397223474cbb34a112241
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Oct 31 10:42:31 2024 -0600
+
+    allocate_best_free error fixed where each element shared same address
+
+commit 4f34fbd24d6123817e18c19a2956cf0ef33153f0
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 23:36:32 2024 -0600
+
+    I think allocate_best_fit func is done but damn I declared a lot of vars
+
+commit 60810cd4d56074e22b7d787b100d79b0c1b0b5e1
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 21:01:00 2024 -0600
+
+    Fixed errors when compiling
+
+commit ab888759cd83ab4ca719feee05619b1cd994e0d2
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 21:00:32 2024 -0600
+
+    Majority of main thread logic finished
+
+commit 6c87d173e43a9b05c8a235c146326df3db5c19a9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 16:53:41 2024 -0600
+
+    Finished Makefile
+
+commit c40886946cf92b703e220843b1ef2ba2c1c52299
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 16:48:20 2024 -0600
+
+    Added list implementation files
+
+commit 0ce970abb32015a9c6e1bd8451104cd09f431b23
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 16:45:50 2024 -0600
+
+    Got majority of makefile done
+
+commit 95881f4e648df795fa4834c34cdf0eb5820eb4c4
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 16:31:05 2024 -0600
+
+    Finished BestfitMonitor.h implementation
+
+commit a1d4f67de9f8bc7d29192c7acdef133ae4c2b089
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 16:29:30 2024 -0600
+
+    Started on BestfitMonitor.c implementation
+
+commit b79b41d11de67b77e1d46d92ed8d553d7ae88a94
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 16:21:25 2024 -0600
+
+    Started on Bestfit implementation
+
+commit 6f5bbd5b1022efc728cc0fbc13cc608cbc05147c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Oct 30 15:10:36 2024 -0600
+
+    Created rest of necessary files

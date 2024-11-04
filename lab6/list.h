@@ -14,7 +14,7 @@ typedef struct NODE {
 } NODE;
 
 typedef struct LIST {
-    NODE nodes[MAX_NODE]; /* Preallocated static array of nodes */
+    NODE nodes[MAX_NODE];
     NODE *head;
     NODE *tail;
     NODE *current;

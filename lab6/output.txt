@@ -1,0 +1,97 @@
+Zach Sousa 
+ZSS473
+11302839
+
+zss473@tux6:~/labs/lab6> ./bestfit
+Initialization complete: Free list starts with 640 bytes.
+All processes created
+1 Allocating
+Allocated 83 bytes at address 0.
+2 Allocating
+Allocated 77 bytes at address 83.
+3 Allocating
+Allocated 93 bytes at address 160.
+4 Allocating
+Allocated 86 bytes at address 253.
+5 Allocating
+Allocated 49 bytes at address 339.
+5 Freeing
+Freeing address: 388
+(siz: 252, sta: 388, alo: 0)(siz: 49, sta: 339, alo: 1)(siz: 86, sta: 253, alo: 1)(siz: 93, sta: 160, alo: 1)(siz: 77, sta: 83, alo: 1)(siz: 83, sta: 0, alo: 1)
+Freed memory at address 388.
+5 Allocating
+Allocated 90 bytes at address 388.
+5 Allocating
+Allocated 26 bytes at address 478.
+1 Freeing
+Freeing address: 83
+(siz: 136, sta: 504, alo: 0)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 49, sta: 339, alo: 1)(siz: 86, sta: 253, alo: 1)(siz: 93, sta: 160, alo: 1)(siz: 77, sta: 83, alo: 0)(siz: 83, sta: 0, alo: 1)
+Freed memory at address 83.
+1 Allocating
+Allocated 36 bytes at address 83.
+4 Allocating
+Allocated 67 bytes at address 504.
+1 Freeing
+Freeing address: 119
+(siz: 69, sta: 571, alo: 0)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 49, sta: 339, alo: 1)(siz: 86, sta: 253, alo: 1)(siz: 93, sta: 160, alo: 1)(siz: 36, sta: 83, alo: 1)(siz: 41, sta: 119, alo: 0)(siz: 83, sta: 0, alo: 1)
+Freed memory at address 119.
+1 Allocating
+Allocated 62 bytes at address 571.
+2 Freeing
+Freeing address: 160
+(siz: 7, sta: 633, alo: 0)(siz: 62, sta: 571, alo: 1)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 49, sta: 339, alo: 1)(siz: 86, sta: 253, alo: 1)(siz: 93, sta: 160, alo: 0)(siz: 36, sta: 83, alo: 1)(siz: 41, sta: 119, alo: 0)(siz: 83, sta: 0, alo: 1)
+Freed memory at address 160.
+2 Allocating
+Allocated 29 bytes at address 119.
+2 Freeing
+Freeing address: 148
+(siz: 7, sta: 633, alo: 0)(siz: 62, sta: 571, alo: 1)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 49, sta: 339, alo: 1)(siz: 86, sta: 253, alo: 1)(siz: 93, sta: 160, alo: 0)(siz: 36, sta: 83, alo: 1)(siz: 29, sta: 119, alo: 1)(siz: 12, sta: 148, alo: 0)(siz: 83, sta: 0, alo: 1)
+Freed memory at address 148.
+2 Allocating
+Allocated 69 bytes at address 160.
+4 Freeing
+Freeing address: 339
+(siz: 7, sta: 633, alo: 0)(siz: 62, sta: 571, alo: 1)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 49, sta: 339, alo: 0)(siz: 86, sta: 253, alo: 1)(siz: 69, sta: 160, alo: 1)(siz: 24, sta: 229, alo: 0)(siz: 36, sta: 83, alo: 1)(siz: 29, sta: 119, alo: 1)(siz: 12, sta: 148, alo: 0)(siz: 83, sta: 0, alo: 1)
+Freed memory at address 339.
+4 Allocating
+Allocated 11 bytes at address 148.
+3 Allocating
+Allocation failed. No suitable block found.
+3 Freeing
+Freeing address: 253
+(siz: 7, sta: 633, alo: 0)(siz: 62, sta: 571, alo: 1)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 135, sta: 339, alo: 0)(siz: 69, sta: 160, alo: 1)(siz: 24, sta: 229, alo: 0)(siz: 36, sta: 83, alo: 1)(siz: 29, sta: 119, alo: 1)(siz: 11, sta: 148, alo: 1)(siz: 1, sta: 159, alo: 0)(siz: 83, sta: 0, alo: 1)
+Freed memory at address 253.
+3 Allocating
+Allocated 37 bytes at address 339.
+4 Allocating
+Allocated 15 bytes at address 229.
+5 Allocating
+Allocated 26 bytes at address 376.
+1 Freeing
+Freeing address: 633
+(siz: 7, sta: 633, alo: 0)(siz: 62, sta: 571, alo: 1)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 37, sta: 339, alo: 1)(siz: 26, sta: 376, alo: 1)(siz: 72, sta: 402, alo: 0)(siz: 69, sta: 160, alo: 1)(siz: 15, sta: 229, alo: 1)(siz: 9, sta: 244, alo: 0)(siz: 36, sta: 83, alo: 1)(siz: 29, sta: 119, alo: 1)(siz: 37, sta: 339, alo: 1)(siz: 26, sta: 376, alo: 1)(siz: 72, sta: 402, alo: 0)
+Freed memory at address 633.
+1 Allocating
+Allocation failed. No suitable block found.
+1 Allocating
+Allocation failed. No suitable block found.
+2 Freeing
+Freeing address: 229
+(siz: 7, sta: 633, alo: 0)(siz: 62, sta: 571, alo: 1)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 37, sta: 339, alo: 1)(siz: 26, sta: 376, alo: 1)(siz: 72, sta: 402, alo: 0)(siz: 69, sta: 160, alo: 1)(siz: 24, sta: 229, alo: 0)(siz: 36, sta: 83, alo: 1)(siz: 29, sta: 119, alo: 1)(siz: 37, sta: 339, alo: 1)(siz: 26, sta: 376, alo: 1)(siz: 72, sta: 402, alo: 0)
+Freed memory at address 229.
+2 Allocating
+Allocation failed. No suitable block found.
+5 Freeing
+Freeing address: 402
+(siz: 7, sta: 633, alo: 0)(siz: 62, sta: 571, alo: 1)(siz: 67, sta: 504, alo: 1)(siz: 26, sta: 478, alo: 1)(siz: 90, sta: 388, alo: 1)(siz: 37, sta: 339, alo: 1)(siz: 26, sta: 376, alo: 1)(siz: 72, sta: 402, alo: 0)(siz: 69, sta: 160, alo: 1)(siz: 24, sta: 229, alo: 0)(siz: 36, sta: 83, alo: 1)(siz: 29, sta: 119, alo: 1)(siz: 37, sta: 339, alo: 1)(siz: 26, sta: 376, alo: 1)(siz: 72, sta: 402, alo: 0)
+Freed memory at address 402.
+5 Allocating
+Allocated 46 bytes at address 402.
+4 Allocating
+Allocation failed. No suitable block found.
+3 Freeing
+Freeing address: 376
+1 Allocating
+2 Allocating
+5 Allocating
+4 Allocating
