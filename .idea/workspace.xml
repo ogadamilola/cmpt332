@@ -12,9 +12,9 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Fixed dependancy error in makefile">
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Fixed error where for loop continued past slots end">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab7/pagerep-sim.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab7/pagerep-sim.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab7/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/lab7/Makefile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,8 +98,8 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.7939655" weight="0.21680376" />
-      <window_info active="true" id="Commit" order="1" sideWeight="0.50352734" visible="true" weight="0.21680376" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.24751025" />
+      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.24751025" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
@@ -109,7 +109,7 @@
       <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
       <window_info anchor="bottom" id="Find" />
       <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
-      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.17837542" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.16922234" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
       <window_info anchor="bottom" id="Terminal" order="3" weight="0.15338276" />
@@ -221,23 +221,9 @@
       <workItem from="1730342956789" duration="10165000" />
       <workItem from="1730390387842" duration="13166000" />
       <workItem from="1730494726798" duration="13071000" />
-      <workItem from="1730757059552" duration="3958000" />
-    </task>
-    <task id="LOCAL-00052" summary="Added starter files to dir">
-      <option name="closed" value="true" />
-      <created>1728339149755</created>
-      <option name="number" value="00052" />
-      <option name="presentableId" value="LOCAL-00052" />
-      <option name="project" value="LOCAL" />
-      <updated>1728339149756</updated>
-    </task>
-    <task id="LOCAL-00053" summary="Created Makefile">
-      <option name="closed" value="true" />
-      <created>1728339440382</created>
-      <option name="number" value="00053" />
-      <option name="presentableId" value="LOCAL-00053" />
-      <option name="project" value="LOCAL" />
-      <updated>1728339440383</updated>
+      <workItem from="1730757059552" duration="4812000" />
+      <workItem from="1730763972648" duration="30000" />
+      <workItem from="1730766951998" duration="1313000" />
     </task>
     <task id="LOCAL-00054" summary="Created monitor.c and monitor.h">
       <option name="closed" value="true" />
@@ -615,7 +601,23 @@
       <option name="project" value="LOCAL" />
       <updated>1730763050270</updated>
     </task>
-    <option name="localTasksCounter" value="101" />
+    <task id="LOCAL-00101" summary="Finished find_victim_slot func">
+      <option name="closed" value="true" />
+      <created>1730763106438</created>
+      <option name="number" value="00101" />
+      <option name="presentableId" value="LOCAL-00101" />
+      <option name="project" value="LOCAL" />
+      <updated>1730763106438</updated>
+    </task>
+    <task id="LOCAL-00102" summary="Fixed error where for loop continued past slots end">
+      <option name="closed" value="true" />
+      <created>1730767032622</created>
+      <option name="number" value="00102" />
+      <option name="presentableId" value="LOCAL-00102" />
+      <option name="project" value="LOCAL" />
+      <updated>1730767032623</updated>
+    </task>
+    <option name="localTasksCounter" value="103" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -645,8 +647,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added necessary list files to dir" />
-    <MESSAGE value="Created Makefile" />
     <MESSAGE value="Added priority list initialization" />
     <MESSAGE value="Finished next_proc func" />
     <MESSAGE value="Finished set_state func" />
@@ -670,7 +670,9 @@
     <MESSAGE value="Added provided file" />
     <MESSAGE value="Created and finished makefile" />
     <MESSAGE value="Fixed dependancy error in makefile" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed dependancy error in makefile" />
+    <MESSAGE value="Finished find_victim_slot func" />
+    <MESSAGE value="Fixed error where for loop continued past slots end" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed error where for loop continued past slots end" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

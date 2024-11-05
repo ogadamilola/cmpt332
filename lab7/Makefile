@@ -7,11 +7,11 @@ CFLAGS = -g
 CPPFLAGS = -c -std=gnu90 -Wall -Wextra -pedantic -g
 LFLAGS = -lm
 
-pagerep-sim: pagerep-sim.o
-	$(CC) $(CFLAGS) pagerep-sim.o -o pagerep-sim $(LFLAGS)
+sim: sim.o
+	$(CC) $(CFLAGS) sim.o -o sim $(LFLAGS)
 
-pagerep-sim.o: pagerep-sim.c
-	$(CC) $(CPPFLAGS) pagerep-sim.c -o pagerep-sim.o
+sim.o: sim.c
+	$(CC) $(CPPFLAGS) sim.c -o sim.o
 
 clean:
 	rm -f *.o pagerep-sim
