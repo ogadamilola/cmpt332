@@ -12,10 +12,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Fixed error where for loop continued past slots end">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab7/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/lab7/Makefile" afterDir="false" />
-    </list>
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Renamed file to lab spec" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -223,15 +220,7 @@
       <workItem from="1730494726798" duration="13071000" />
       <workItem from="1730757059552" duration="4812000" />
       <workItem from="1730763972648" duration="30000" />
-      <workItem from="1730766951998" duration="1313000" />
-    </task>
-    <task id="LOCAL-00054" summary="Created monitor.c and monitor.h">
-      <option name="closed" value="true" />
-      <created>1728341029174</created>
-      <option name="number" value="00054" />
-      <option name="presentableId" value="LOCAL-00054" />
-      <option name="project" value="LOCAL" />
-      <updated>1728341029174</updated>
+      <workItem from="1730766951998" duration="1771000" />
     </task>
     <task id="LOCAL-00055" summary="Monitor stubs and finished makefile">
       <option name="closed" value="true" />
@@ -617,7 +606,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730767032623</updated>
     </task>
-    <option name="localTasksCounter" value="103" />
+    <task id="LOCAL-00103" summary="Renamed file to lab spec">
+      <option name="closed" value="true" />
+      <created>1730768699674</created>
+      <option name="number" value="00103" />
+      <option name="presentableId" value="LOCAL-00103" />
+      <option name="project" value="LOCAL" />
+      <updated>1730768699674</updated>
+    </task>
+    <option name="localTasksCounter" value="104" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -647,7 +644,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added priority list initialization" />
     <MESSAGE value="Finished next_proc func" />
     <MESSAGE value="Finished set_state func" />
     <MESSAGE value="Added output.txt" />
@@ -672,7 +668,8 @@
     <MESSAGE value="Fixed dependancy error in makefile" />
     <MESSAGE value="Finished find_victim_slot func" />
     <MESSAGE value="Fixed error where for loop continued past slots end" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed error where for loop continued past slots end" />
+    <MESSAGE value="Renamed file to lab spec" />
+    <option name="LAST_COMMIT_MESSAGE" value="Renamed file to lab spec" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
