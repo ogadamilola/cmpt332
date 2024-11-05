@@ -42,10 +42,8 @@ struct page *find_victim_slot() {
     for (p = slots; p < &slots[nslots]; p++) {
         if (p->reference) {
             p->reference = false;
-            continue;
         } else if (p->dirty) {
             p->dirty = false;
-            continue;
         } else {
             return p;
         }
