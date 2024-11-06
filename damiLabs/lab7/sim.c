@@ -56,7 +56,7 @@ struct page *find_victim_slot() {
         }
 
         /* Move to the next slot and wrap around if necessary */
-        /* next_slot = (next_slot + 1) % nslots; */
+        next_slot = (next_slot + 1) % nslots; 
     }
     return slots + (rand() % nslots);
 }
@@ -124,11 +124,14 @@ int main(int argc, char **argv) {
 
         if (fault) {
             printf(" This triggered a page fault.");
-            p = find_victim_slot();
+            /* p = find_victim_slot(); */
             if (next_slot < nslots) {
                 printf(" There was a free slot!");
                 p = slots + next_slot++;
             } else {
+		/* Moved func call here to prevent
+		 * seeking free slots forever */
+		p = find_victim_slot();
                 printf(" The chosen victim was page %d.", p->number);
             }
             p->number = page;
