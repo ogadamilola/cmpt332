@@ -1,4 +1,10 @@
-/* Dami Adetula ola746 11279065 */
+/* Dami adetula ola746 11279065 */
+
+commit df5e34b8c549c85604865bfb207c6d1b0b98d76f
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 5 20:01:05 2024 -0600
+
+    Add gitlog
 
 commit 7ba95e1e1c7ea2f48480794d8269b34c35d147e6
 Author: Dami <ola746@usask.ca>
