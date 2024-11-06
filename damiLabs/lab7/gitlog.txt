@@ -1,0 +1,21 @@
+/* Dami Adetula ola746 11279065 */
+
+commit 7ba95e1e1c7ea2f48480794d8269b34c35d147e6
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 5 19:58:17 2024 -0600
+
+    All good now
+
+commit 1ef3ed288479f84e8a93da2a0c75a388c5510aa1
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 5 15:50:40 2024 -0600
+
+    Works ok so far, but victim page nvr gets chosen. Debugging
+
+commit 3a0b47d2bc7c70ee21702b4f8e9e420eec33db41
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 5 14:57:10 2024 -0600
+
+    intial commit for lab7
+
+
