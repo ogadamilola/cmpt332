@@ -14,4 +14,4 @@ sim.o: sim.c
 	$(CC) $(CPPFLAGS) sim.c -o sim.o
 
 clean:
-	rm -f *.o pagerep-sim
+	rm -f *.o sim

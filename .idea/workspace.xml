@@ -12,7 +12,12 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Renamed file to lab spec" />
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Finished output file">
+      <change afterPath="$PROJECT_DIR$/lab7/gitlog.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab7/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/lab7/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab7/sim.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab7/sim.c" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -95,7 +100,7 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.24751025" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.20123023" />
       <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.24751025" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
@@ -106,7 +111,7 @@
       <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
       <window_info anchor="bottom" id="Find" />
       <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
-      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.16922234" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.16046003" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
       <window_info anchor="bottom" id="Terminal" order="3" weight="0.15338276" />
@@ -220,15 +225,8 @@
       <workItem from="1730494726798" duration="13071000" />
       <workItem from="1730757059552" duration="4812000" />
       <workItem from="1730763972648" duration="30000" />
-      <workItem from="1730766951998" duration="1771000" />
-    </task>
-    <task id="LOCAL-00055" summary="Monitor stubs and finished makefile">
-      <option name="closed" value="true" />
-      <created>1728360860000</created>
-      <option name="number" value="00055" />
-      <option name="presentableId" value="LOCAL-00055" />
-      <option name="project" value="LOCAL" />
-      <updated>1728360860000</updated>
+      <workItem from="1730766951998" duration="4130000" />
+      <workItem from="1730943313532" duration="315000" />
     </task>
     <task id="LOCAL-00056" summary="Added provided files">
       <option name="closed" value="true" />
@@ -614,7 +612,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730768699674</updated>
     </task>
-    <option name="localTasksCounter" value="104" />
+    <task id="LOCAL-00104" summary="Finished output file">
+      <option name="closed" value="true" />
+      <created>1730769191683</created>
+      <option name="number" value="00104" />
+      <option name="presentableId" value="LOCAL-00104" />
+      <option name="project" value="LOCAL" />
+      <updated>1730769191683</updated>
+    </task>
+    <option name="localTasksCounter" value="105" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -644,7 +650,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Finished next_proc func" />
     <MESSAGE value="Finished set_state func" />
     <MESSAGE value="Added output.txt" />
     <MESSAGE value="Talked to Troy and he explained -lm" />
@@ -669,7 +674,8 @@
     <MESSAGE value="Finished find_victim_slot func" />
     <MESSAGE value="Fixed error where for loop continued past slots end" />
     <MESSAGE value="Renamed file to lab spec" />
-    <option name="LAST_COMMIT_MESSAGE" value="Renamed file to lab spec" />
+    <MESSAGE value="Finished output file" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finished output file" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

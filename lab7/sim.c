@@ -33,13 +33,16 @@ int npages;
 int next_slot;
 int nslots;
 struct page *slots;
+struct page *p = 0;
 
 /* Handles a page fault via the second-chance algorithm.
  * Returns the pointer to the slot the victim is in. */
 struct page *find_victim_slot() {
-    struct page *p;
+    if (p == 0) {
+        p = slots;
+    }
 
-    for (p = slots; p < &slots[nslots]; p++) {
+    for (; p < &slots[nslots]; p++) {
         if (p->reference) {
             p->reference = false;
         } else if (p->dirty) {
