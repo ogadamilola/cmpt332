@@ -2,15 +2,24 @@
 Zach Sousa
 Zss473
 11302839
+
+Keven Kelly
+Klk808
+11243173
  */
 
 /*
 Identification:
 
 Author: Jarrod Pas
-Modified by students:  First Last 
-		abc123
-		11111111
+Modified by students:
+Zach Sousa
+Zss473
+11302839
+
+Keven Kelly
+Klk808
+11243173
  */
 
 /* Note: code intentionally not commented */

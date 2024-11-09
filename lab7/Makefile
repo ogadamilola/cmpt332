@@ -2,6 +2,10 @@
 # Zss473
 # 11302839
 
+# Keven Kelly
+# Klk808
+# 11243173
+
 CC = gcc
 CFLAGS = -g
 CPPFLAGS = -c -std=gnu90 -Wall -Wextra -pedantic -g

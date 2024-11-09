@@ -2,104 +2,93 @@ Zach Sousa
 Zss473
 11302839
 
-zss473@tux5:~/labs/lab7> ./sim 25 15 100
-R  on page 22. This triggered a page fault. There was a free slot!
-RW on page 22.
-RW on page 23. This triggered a page fault. There was a free slot!
-R  on page 14. This triggered a page fault. There was a free slot!
-RW on page 13. This triggered a page fault. There was a free slot!
+Keven Kelly
+Klk808
+11243173
+
+zss473@tux7:~/labs/lab7> ./sim 20 10
+R  on page 18. This triggered a page fault. There was a free slot!
 RW on page 17. This triggered a page fault. There was a free slot!
-RW on page 15. This triggered a page fault. There was a free slot!
-R  on page 24. This triggered a page fault. There was a free slot!
-R  on page 19. This triggered a page fault. There was a free slot!
-R  on page 9. This triggered a page fault. There was a free slot!
-R  on page 3. This triggered a page fault. There was a free slot!
-RW on page 9.
-R  on page 9.
-RW on page 9.
-RW on page 24.
-R  on page 17.
-R  on page 19.
-RW on page 19.
-R  on page 17.
-R  on page 13.
-RW on page 18. This triggered a page fault. There was a free slot!
-RW on page 15.
-RW on page 13.
-R  on page 22.
-R  on page 6. This triggered a page fault. There was a free slot!
-R  on page 18.
-R  on page 10. This triggered a page fault. There was a free slot!
-RW on page 23.
-R  on page 6.
-RW on page 16. This triggered a page fault. There was a free slot!
+RW on page 19. This triggered a page fault. There was a free slot!
+R  on page 11. This triggered a page fault. There was a free slot!
+RW on page 10. This triggered a page fault. There was a free slot!
+RW on page 13. This triggered a page fault. There was a free slot!
 RW on page 12. This triggered a page fault. There was a free slot!
-RW on page 23.
-RW on page 12.
-RW on page 15.
-RW on page 17.
-RW on page 18.
-RW on page 16.
-RW on page 24.
-R  on page 13.
 R  on page 19.
-R  on page 20. This triggered a page fault. The chosen victim was page 22.
-R  on page 16.
-R  on page 22. This triggered a page fault. The chosen victim was page 14.
-RW on page 11. This triggered a page fault. The chosen victim was page 20.
-RW on page 14. This triggered a page fault. The chosen victim was page 3.
-R  on page 24.
-R  on page 20. This triggered a page fault. The chosen victim was page 23.
-R  on page 16.
+R  on page 15. This triggered a page fault. There was a free slot!
+R  on page 7. This triggered a page fault. There was a free slot!
+R  on page 2. This triggered a page fault. There was a free slot!
+RW on page 7.
+R  on page 7.
+RW on page 7.
+RW on page 19.
+R  on page 14. This triggered a page fault. The chosen victim was page 11.
 R  on page 15.
-RW on page 20.
-R  on page 17.
-R  on page 24.
-RW on page 9.
-R  on page 20.
-R  on page 19.
-R  on page 22.
-R  on page 16.
-RW on page 10.
-RW on page 18.
-RW on page 10.
-RW on page 8. This triggered a page fault. The chosen victim was page 11.
-RW on page 17.
-RW on page 24.
-RW on page 20.
-RW on page 21. This triggered a page fault. The chosen victim was page 22.
-R  on page 13.
-RW on page 19.
-RW on page 9.
-RW on page 8.
+RW on page 15.
+R  on page 14.
 R  on page 10.
-RW on page 6.
-RW on page 5. This triggered a page fault. The chosen victim was page 20.
-RW on page 10.
-R  on page 22. This triggered a page fault. The chosen victim was page 13.
-RW on page 20. This triggered a page fault. The chosen victim was page 8.
-RW on page 19.
-RW on page 7. This triggered a page fault. The chosen victim was page 5.
-RW on page 18.
-RW on page 6.
-RW on page 16.
-R  on page 18.
-R  on page 5. This triggered a page fault. The chosen victim was page 21.
-R  on page 24.
-R  on page 23. This triggered a page fault. The chosen victim was page 20.
-R  on page 24.
-R  on page 23.
-R  on page 1. This triggered a page fault. The chosen victim was page 17.
-RW on page 19.
-RW on page 10.
-R  on page 23.
 RW on page 14.
+RW on page 12.
+RW on page 10.
+R  on page 17.
+R  on page 5. This triggered a page fault. The chosen victim was page 2.
+R  on page 14.
+R  on page 8. This triggered a page fault. The chosen victim was page 13.
+RW on page 18.
+R  on page 5.
+RW on page 13. This triggered a page fault. The chosen victim was page 17.
+RW on page 9. This triggered a page fault. The chosen victim was page 19.
+RW on page 18.
+RW on page 10.
+RW on page 12.
+RW on page 14.
+RW on page 14.
+RW on page 13.
+RW on page 19. This triggered a page fault. The chosen victim was page 8.
+R  on page 10.
+R  on page 15.
+R  on page 16. This triggered a page fault. The chosen victim was page 7.
+R  on page 13.
+R  on page 18.
+RW on page 9.
+RW on page 11. This triggered a page fault. The chosen victim was page 5.
 R  on page 19.
-RW on page 20. This triggered a page fault. The chosen victim was page 7.
-RW on page 18.
-RW on page 13. This triggered a page fault. The chosen victim was page 23.
-RW on page 18.
-RW on page 21. This triggered a page fault. The chosen victim was page 5.
-R  on page 4. This triggered a page fault. The chosen victim was page 22.
-RW on page 22. This triggered a page fault. The chosen victim was page 13.
-RW on page 23. This triggered a page fault. The chosen victim was page 20.
+R  on page 16.
+R  on page 13.
+R  on page 12.
+RW on page 16.
+R  on page 13.
+R  on page 19.
+RW on page 7. This triggered a page fault. The chosen victim was page 15.
+R  on page 16.
+R  on page 15. This triggered a page fault. The chosen victim was page 14.
+R  on page 17. This triggered a page fault. The chosen victim was page 11.
+R  on page 13.
+RW on page 8. This triggered a page fault. The chosen victim was page 9.
+RW on page 14. This triggered a page fault. The chosen victim was page 15.
+RW on page 8.
+RW on page 6. This triggered a page fault. The chosen victim was page 10.
+RW on page 14.
+RW on page 19.
+RW on page 16.
+RW on page 17.
+R  on page 10. This triggered a page fault. The chosen victim was page 12.
+RW on page 15. This triggered a page fault. The chosen victim was page 7.
+RW on page 7. This triggered a page fault. The chosen victim was page 13.
+RW on page 7.
+R  on page 8.
+RW on page 5. This triggered a page fault. The chosen victim was page 10.
+RW on page 4. This triggered a page fault. The chosen victim was page 6.
+RW on page 8.
+R  on page 17.
+RW on page 16.
+RW on page 15.
+RW on page 6. This triggered a page fault. The chosen victim was page 19.
+RW on page 14.
+RW on page 5.
+RW on page 13. This triggered a page fault. The chosen victim was page 7.
+R  on page 15.
+R  on page 4.
+R  on page 19. This triggered a page fault. The chosen victim was page 17.
+R  on page 18.
+R  on page 19.

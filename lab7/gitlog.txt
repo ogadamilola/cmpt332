@@ -2,9 +2,18 @@ Zach Sousa
 Zss473
 11302839
 
-zss473@tux5:~/labs/lab7> git log
+Keven Kelly
+Klk808
+11243173
+
+zss473@tux7:~/labs/lab7> git log
+commit 005fe0843b4819883572570528e5ac9240c418ac (HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Nov 6 19:42:34 2024 -0600
+
+    Realized for loop didn't start where it left off now it does
+
 commit 18e405265aa1cf5a926036ba5dbb3233a71c8ee5
- (HEAD -> zachlabs, origin/zachlabs)
 Author: Zach Sousa <zss473@usask.ca>
 Date:   Mon Nov 4 19:13:09 2024 -0600
 
@@ -45,3 +54,54 @@ Author: Zach Sousa <zss473@usask.ca>
 Date:   Mon Nov 4 16:39:03 2024 -0600
 
     Added provided file
+
+commit 89c80c2da84267868c56f5c8831589ee378e5442
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 4 15:51:40 2024 -0600
+
+    Cleanup
+
+commit ce9e210edf27adde78bd3faa979d591af0acec43
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 1 18:43:04 2024 -0600
+
+    Still deadlocks but im so tired.  I need beer.
+
+commit a468853a81cf1d4aac62c8a8e4ca4109a4ef8cab
+:
+
+commit 4c3818aacdc83ffa9ce352a0f0f608c7cd085343
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 4 18:37:10 2024 -0600
+
+    Fixed error where for loop continued past slots end
+
+commit f1dafff654bfae9ea8aa887f4a667eb6c258b9e5
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 4 17:31:44 2024 -0600
+
+    Finished find_victim_slot func
+
+commit 01d307cd9e0ca54572e1aceffc69789c2b8c94fd
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 4 17:30:47 2024 -0600
+
+    Fixed dependancy error in makefile
+
+commit 9b483a3ecf3095b25fa333a86c7a09b8dbba242c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 4 16:45:32 2024 -0600
+
+    Created and finished makefile
+
+commit ec89ea0155905595c53313af07b74c2fe1ecdfd7
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 4 16:39:03 2024 -0600
+
+    Added provided file
+
+commit 89c80c2da84267868c56f5c8831589ee378e5442
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 4 15:51:40 2024 -0600
+
+    Cleanup
