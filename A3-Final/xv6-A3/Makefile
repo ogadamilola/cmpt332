@@ -28,7 +28,10 @@ OBJS = \
   $K/sysfile.o \
   $K/kernelvec.o \
   $K/plic.o \
-  $K/virtio_disk.o
+  $K/virtio_disk.o \
+  $K/list_movers.o \
+  $K/list_removers.o \
+  $K/list_adders.o
 
 # riscv64-unknown-elf- or riscv64-linux-gnu-
 # perhaps in /opt/riscv/bin
@@ -107,6 +110,15 @@ $U/usys.S : $U/usys.pl
 $U/usys.o : $U/usys.S
 	$(CC) $(CFLAGS) -c -o $U/usys.o $U/usys.S
 
+$K/list_movers.o: $K/list_movers.c
+	$(CC) $(CFLAGS) -c -o $K/list_movers.o $K/list_movers.c
+
+$K/list_removers.o: $K/list_removers.c
+	$(CC) $(CFLAGS) -c -o $K/list_removers.o $K/list_removers.c
+
+$K/list_adders.o: $K/list_adders.c
+	$(CC) $(CFLAGS) -c -o $K/list_adders.o $K/list_adders.c
+
 # /* CMPT 332 GROUP XX Change, Fall 2024 */
 $U/uthread_switch.o : $U/uthread_switch.S
 	$(CC) $(CFLAGS) -c -o $U/uthread_switch.o $U/uthread_switch.S
@@ -145,6 +157,7 @@ UPROGS=\
 	$U/_pingpong\
 	$U/_rm\
 	$U/_sh\
+	$U/_schedtest\
 	$U/_stressfs\
 	$U/_trace\
 	$U/_usertests\

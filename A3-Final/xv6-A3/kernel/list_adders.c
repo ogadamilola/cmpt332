@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <list.h>
+#include "list.h"
 
 LIST *ListCreate() {
     static LIST lists[MAX_LIST];
