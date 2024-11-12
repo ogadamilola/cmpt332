@@ -6,6 +6,10 @@
 #include "proc.h"
 #include "defs.h"
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+#include "list.h"
+LIST *runQueue;
+
 struct cpu cpus[NCPU];
 
 struct proc proc[NPROC];
@@ -56,7 +60,48 @@ procinit(void)
       p->state = UNUSED;
       p->kstack = KSTACK((int) (p - proc));
   }
+
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  runQueue = ListCreate();
+  if (!runQueue) {
+    panic("Failed to create run queue");
+  }
 }
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void
+add_to_run_queue(struct proc *p)
+{
+  if (ListAppend(runQueue, p) == -1) {
+    panic("Failed to add process to run queue");
+  }
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+struct proc *
+remove_from_run_queue(void)
+{
+  struct proc *p = (struct proc *)ListRemove(runQueue);
+  return p;
+}
+
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+int
+calculate_priority(struct proc *p)
+{
+  /* Avoid division by zero */
+  if (p->cpu_share == 0) {
+    return -1;
+  }
+
+  /* Calculate a priority value that gives higher priority to a process
+  that has used less of their fair share of CPU */
+  int priority = (p->cpu_share * 100) / (p->cpu_time_used + 1);
+
+  return priority;
+}
+
 
 /* Must be called with interrupts disabled, */
 /* to prevent race with process being moved */
@@ -124,6 +169,10 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  p->cpu_share = 1;
+  p->cpu_time_used = 0;
 
   /* Allocate a trapframe page. */
   if((p->trapframe = (struct trapframe *)kalloc()) == 0){
