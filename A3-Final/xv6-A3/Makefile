@@ -31,7 +31,8 @@ OBJS = \
   $K/virtio_disk.o \
   $K/list_movers.o \
   $K/list_removers.o \
-  $K/list_adders.o
+  $K/list_adders.o \
+  $K/utils.o
 
 # riscv64-unknown-elf- or riscv64-linux-gnu-
 # perhaps in /opt/riscv/bin
@@ -119,7 +120,7 @@ $K/list_removers.o: $K/list_removers.c
 $K/list_adders.o: $K/list_adders.c
 	$(CC) $(CFLAGS) -c -o $K/list_adders.o $K/list_adders.c
 
-# /* CMPT 332 GROUP XX Change, Fall 2024 */
+# /* CMPT 332 GROUP 70 Change, Fall 2024 */
 $U/uthread_switch.o : $U/uthread_switch.S
 	$(CC) $(CFLAGS) -c -o $U/uthread_switch.o $U/uthread_switch.S
 

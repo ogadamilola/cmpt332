@@ -37,3 +37,8 @@ entry("sbrk");
 entry("sleep");
 entry("uptime");
 entry("trace");
+
+# CMPT 332 GROUP 70 Change, Fall 2024 
+entry("acquire_lock");
+entry("release_lock");
+entry("cleanup_run_queue");

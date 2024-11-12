@@ -73,8 +73,12 @@ procinit(void)
 void
 add_to_run_queue(struct proc *p)
 {
+    if (runQueue == NULL) {
+        panic("Run queue is not initialized");
+  }
+
   if (ListAppend(runQueue, p) == -1) {
-    panic("Failed to add process to run queue");
+        panic("Failed to add process to run queue");
   }
 }
 
@@ -103,6 +107,17 @@ calculate_priority(struct proc *p)
   return priority;
 }
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void cleanup_run_queue() {
+    if (runQueue) {
+        ListFree(runQueue, NULL);  
+    } 
+
+    runQueue = ListCreate();
+    if (!runQueue) {
+        panic("Failed to reinitialize run queue");
+    }
+}
 
 /* Must be called with interrupts disabled, */
 /* to prevent race with process being moved */
@@ -654,6 +669,7 @@ wakeup(void *chan)
         p->state = RUNNABLE;
 	/* CMPT 332 GROUP 70 Change, Fall 2024 */
 	add_to_run_queue(p);
+	/*ListAppend(runQueue, p); */
       }
       release(&p->lock);
     }

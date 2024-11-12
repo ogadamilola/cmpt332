@@ -6,7 +6,8 @@
 #include "kernel/stat.h"
 #include "user/user.h"
 
-/* Random number generator from usertests.c */
+
+/* Random number generator */
 unsigned int next = 1;
 int rand(void) {
   next = next * 1103515245 + 12345;
@@ -31,14 +32,20 @@ void compute_and_sleep(int process_id, int max_sleep_time, int max_square_calls)
 
   sleep(sleep_time * 100);
 
+  acquire_lock();
   printf("Process %d: Sleeping for %d seconds.\n", process_id, sleep_time);
+  release_lock();
 
   for (int i = 0; i < num_squares; i++) {
     int result = Square(10);
+    acquire_lock();
     printf("Process %d: Square(10) = %d\n", process_id, result);
+    release_lock();
   }
 
+  acquire_lock();
   printf("Process %d: Finished computation.\n", process_id);
+  release_lock();
 }
 
 int main(int argc, char *argv[]) {
@@ -67,6 +74,8 @@ int main(int argc, char *argv[]) {
   }
 
   printf("Scheduler test completed.\n");
+  cleanup_run_queue();
+
   exit(0);
 }
 

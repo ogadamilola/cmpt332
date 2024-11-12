@@ -102,6 +102,11 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+extern uint64 sys_acquire_lock(void);
+extern uint64 sys_release_lock(void);
+extern uint64 sys_cleanup_run_queue(void);
+
 /* A1-Trace */
 extern uint64 sys_trace(void);
 
@@ -129,6 +134,12 @@ static uint64 (*syscalls[])(void) = {
 [SYS_link]    sys_link,
 [SYS_mkdir]   sys_mkdir,
 [SYS_close]   sys_close,
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+[SYS_acquire_lock] = sys_acquire_lock,
+[SYS_release_lock] = sys_release_lock,
+[SYS_cleanup_run_queue] = sys_cleanup_run_queue,
+
 /* A1 sys_trace */
 [SYS_trace]   sys_trace,
 };

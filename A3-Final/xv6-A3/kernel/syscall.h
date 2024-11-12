@@ -21,3 +21,7 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_trace  22
+#define SYS_acquire_lock 24
+#define SYS_release_lock 25
+#define SYS_cleanup_run_queue 26
+
