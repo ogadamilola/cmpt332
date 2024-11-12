@@ -8,6 +8,7 @@
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 #include "list.h"
+#include <stddef.h>
 LIST *runQueue;
 
 struct cpu cpus[NCPU];
@@ -299,6 +300,9 @@ userinit(void)
   p->cwd = namei("/");
 
   p->state = RUNNABLE;
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  add_to_run_queue(p);
+  printf("Shell process (sh) initialized and added to run queue with PID: %d\n", p->pid);
 
   release(&p->lock);
 }
@@ -372,6 +376,8 @@ fork(void)
 
   acquire(&np->lock);
   np->state = RUNNABLE;
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  add_to_run_queue(np);
   release(&np->lock);
 
   return pid;
@@ -501,55 +507,41 @@ scheduler(void)
   struct cpu *c = mycpu();
   c->proc = 0;
 
-  for(;;) {
-    /* Enable interrupts to avoid deadlock */
+  for (;;) {
     intr_on();
 
-    /* Check if there are any RUNNABLE processes in the runQueue */
     if (ListCount(runQueue) == 0) {
-      /* No RUNNABLE processes */
-      intr_on();
+      /* No RUNNABLE processes: Wait for an interrupt */
       asm volatile("wfi");
       continue;
     }
 
-    struct proc *best_proc = 0;
-    int max_priority = -1;
-
-    /* find the best process to run */
     struct proc *p = (struct proc *)ListFirst(runQueue);
     while (p) {
       acquire(&p->lock);
       if (p->state == RUNNABLE) {
-        int priority = calculate_priority(p);
-        if (priority > max_priority) {
-          if (best_proc)
-            release(&best_proc->lock);
-          best_proc = p;
-          max_priority = priority;
-        } else {
-          release(&p->lock);
-        }
-      } else {
+        /* Run the selected process */
+        p->state = RUNNING;
+        c->proc = p;
+        printf("Running process: %d\n", p->pid);
+
+        /* Perform a context switch to the chosen process */
+        swtch(&c->context, &p->context);
+
+        c->proc = 0;
         release(&p->lock);
+
+        /* Move to the next process in the runQueue */
+        p = (struct proc *)ListNext(runQueue);
+      } else {
+        /* If not RUNNABLE, move to the next process */
+        release(&p->lock);
+        p = (struct proc *)ListNext(runQueue);
       }
-      p = (struct proc *)ListNext(runQueue);
-    }
-
-    if (best_proc) {
-      /* Remove the selected process from the runQueue */
-      remove_from_run_queue();
-
-      /* Run the selected process */
-      best_proc->state = RUNNING;
-      c->proc = best_proc;
-      swtch(&c->context, &best_proc->context);
-
-      c->proc = 0;
-      release(&best_proc->lock);
     }
   }
 }
+
 
 
 /* Switch to scheduler.  Must hold only p->lock */
