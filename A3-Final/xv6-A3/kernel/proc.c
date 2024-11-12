@@ -302,7 +302,8 @@ userinit(void)
   p->state = RUNNABLE;
   /* CMPT 332 GROUP 70 Change, Fall 2024 */
   add_to_run_queue(p);
-  printf("Shell process (sh) initialized and added to run queue with PID: %d\n", p->pid);
+  /* printf("Shell process (sh) initialized and added to run queue with PID: 
+   * %d\n", p->pid); */
 
   release(&p->lock);
 }
@@ -523,7 +524,7 @@ scheduler(void)
         /* Run the selected process */
         p->state = RUNNING;
         c->proc = p;
-        printf("Running process: %d\n", p->pid);
+        /* printf("Running process: %d\n", p->pid); */
 
         /* Perform a context switch to the chosen process */
         swtch(&c->context, &p->context);
@@ -626,6 +627,8 @@ sleep(void *chan, struct spinlock *lk)
   /* Go to sleep. */
   p->chan = chan;
   p->state = SLEEPING;
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  /* ListRemove(runQueue); */
 
   sched();
 

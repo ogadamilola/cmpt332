@@ -1,4 +1,4 @@
-/* Dami Adetula ola746 11279065 
+/* Dami Adetula ola746 11279065
  * Zach Sousa zss473 11302839
  */
 
@@ -6,26 +6,47 @@
 #include "kernel/stat.h"
 #include "user/user.h"
 
+/* Random number generator from usertests.c */
+unsigned int next = 1;
+int rand(void) {
+  next = next * 1103515245 + 12345;
+  return (unsigned int)(next / 65536) % 32768;
+}
+
+void srand(unsigned int seed) {
+  next = seed;
+}
 
 int Square(int N) {
-  if (N == 0) { 
+  if (N == 0) {
     return 0;
   }
   return Square(N - 1) + N + N - 1;
 }
 
-void compute_and_sleep(int sleep_time, int num_squares) {
-  for (int i = 0; i < num_squares; i++) {
-    int result = Square(100);
-    printf("Process %d: Square(100) = %d\n", getpid(), result);
-  }
-  printf("Process %d will now sleep for %d seconds.\n", getpid(), sleep_time);
+void compute_and_sleep(int process_id, int max_sleep_time, int max_square_calls) {
+  /* Generate random sleep time and number of square calls */
+  int sleep_time = rand() % max_sleep_time + 1;
+  int num_squares = rand() % max_square_calls + 1;
+
   sleep(sleep_time * 100);
+
+  printf("Process %d: Sleeping for %d seconds.\n", process_id, sleep_time);
+
+  for (int i = 0; i < num_squares; i++) {
+    int result = Square(10);
+    printf("Process %d: Square(10) = %d\n", process_id, result);
+  }
+
+  printf("Process %d: Finished computation.\n", process_id);
 }
 
 int main(int argc, char *argv[]) {
-  int num_processes = 5;
-  int num_squares = 5;
+  int num_processes = 3;
+  int max_sleep_time = 3;
+  int max_square_calls = 3;
+
+  srand(12345);  /* Seed the random number generator */
 
   printf("Starting scheduler test...\n");
 
@@ -36,9 +57,7 @@ int main(int argc, char *argv[]) {
       exit(1);
     } else if (pid == 0) {
       /* Child process */
-      /* Sleep time increases with process number */
-      int sleep_time = i + 1;
-      compute_and_sleep(sleep_time, num_squares);
+      compute_and_sleep(getpid(), max_sleep_time, max_square_calls);
       exit(0);
     }
   }
