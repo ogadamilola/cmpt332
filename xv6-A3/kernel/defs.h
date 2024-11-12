@@ -63,6 +63,10 @@ void            ramdiskrw(struct buf*);
 void*           kalloc(void);
 void            kfree(void *);
 void            kinit(void);
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void            init_refcounts(void);
+void            inc_refcount(uint64);
+void            dec_refcount(uint64);
 
 /* log.c */
 void            initlog(int, struct superblock*);
