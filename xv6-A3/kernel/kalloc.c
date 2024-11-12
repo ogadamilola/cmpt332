@@ -9,10 +9,23 @@
 #include "riscv.h"
 #include "defs.h"
 
+
+
 void freerange(void *pa_start, void *pa_end);
 
 extern char end[]; /* first address after kernel. */
                    /* defined by kernel.ld. */
+
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+#define MAX_PAGES 4096
+
+struct {
+  struct spinlock lock;
+  int refcounts[MAX_PAGES];
+} pageref;
+
+
 
 struct run {
   struct run *next;
