@@ -9,10 +9,24 @@
 #include "riscv.h"
 #include "defs.h"
 
+
+
 void freerange(void *pa_start, void *pa_end);
+void init_refcounts(void);
 
 extern char end[]; /* first address after kernel. */
                    /* defined by kernel.ld. */
+
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+#define MAX_PAGES 5000
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+struct {
+  struct spinlock lock;
+  int refcounts[MAX_PAGES];
+} pageref;
+
+
 
 struct run {
   struct run *next;
@@ -28,7 +42,41 @@ kinit()
 {
   initlock(&kmem.lock, "kmem");
   freerange(end, (void*)PHYSTOP);
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  init_refcounts();
 }
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void init_refcounts(void) {
+  initlock(&pageref.lock, "pageref");
+  for (int i = 0; i < MAX_PAGES; i++) {
+    pageref.refcounts[i] = 0;
+  }
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+int padr_to_index(uint64 padr) {
+  return (padr / PGSIZE) % MAX_PAGES;
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void inc_refcount(uint64 pa) {
+  int index = padr_to_index(pa);
+  acquire(&pageref.lock);
+  pageref.refcounts[index]++;
+  release(&pageref.lock);
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void dec_refcount(uint64 pa) {
+  int index = padr_to_index(pa);
+  acquire(&pageref.lock);
+  if (--pageref.refcounts[index] == 0) {
+    kfree((void*)pa);
+  }
+  release(&pageref.lock);
+}
+
 
 void
 freerange(void *pa_start, void *pa_end)
