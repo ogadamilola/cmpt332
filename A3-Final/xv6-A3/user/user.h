@@ -22,7 +22,6 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
-int trace(int mask);
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 int acquire_lock();

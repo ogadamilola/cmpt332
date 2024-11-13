@@ -5,7 +5,6 @@
 #include "memlayout.h"
 #include "spinlock.h"
 #include "proc.h"
-#include "syscall.h"
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 #include "utils.h"
