@@ -104,4 +104,10 @@ struct proc {
   struct file *ofile[NOFILE];  /* Open files */
   struct inode *cwd;           /* Current directory */
   char name[16];               /* Process name (debugging) */
+
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  int cpu_share;               /* CPU share allocated to the process */
+  int cpu_time_used;           /* CPU time the process has used */
+  int priority;                /* Priority value for scheduling */
+  int quanta;                  /* Quanta of CPU time allocated */
 };

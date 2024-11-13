@@ -6,6 +6,11 @@
 #include "proc.h"
 #include "defs.h"
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+#include "list.h"
+#include <stddef.h>
+LIST *runQueue;
+
 struct cpu cpus[NCPU];
 
 struct proc proc[NPROC];
@@ -56,6 +61,62 @@ procinit(void)
       p->state = UNUSED;
       p->kstack = KSTACK((int) (p - proc));
   }
+
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  runQueue = ListCreate();
+  if (!runQueue) {
+    panic("Failed to create run queue");
+  }
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void
+add_to_run_queue(struct proc *p)
+{
+    if (runQueue == NULL) {
+        panic("Run queue is not initialized");
+  }
+
+  if (ListAppend(runQueue, p) == -1) {
+        panic("Failed to add process to run queue");
+  }
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+struct proc *
+remove_from_run_queue(void)
+{
+  struct proc *p = (struct proc *)ListRemove(runQueue);
+  return p;
+}
+
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+int
+calculate_priority(struct proc *p)
+{
+  /* Avoid division by zero */
+  if (p->cpu_share == 0) {
+    return -1;
+  }
+
+  /* Calculate a priority value that gives higher priority to a process
+  that has used less of their fair share of CPU */
+  int priority = (p->cpu_share * 100) / (p->cpu_time_used + 1);
+
+  return priority;
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void cleanup_run_queue() {
+    if (runQueue) {
+        ListFree(runQueue, NULL);  
+    } 
+
+    runQueue = ListCreate();
+    if (!runQueue) {
+        panic("Failed to reinitialize run queue");
+    }
 }
 
 /* Must be called with interrupts disabled, */
@@ -124,6 +185,10 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  p->cpu_share = 1;
+  p->cpu_time_used = 0;
 
   /* Allocate a trapframe page. */
   if((p->trapframe = (struct trapframe *)kalloc()) == 0){
@@ -250,6 +315,10 @@ userinit(void)
   p->cwd = namei("/");
 
   p->state = RUNNABLE;
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  add_to_run_queue(p);
+  /* printf("Shell process (sh) initialized and added to run queue with PID: 
+   * %d\n", p->pid); */
 
   release(&p->lock);
 }
@@ -320,6 +389,8 @@ fork(void)
 
   acquire(&np->lock);
   np->state = RUNNABLE;
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  add_to_run_queue(np);
   release(&np->lock);
 
   return pid;
@@ -441,44 +512,50 @@ wait(uint64 addr)
 /*  - swtch to start running that process. */
 /*  - eventually that process transfers control */
 /*    via swtch back to the scheduler. */
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
 void
 scheduler(void)
 {
-  struct proc *p;
   struct cpu *c = mycpu();
-
   c->proc = 0;
-  for(;;){
-    /* The most recent process to run may have had interrupts */
-    /* turned off; enable them to avoid a deadlock if all */
-    /* processes are waiting. */
+
+  for (;;) {
     intr_on();
 
-    int found = 0;
-    for(p = proc; p < &proc[NPROC]; p++) {
+    if (ListCount(runQueue) == 0) {
+      /* No RUNNABLE processes: Wait for an interrupt */
+      asm volatile("wfi");
+      continue;
+    }
+
+    struct proc *p = (struct proc *)ListFirst(runQueue);
+    while (p) {
       acquire(&p->lock);
-      if(p->state == RUNNABLE) {
-        /* Switch to chosen process.  It is the process's job */
-        /* to release its lock and then reacquire it */
-        /* before jumping back to us. */
+      if (p->state == RUNNABLE) {
+        /* Run the selected process */
         p->state = RUNNING;
         c->proc = p;
+        /* printf("Running process: %d\n", p->pid); */
+
+        /* Perform a context switch to the chosen process */
         swtch(&c->context, &p->context);
 
-        /* Process is done running for now. */
-        /* It should have changed its p->state before coming back. */
         c->proc = 0;
-        found = 1;
+        release(&p->lock);
+
+        /* Move to the next process in the runQueue */
+        p = (struct proc *)ListNext(runQueue);
+      } else {
+        /* If not RUNNABLE, move to the next process */
+        release(&p->lock);
+        p = (struct proc *)ListNext(runQueue);
       }
-      release(&p->lock);
-    }
-    if(found == 0) {
-      /* nothing to run; stop running on this core until an interrupt. */
-      intr_on();
-      asm volatile("wfi");
     }
   }
 }
+
+
 
 /* Switch to scheduler.  Must hold only p->lock */
 /* and have changed proc->state. Saves and restores */
@@ -562,6 +639,8 @@ sleep(void *chan, struct spinlock *lk)
   /* Go to sleep. */
   p->chan = chan;
   p->state = SLEEPING;
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  /* ListRemove(runQueue); */
 
   sched();
 
@@ -585,6 +664,9 @@ wakeup(void *chan)
       acquire(&p->lock);
       if(p->state == SLEEPING && p->chan == chan) {
         p->state = RUNNABLE;
+	/* CMPT 332 GROUP 70 Change, Fall 2024 */
+	add_to_run_queue(p);
+	/*ListAppend(runQueue, p); */
       }
       release(&p->lock);
     }

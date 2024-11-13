@@ -101,8 +101,19 @@ extern uint64 sys_unlink(void);
 extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
+
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 extern uint64 sys_getNumFreePages(void);
+
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+extern uint64 sys_acquire_lock(void);
+extern uint64 sys_release_lock(void);
+extern uint64 sys_cleanup_run_queue(void);
+
+/* A1-Trace */
+extern uint64 sys_trace(void);
+
 
 /* An array mapping syscall numbers from syscall.h */
 /* to the function that handles the system call. */
@@ -130,6 +141,15 @@ static uint64 (*syscalls[])(void) = {
 [SYS_close]   sys_close,
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 [SYS_getNumFreePages]   sys_getNumFreePages,
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+[SYS_acquire_lock] = sys_acquire_lock,
+[SYS_release_lock] = sys_release_lock,
+[SYS_cleanup_run_queue] = sys_cleanup_run_queue,
+
+/* A1 sys_trace */
+[SYS_trace]   sys_trace,
+
 };
 
 void

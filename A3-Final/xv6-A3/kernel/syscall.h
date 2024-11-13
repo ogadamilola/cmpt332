@@ -20,5 +20,12 @@
 #define SYS_link   19
 #define SYS_mkdir  20
 #define SYS_close  21
+#define SYS_trace  22
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 #define SYS_getNumFreePages  23
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+#define SYS_acquire_lock 24
+#define SYS_release_lock 25
+#define SYS_cleanup_run_queue 26
+
+

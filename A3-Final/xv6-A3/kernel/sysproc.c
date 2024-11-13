@@ -6,6 +6,9 @@
 #include "spinlock.h"
 #include "proc.h"
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+#include "utils.h"
+
 uint64
 sys_exit(void)
 {
@@ -90,4 +93,31 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+uint64 sys_trace(void){
+    int mask;
+    if(argint(0, &mask) < 0){
+    	return -1;
+    }
+    myproc()->trace_mask = mask;
+    return 0;
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+uint64 sys_acquire_lock(void) {
+    acquire_lock();
+    return 0;
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+uint64 sys_release_lock(void) {
+    release_lock();
+    return 0;
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+uint64 sys_cleanup_run_queue(void) {
+    cleanup_run_queue();
+    return 0;
 }

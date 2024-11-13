@@ -23,6 +23,11 @@ char* sbrk(int);
 int sleep(int);
 int uptime(void);
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+int acquire_lock();
+int release_lock();
+int cleanup_run_queue();
+
 /* ulib.c */
 int stat(const char*, struct stat*);
 char* strcpy(char*, const char*);
