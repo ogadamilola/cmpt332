@@ -315,22 +315,30 @@ uvmcopy(pagetable_t old, pagetable_t new, uint64 sz)
   pte_t *pte;
   uint64 pa, i;
   uint flags;
-  char *mem;
 
   for(i = 0; i < sz; i += PGSIZE){
     if((pte = walk(old, i, 0)) == 0)
       panic("uvmcopy: pte should exist");
     if((*pte & PTE_V) == 0)
       panic("uvmcopy: page not present");
+
+    /* CMPT 332 GROUP 70 Change, Fall 2024 */
     pa = PTE2PA(*pte);
     flags = PTE_FLAGS(*pte);
-    if((mem = kalloc()) == 0)
-      goto err;
-    memmove(mem, (char*)pa, PGSIZE);
-    if(mappages(new, i, PGSIZE, (uint64)mem, flags) != 0){
-      kfree(mem);
+
+    /* Remove write permission for CoW */
+    flags &= ~PTE_W;
+
+    /* Map the same physical page in the child's page table */
+    if(mappages(new, i, PGSIZE, pa, flags) != 0) {
       goto err;
     }
+
+    /* Increment the ref count for the shared page */
+    increment_page_ref_count((void*)pa);
+
+    /* mark the parent's page as read-only*/
+    *pte &= ~PTE_W;
   }
   return 0;
 
