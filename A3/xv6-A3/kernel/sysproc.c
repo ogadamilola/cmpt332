@@ -122,3 +122,10 @@ uint64 sys_cleanup_run_queue(void) {
     cleanup_run_queue();
     return 0;
 }
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+uint64
+sys_getNumFreePages(void)
+{
+    return getNumFreePages();
+}
