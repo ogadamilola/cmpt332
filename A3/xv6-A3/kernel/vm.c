@@ -17,9 +17,6 @@ extern char trampoline[]; /* trampoline.S */
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 extern void increment_page_ref_count(void *pa); /* kalloc.c */
-extern void decrement_page_ref_count(void *pa); /* kalloc.c */
-extern int get_page_ref_count(void *pa); /* kalloc.c */
-
 
 /* Make a direct-map page table for the kernel. */
 pagetable_t

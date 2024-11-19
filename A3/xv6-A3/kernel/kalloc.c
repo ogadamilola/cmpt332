@@ -11,7 +11,6 @@
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 #define MAX_PAGES ((PHYSTOP - KERNBASE) / PGSIZE)
-struct spinlock ref_lock;
 int page_ref_count[MAX_PAGES];
 
 void freerange(void *pa_start, void *pa_end);
@@ -33,7 +32,6 @@ void
 kinit()
 {
   initlock(&kmem.lock, "kmem");
-  initlock(&ref_lock, "ref_lock");
   kmem.freelist = 0;
   kmem.numFreePages = 0;
   freerange(end, (void*)PHYSTOP);
@@ -55,15 +53,18 @@ freerange(void *pa_start, void *pa_end)
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 void increment_page_ref_count(void *pa) {
-  acquire(&ref_lock);
+  acquire(&kmem.lock);
+  printf("acquired kmem.lock by hart %d\n", cpuid());
   int index = ((uint64)pa - KERNBASE) / PGSIZE;
   page_ref_count[index]++;
-  release(&ref_lock);
+  release(&kmem.lock);
+  printf("released kmem.lock by hart %d\n", cpuid());
 }
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 void decrement_page_ref_count(void *pa) {
-  acquire(&ref_lock);
+  acquire(&kmem.lock);
+  printf("acquired kmem.lock by hart %d\n", cpuid());
   int index = ((uint64)pa - KERNBASE) / PGSIZE;
 
   if (page_ref_count[index] > 0) {
@@ -72,7 +73,8 @@ void decrement_page_ref_count(void *pa) {
       kfree(pa);
     }
   }
-  release(&ref_lock);
+  release(&kmem.lock);
+  printf("released kmem.lock by hart %d\n", cpuid());
 }
 
 int get_page_ref_count(void *pa) {
@@ -85,29 +87,28 @@ int get_page_ref_count(void *pa) {
 /* call to kalloc().  (The exception is when */
 /* initializing the allocator; see kinit above.) */
 void
-kfree(void *pa)
-{
-  struct run *r;
-
+kfree(void *pa) {
   if(((uint64)pa % PGSIZE) != 0 || (char*)pa < end || (uint64)pa >= PHYSTOP)
     panic("kfree");
 
   /* CMPT 332 GROUP 70 Change, Fall 2024 */
-  decrement_page_ref_count(pa);
-  if (get_page_ref_count(pa) > 0) {
-    /* do not free the page if ref count is still > 0 */
-    return;
+  acquire(&kmem.lock);
+  int index = ((uint64)pa - KERNBASE) / PGSIZE;
+
+  /* Only free if reference count is zero */
+  if (page_ref_count[index] > 0) {
+    page_ref_count[index]--;
   }
 
-  /* Fill with junk to catch dangling refs. */
-  memset(pa, 1, PGSIZE);
+  /* else will free the page */
+  if (page_ref_count[index] == 0) {
+    memset(pa, 1, PGSIZE);
+    struct run *r = (struct run*)pa;
+    r->next = kmem.freelist;
+    kmem.freelist = r;
+    kmem.numFreePages++;
+  }
 
-  r = (struct run*)pa;
-
-  acquire(&kmem.lock);
-  r->next = kmem.freelist;
-  kmem.freelist = r;
-  kmem.numFreePages++;
   release(&kmem.lock);
 }
 
@@ -120,18 +121,22 @@ kalloc(void)
   struct run *r;
 
   acquire(&kmem.lock);
+  printf("acquired kmem.lock by hart %d\n", cpuid());
   r = kmem.freelist;
   if(r)
     kmem.freelist = r->next;
   release(&kmem.lock);
+  printf("released kmem.lock by hart %d\n", cpuid());
 
   if(r) {
     memset((char*)r, 5, PGSIZE); /* fill with junk */
     /* CMPT 332 GROUP 70 Change, Fall 2024 */
     increment_page_ref_count((void*)r);
     acquire(&kmem.lock);
+    printf("acquired kmem.lock by hart %d\n", cpuid());
     kmem.numFreePages--;
     release(&kmem.lock);
+    printf("released kmem.lock by hart %d\n", cpuid());
   }
   return (void*)r;
 }
@@ -141,8 +146,10 @@ uint64
 getNumFreePages(void)
 {
   acquire(&kmem.lock);
+  printf("acquired kmem.lock by hart %d\n", cpuid());
   uint64 free_pages = kmem.numFreePages;
   release(&kmem.lock);
+  printf("released kmem.lock by hart %d\n", cpuid());
   return free_pages;
 }
 
