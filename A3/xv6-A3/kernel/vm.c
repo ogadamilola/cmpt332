@@ -15,6 +15,11 @@ extern char etext[];  /* kernel.ld sets this to end of kernel code. */
 
 extern char trampoline[]; /* trampoline.S */
 
+extern void increment_page_ref_count(void *pa); /* kalloc.c */
+extern void decrement_page_ref_count(void *pa); /* kalloc.c */
+extern int get_page_ref_count(void *pa); /* kalloc.c */
+
+
 /* Make a direct-map page table for the kernel. */
 pagetable_t
 kvmmake(void)
