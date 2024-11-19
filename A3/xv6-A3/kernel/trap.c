@@ -29,6 +29,13 @@ trapinithart(void)
   w_stvec((uint64)kernelvec);
 }
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void
+pagefaulttrap(void)
+{
+  printf("Page fault\n");
+}
+
 /* */
 /* handle an interrupt, exception, or system call from user space. */
 /* called from trampoline.S */
@@ -67,6 +74,9 @@ usertrap(void)
     syscall();
   } else if((which_dev = devintr()) != 0){
     /* ok */
+  } else if ((r_scause() & 0xF) == 13 || (r_scause() & 0xF) == 15){
+    pagefaulttrap();
+    return;
   } else {
     printf("usertrap(): unexpected scause 0x%lx pid=%d\n", r_scause(), p->pid);
     printf("            sepc=0x%lx stval=0x%lx\n", r_sepc(), r_stval());
