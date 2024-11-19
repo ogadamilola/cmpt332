@@ -106,7 +106,7 @@ extern uint64 sys_close(void);
 extern uint64 sys_acquire_lock(void);
 extern uint64 sys_release_lock(void);
 extern uint64 sys_cleanup_run_queue(void);
-
+extern uint64 sys_getNumFreePages(void);
 /* A1-Trace */
 extern uint64 sys_trace(void);
 
@@ -139,6 +139,7 @@ static uint64 (*syscalls[])(void) = {
 [SYS_acquire_lock] = sys_acquire_lock,
 [SYS_release_lock] = sys_release_lock,
 [SYS_cleanup_run_queue] = sys_cleanup_run_queue,
+[SYS_getNumFreePages] = sys_getNumFreePages,
 
 /* A1 sys_trace */
 [SYS_trace]   sys_trace,
