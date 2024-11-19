@@ -26,21 +26,23 @@ struct run {
 struct {
   struct spinlock lock;
   struct run *freelist;
+  uint64 numFreePages;
 } kmem;
 
 void
 kinit()
 {
   initlock(&kmem.lock, "kmem");
-  /* CMPT 332 GROUP 70 Change, Fall 2024 */
   initlock(&ref_lock, "ref_lock");
   kmem.freelist = 0;
+  kmem.numFreePages = 0;
   freerange(end, (void*)PHYSTOP);
 
   for (int i = 0; i < MAX_PAGES; i++) {
-        page_ref_count[i] = 0;
-    }
+    page_ref_count[i] = 0;
+  }
 }
+
 
 void
 freerange(void *pa_start, void *pa_end)
@@ -49,6 +51,33 @@ freerange(void *pa_start, void *pa_end)
   p = (char*)PGROUNDUP((uint64)pa_start);
   for(; p + PGSIZE <= (char*)pa_end; p += PGSIZE)
     kfree(p);
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void increment_page_ref_count(void *pa) {
+  acquire(&ref_lock);
+  int index = ((uint64)pa - KERNBASE) / PGSIZE;
+  page_ref_count[index]++;
+  release(&ref_lock);
+}
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+void decrement_page_ref_count(void *pa) {
+  acquire(&ref_lock);
+  int index = ((uint64)pa - KERNBASE) / PGSIZE;
+
+  if (page_ref_count[index] > 0) {
+    page_ref_count[index]--;
+    if (page_ref_count[index] == 0) {
+      kfree(pa);
+    }
+  }
+  release(&ref_lock);
+}
+
+int get_page_ref_count(void *pa) {
+  int index = ((uint64)pa - KERNBASE) / PGSIZE;
+  return page_ref_count[index];
 }
 
 /* Free the page of physical memory pointed at by pa, */
@@ -78,6 +107,7 @@ kfree(void *pa)
   acquire(&kmem.lock);
   r->next = kmem.freelist;
   kmem.freelist = r;
+  kmem.numFreePages++;
   release(&kmem.lock);
 }
 
@@ -99,6 +129,9 @@ kalloc(void)
     memset((char*)r, 5, PGSIZE); /* fill with junk */
     /* CMPT 332 GROUP 70 Change, Fall 2024 */
     increment_page_ref_count((void*)r);
+    acquire(&kmem.lock);
+    kmem.numFreePages--;
+    release(&kmem.lock);
   }
   return (void*)r;
 }
@@ -107,31 +140,11 @@ kalloc(void)
 uint64
 getNumFreePages(void)
 {
-    acquire(&kmem.lock); 
-    uint64 free_pages = kmem.numFreePages;
-    release(&kmem.lock); 
-    return free_pages;
+  acquire(&kmem.lock);
+  uint64 free_pages = kmem.numFreePages;
+  release(&kmem.lock);
+  return free_pages;
 }
 
-/* CMPT 332 GROUP 70 Change, Fall 2024 */
-void increment_page_ref_count(void *pa) {
-    acquire(&ref_lock);
-    int index = ((uint64)pa - KERNBASE) / PGSIZE;
-    page_ref_count[index]++;
-    release(&ref_lock);
-}
 
-/* CMPT 332 GROUP 70 Change, Fall 2024 */
-void decrement_page_ref_count(void *pa) {
-    acquire(&ref_lock);
-    int index = ((uint64)pa - KERNBASE) / PGSIZE;
-
-    if (page_ref_count[index] > 0) {
-        page_ref_count[index]--;
-        if (page_ref_count[index] == 0) {
-            kfree(pa);
-        }
-    }
-    release(&ref_lock);
-}
 
