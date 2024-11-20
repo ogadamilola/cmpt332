@@ -37,12 +37,14 @@ value of getNumFreePages.
 
 A kernel data structure was added that keeps track of the reference count of
 each page in kalloc.c.  Alongside this functions to increment and decrement
-this count were added also in kalloc.c.  Also kfree was mod
+this count were added also in kalloc.c.  Also kfree, kinit and kalloc were
+modified to work with the CoW implementation.
 
 The uvmcopy function in vm.c was modified so when a child was created from
 fork they both point to the same physical address for their page tables.
 It also increments the reference count to keep track of how many processes
-share the page.
+share the page.  Also a new page bit flag was created in riscv to show a page
+was CoW.
 
 A trap handler was also added to trap.c to handle when a process attempts to
 write to a page that is marked only.  The trap handler will error out when the
