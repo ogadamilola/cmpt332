@@ -77,6 +77,8 @@ void decrement_page_ref_count(void *pa) {
 }
 
 int get_page_ref_count(void *pa) {
+  if((uint64)pa < KERNBASE || (uint64)pa >= PHYSTOP)
+    panic("get_page_ref_count: invalid address");
   int index = ((uint64)pa - KERNBASE) / PGSIZE;
   return kern.page_ref_count[index];
 }
