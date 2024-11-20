@@ -4,10 +4,8 @@
 Design Document for Part B: Implement Copy-on-Write Fork with xv6
 
 In Part B of our assignment, we aimed to implement a copy on write fork in
-the xv6 operating system. This scheduler divides CPU time fairly among
-processes, based on predefined CPU shares. We also addressed significant
-synchronization issues that arose during the implementation, particularly
-related to managing the run queue safely.
+the xv6 operating system. This allows for a parent and a child to both share
+the same page table physical address.
 
 Files Modified:
 kalloc.c
