@@ -1,0 +1,340 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+commit 2d048ebd68cd94f838aab90c84c86432f279bb67
+Merge: 5674403 4d238dd
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 19 23:43:52 2024 -0600
+
+    Merge branch 'main' of https://git.cs.usask.ca/cmpt332-fall2024/cmpt332-2024-group70
+    Merged branch 'main' from upstream repository to sync changes.
+
+commit 5674403a7f384fc4d9994e5fe3085e1ea4e6665b
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 19 23:39:22 2024 -0600
+
+    tarred up
+
+commit 4d238dd9b78eaa45dc919c2eb0b73f25c7a86244
+Merge: 07b86bd cf22c92
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 23:33:36 2024 -0600
+
+    Merge remote-tracking branch 'origin/main'
+
+commit 07b86bdfa1d71d3ddb7b4c49f8ac876850c9246d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 23:33:01 2024 -0600
+
+    Touch up design doc
+
+commit cf22c925481e72e371021a6a2ce155b601e78e6e
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Tue Nov 19 23:26:46 2024 -0600
+
+    Add xv6-a3 to root
+
+commit f4ab1892325c4b5f8dac0085b5fe675fe6df0893
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 23:19:18 2024 -0600
+
+    Finished Part B design
+
+commit c3b3b1f185b985ad8408f628bad3120b88ed51df
+Merge: 18f251c 70e2e6b
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Tue Nov 19 23:14:45 2024 -0600
+
+    Merge branch 'A3-Zach' into 'main'
+    
+    A3 zach
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!21
+
+commit 70e2e6b1a6ae2d7188dc1089f7121648531830a5
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 23:10:34 2024 -0600
+
+    Moved design to proper dir
+
+commit 2b038634a4573b5bc93234295d304ed825cff32d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 23:10:08 2024 -0600
+
+    Added design and output
+
+commit 18f251cc5d5ccd5b889362b65266fc0a87e19394
+Merge: b1dfe40 d35205a
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Tue Nov 19 23:03:12 2024 -0600
+
+    Merge branch 'A3-Dami2' into 'main'
+    
+    A3 dami2
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!20
+
+commit d35205a3bb11e739cf4a465609b7a54f59876347
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 19 21:58:21 2024 -0600
+
+    Added PartA design doc/results, small changes to args in schedtest
+
+commit c36267d62278ef4630a29abadcbb8c7e0168a188
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 21:38:46 2024 -0600
+
+    Fixed acquire error on test 3
+
+commit 0c01459fe1a5f1919991f4369a77a9185d200932
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 18:06:53 2024 -0600
+
+    Cowtest runs now but has a panic acquire
+
+commit b4571cd7c60798bfce06497538b27593b8301368
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 15:44:04 2024 -0600
+
+    Removed debugging statements
+
+commit 245e9d6bfd40c182f6e08b5bfc5e1394af9de5a8
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 15:42:01 2024 -0600
+
+    Added cowtest.c
+
+commit e2d46d83cbaa93b93ebabdad96a29f5cdec9107f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 14:33:55 2024 -0600
+
+    Started on page fault trap
+
+commit a1befd9049ba71bf8d87212a88e659df171c40ab
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 14:24:13 2024 -0600
+
+    Fixed struct def
+
+commit 2a7c0e2cacb107c6edda88af4b266a095d53d338
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 14:17:26 2024 -0600
+
+    Fixed deadlocking issue
+
+commit 3ea0a9b003c72592dc351c0f00dbe8d6f3724810
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 13:48:12 2024 -0600
+
+    Updates changes from previous corrupted branch
+
+commit e5a6e3be521eb7e504d1828a101a4a149481a2c5
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 12:39:41 2024 -0600
+
+    Fixed definitions in vm.c
+
+commit fb28ef75db450a649751206b0db3af60e2e08646
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 19 12:37:18 2024 -0600
+
+    Reference fixes in kalloc.c
+
+commit b1dfe4015b046ab83ff3d35d8313277732d2b22e
+Author: Dami <ola746@usask.ca>
+Date:   Sun Nov 17 21:09:15 2024 -0600
+
+    A3 Part B: Completed bullet 3, changes to uvmcopy complete
+
+commit e3ec7794ffa207bc68b64e35c17e09d9c97bacce
+Author: Dami <ola746@usask.ca>
+Date:   Sun Nov 17 20:45:34 2024 -0600
+
+    Part B: syscall, kernel data struct added
+
+commit afb089df8dc49097c3fbf296610a14dd5bfbc9ec
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Sat Nov 16 14:47:16 2024 -0600
+
+    This should fix all the issues, A3 part A done moving onto part B
+
+commit 8e00300b79403a51e7845a2811bdd4c7db7c87e0
+Merge: 3878bab 0d0cb1d
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Sat Nov 16 14:44:25 2024 -0600
+
+    Merge branch 'A3-Dami' into 'main'
+    
+    A3 dami
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!19
+
+commit 0d0cb1d6056aeb80de60f9224e3a4bec16bd77bd
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Sat Nov 16 14:43:45 2024 -0600
+
+    This is the xv6 directory we need to merge to main, the other one is messed up
+
+commit 3878babc49438b271f9bfa7db891e9847dd61a69
+Author: Dami <ola746@usask.ca>
+Date:   Sat Nov 16 14:35:41 2024 -0600
+
+    Revert "forgot to add a change indicator"
+    
+    This reverts commit d9280da4a8d53efb54def289426fa4611b7ff721.
+
+commit 4bc25a7898c764e7b680be80882a649b7e1aa7e2
+Merge: 1f35806 2f30b3b
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Tue Nov 12 18:32:23 2024 -0600
+
+    Merge branch 'A3-Zach' into 'main'
+    
+    A3 zach
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!18
+
+commit 2f30b3bcb6eed43f8148d774e4662d9e6b83a8fe
+Merge: 89b6b2c 1f35806
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Tue Nov 12 18:14:39 2024 -0600
+
+    Merge branch 'main' into 'A3-Zach'
+    
+    # Conflicts:
+    #   A3-Final/xv6-A3/Makefile
+    #   A3-Final/xv6-A3/kernel/syscall.c
+    #   A3-Final/xv6-A3/kernel/syscall.h
+    #   A3-Final/xv6-A3/kernel/sysproc.c
+    #   A3-Final/xv6-A3/user/usys.pl
+
+commit 1f35806e981a1de16c167551dc5d437d71898d22
+Merge: 9c11456 d9280da
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Tue Nov 12 18:02:02 2024 -0600
+
+    Merge branch 'A3-Dami' into 'main'
+    
+    A3 dami
+    
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!16
+
+commit d9280da4a8d53efb54def289426fa4611b7ff721
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 12 18:00:29 2024 -0600
+
+    forgot to add a change indicator
+
+commit 89b6b2c6501c7b3a02998e6895fba4b369bff209
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 12 17:58:11 2024 -0600
+
+    Changed numFreePages syscall to 23
+
+commit 3527c66e18bb81e6d64de5a1dc4867e7f76ce778
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 12 17:56:54 2024 -0600
+
+    Moved xv6 into A3-Final
+
+commit 2a1cd4a1d10076853e26f13c5896ffcaf94aa4a2
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 12 16:25:59 2024 -0600
+
+    Added syscalls for simple sync and fixed concur issues with schedtest
+
+commit 9924dab3ce110c624b76c839d4191aba5c8803b7
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 12 00:37:02 2024 -0600
+
+    Modified uvmcopy function
+
+commit b32548ecee4b5e5be607c1d27ee7fc51b5ea499c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Nov 12 00:26:40 2024 -0600
+
+    Moved cowtest.c and added func defs in des.h
+
+commit de79b5d37ef333acb9dbd1318d1045252b69c1bf
+Author: Dami <ola746@usask.ca>
+Date:   Mon Nov 11 22:24:01 2024 -0600
+
+    Changed test program to follow spec better, all good just having concurrency issues in printf now
+
+commit 63c461721d97e18d043f6ec4b36cc070f9e2ea13
+Author: Dami <ola746@usask.ca>
+Date:   Mon Nov 11 21:12:07 2024 -0600
+
+    Modified scheduler logic, no longer hangs
+
+commit 6d1b9ce2f1b34bc6464f088146af7a201e0cb503
+Author: Dami <ola746@usask.ca>
+Date:   Mon Nov 11 19:28:56 2024 -0600
+
+    added test but make qemu is hanging for some reason
+
+commit e389af9c6c062c9a3e028be0ecdd31894f8ee237
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 11 19:02:54 2024 -0600
+
+    Added functions for pageref dec and inc
+
+commit 5f47e357ebf1f0699e7b6579b0fb266e43597698
+Author: Dami <ola746@usask.ca>
+Date:   Mon Nov 11 18:40:19 2024 -0600
+
+    Implementations to priority made to scheduler, creating test program now
+
+commit d08598bc2670cad904e84686bb60a0afa62d0409
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 11 18:16:38 2024 -0600
+
+    Added pageref struct for reference counts
+
+commit f3e351c8eb097bab4a40a771e6c84dd5afd6ac84
+Author: Dami <ola746@usask.ca>
+Date:   Mon Nov 11 18:14:11 2024 -0600
+
+    added funcs to add/remove from queue and calc priority
+
+commit ae529051b53a177072d2612adb00f244c91bd25a
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 11 17:53:53 2024 -0600
+
+    Added cowtest.c
+
+commit 00bf32f155615e5f6fa64a8bd079332f89a792e1
+Author: Dami <ola746@usask.ca>
+Date:   Mon Nov 11 17:44:32 2024 -0600
+
+    Added necessary fields to proc.h
+
+commit 387da2a2a206f0fe03bc6896e89023edfbaba84f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 11 17:29:16 2024 -0600
+
+    Added getNumFreePages to syscall.c
+
+commit a6aab480da1c145a2101f8b1634e30c9ccf63abc
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 11 17:25:43 2024 -0600
+
+    Added getNumFreePages to syscall.h
+
+commit 5ebe7630d5d9ed61d8be070f7ca2d852133fd427
+Merge: c8f2ce5 f55909c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Mon Nov 11 17:16:54 2024 -0600
+
+    Merge remote-tracking branch 'origin/A3-Zach' into A3-Zach
+
+commit f55909c13f7213063a615d639b6a9c7e85a2590a
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Mon Nov 11 16:54:01 2024 -0600
+
+    initial commit for A3
+
+commit c8f2ce53bad44f9886b5676ff0a4cb8f312b0cb9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 8 19:11:40 2024 -0600
+
