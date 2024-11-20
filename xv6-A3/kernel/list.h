@@ -5,7 +5,7 @@
 #define LIST_H
 
 #define MAX_LIST 10
-#define MAX_NODE 50
+#define MAX_NODE 1500
 
 typedef struct NODE {
     void *item;
