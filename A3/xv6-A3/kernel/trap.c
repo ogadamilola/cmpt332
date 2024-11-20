@@ -16,6 +16,10 @@ void kernelvec();
 
 extern int devintr();
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+extern void decrement_page_ref_count(void *pa); /* kalloc.c */
+extern int get_page_ref_count(void *pa); /* kalloc.c */
+
 void
 trapinit(void)
 {
@@ -28,6 +32,44 @@ trapinithart(void)
 {
   w_stvec((uint64)kernelvec);
 }
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+int pagefaulttrap(struct proc *p, uint64 va) {
+  pte_t *pte;
+  uint64 pa;
+  char *mem;
+
+  if(va >= p->sz)
+    return -1;
+
+  pte = walk(p->pagetable, va, 0);
+  if(pte == 0 || !(*pte & PTE_V))
+    return -1;
+
+  if(!(*pte & PTE_COW))
+    return -1;
+
+  pa = PTE2PA(*pte);
+
+  if(get_page_ref_count((void*)pa) > 1) {
+    if((mem = kalloc()) == 0)
+      return -1;
+
+    memmove(mem, (void*)pa, PGSIZE);
+
+    uint flags = (PTE_FLAGS(*pte) | PTE_W) & ~PTE_COW;
+    *pte = PA2PTE((uint64)mem) | flags;
+
+    decrement_page_ref_count((void*)pa);
+  } else {
+    *pte |= PTE_W;
+    *pte &= ~PTE_COW;
+  }
+
+  sfence_vma();
+  return 0;
+}
+
 
 /* */
 /* handle an interrupt, exception, or system call from user space. */
@@ -67,6 +109,13 @@ usertrap(void)
     syscall();
   } else if((which_dev = devintr()) != 0){
     /* ok */
+
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  } else if (r_scause() == 13 || r_scause() == 15){
+    uint64 va = r_stval();
+    if(pagefaulttrap(p, va) < 0) {
+      p->killed = 1;
+    }
   } else {
     printf("usertrap(): unexpected scause 0x%lx pid=%d\n", r_scause(), p->pid);
     printf("            sepc=0x%lx stval=0x%lx\n", r_sepc(), r_stval());

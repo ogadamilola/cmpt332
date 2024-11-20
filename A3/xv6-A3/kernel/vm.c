@@ -15,6 +15,9 @@ extern char etext[];  /* kernel.ld sets this to end of kernel code. */
 
 extern char trampoline[]; /* trampoline.S */
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+extern void increment_page_ref_count(void *pa); /* kalloc.c */
+
 /* Make a direct-map page table for the kernel. */
 pagetable_t
 kvmmake(void)
@@ -316,36 +319,31 @@ uvmcopy(pagetable_t old, pagetable_t new, uint64 sz)
   uint64 pa, i;
   uint flags;
 
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+
   for(i = 0; i < sz; i += PGSIZE){
     if((pte = walk(old, i, 0)) == 0)
       panic("uvmcopy: pte should exist");
     if((*pte & PTE_V) == 0)
       panic("uvmcopy: page not present");
 
-    /* CMPT 332 GROUP 70 Change, Fall 2024 */
     pa = PTE2PA(*pte);
     flags = PTE_FLAGS(*pte);
 
-    /* Remove write permission for CoW */
-    flags &= ~PTE_W;
+    flags = (flags & ~PTE_W) | PTE_COW;
 
-    /* Map the same physical page in the child's page table */
-    if(mappages(new, i, PGSIZE, pa, flags) != 0) {
+    if(mappages(new, i, PGSIZE, pa, flags) != 0)
       goto err;
-    }
 
-    /* Increment the ref count for the shared page */
     increment_page_ref_count((void*)pa);
-
-    /* mark the parent's page as read-only*/
-    *pte &= ~PTE_W;
   }
   return 0;
 
- err:
-  uvmunmap(new, 0, i / PGSIZE, 1);
+  err:
+   uvmunmap(new, 0, i / PGSIZE, 1);
   return -1;
 }
+
 
 /* mark a PTE invalid for user access. */
 /* used by exec for the user stack guard page. */

@@ -15,6 +15,7 @@ void cleanup_run_queue();
 void acquire_lock();
 void release_lock();
 void reset_lock();
+void get_num_free_pages();
 
 
 #endif 

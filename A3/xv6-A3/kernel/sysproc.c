@@ -9,6 +9,7 @@
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
 #include "utils.h"
+extern uint64 getNumFreePages(void);
 
 uint64
 sys_exit(void)
@@ -124,8 +125,7 @@ uint64 sys_cleanup_run_queue(void) {
 }
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
-uint64
-sys_getNumFreePages(void)
+uint64 sys_getNumFreePages(void)
 {
-    return getNumFreePages();
+  return getNumFreePages();
 }
