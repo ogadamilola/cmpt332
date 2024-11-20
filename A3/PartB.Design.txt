@@ -1,0 +1,51 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Design Document for Part B: Implement Copy-on-Write Fork with xv6
+
+In Part B of our assignment, we aimed to implement a copy on write fork in
+the xv6 operating system. This scheduler divides CPU time fairly among
+processes, based on predefined CPU shares. We also addressed significant
+synchronization issues that arose during the implementation, particularly
+related to managing the run queue safely.
+
+Files Modified:
+kalloc.c
+sysproc.c
+vm.c
+trap.c
+riscv.h
+syscall.c
+syscall.h
+
+***** Implementation *****
+
+The copy on write fork was implemented in xv6 along with a
+getNumFreePages() system call for tracking free memory pages and debugging
+CoW. This involves managing reference counts for physical memory pages,
+modifying uvmcopy for CoW, and handling page faults due to write attempts
+on read-only pages.
+
+*** Key Changes ***
+
+A new system call was added (getNumFreePages) which retrieves the total
+number of free pages in the system.  Which can aid in debugging as pages
+are consumed.  Changes had to be made in sysproc.h to create the function
+that handles the syscall.  Also changes had to be made in syscall.c to map
+the syscall to its appropriate index.  As well as syscall.h to add the index
+value of getNumFreePages.
+
+A kernel data structure was added that keeps track of the reference count of
+each page in kalloc.c.  Alongside this functions to increment and decrement
+this count were added also in kalloc.c.  Also kfree was mod
+
+The uvmcopy function in vm.c was modified so when a child was created from
+fork they both point to the same physical address for their page tables.
+It also increments the reference count to keep track of how many processes
+share the page.
+
+A trap handler was also added to trap.c to handle when a process attempts to
+write to a page that is marked only.  The trap handler will error out when the
+address isn't mapped to the virtual addresses in the page table.  Otherwise, if
+it was for a CoW page it will make necessary copies.
+
