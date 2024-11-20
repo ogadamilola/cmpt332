@@ -54,7 +54,7 @@ void *ListNext(LIST* list) {
     }
 
     if (list->current == NULL) {
-        printf("Warning: \"ListNext\", current node is NULL.\n");
+        /* printf("Warning: \"ListNext\", current node is NULL.\n"); */
         return NULL;
     }
 

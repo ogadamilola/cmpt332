@@ -1,0 +1,170 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ schedtest
+Starting scheduler test...
+Process 5: Square(10) = 100
+Process 6: Square(10) = 100
+Process 4: Square(10) = 100
+Process 6: Square(10) = 100
+Process 4: Square(10) = 100
+Process 6: Square(10) = 100
+Process 5: Square(10) = 100
+Process 6: Sleeping for 3 seconds.
+Process 5: Square(10) = 100
+Process 6: Finished computation.
+Process 5: Sleeping for 3 seconds.
+Process 4: Square(10) = 100
+Process 5: Finished computation.
+Process 4: Sleeping for 3 seconds.
+Process 4: Finished computation.
+Scheduler test completed.
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ schedtest
+Starting scheduler test...
+Process 6: Square(10) = 100
+Process 5: Square(10) = 100
+Process 6: Sleeping for 1 seconds.
+Process 5: Sleeping for 1 seconds.
+Process 4: Square(10) = 100
+Process 5: Finished computation.
+Process 6: Finished computation.
+Process 4: Sleeping for 1 seconds.
+Process 4: Finished computation.
+Scheduler test completed.
+
+$ schedtest
+Starting scheduler test...
+Process 8: Square(10) = 100
+Process 9: Square(10) = 100
+Process 10: Square(10) = 100
+Process 9: Square(10) = 100
+Process 8: Square(10) = 100
+Process 9: Sleeping for 2 seconds.
+Process 10: Square(10) = 100
+Process 9: Finished computation.
+Process 8: Sleeping for 2 seconds.
+Process 10: Sleeping for 2 seconds.
+Process 8: Finished computation.
+Process 10: Finished computation.
+Scheduler test completed.
+
+Starting scheduler test...
+Process 5: Square(10) = 100
+Process 6: Square(10) = 100
+Process 5: Square(10) = 100
+Process 6: Square(10) = 100
+Process 4: Square(10) = 100
+Process 6: Square(10) = 100
+Process 4: Square(10) = 100
+Process 6: Square(10) = 100
+Process 5: Square(10) = 100
+Process 6: Square(10) = 100
+Process 5: Square(10) = 100
+Process 6: Square(10) = 100
+Process 5: Square(10) = 100
+Process 6: Square(10) = 100
+Process 4: Square(10) = 100
+Process 6: Square(10) = 100
+Process 5: Square(10) = 100
+Process 6: Sleeping for 2 seconds.
+Process 4: Square(10) = 100
+Process 6: Finished computation.
+Process 4: Square(10) = 100
+Process 5: Square(10) = 100
+Process 4: Square(10) = 100
+Process 5: Square(10) = 100
+Process 4: Square(10) = 100
+Process 5: Sleeping for 2 seconds.
+Process 4: Square(10) = 100
+Process 5: Finished computation.
+Process 4: Sleeping for 2 seconds.
+Process 4: Finished computation.
+Scheduler test completed.
+
+$ schedtest
+Starting scheduler test...
+Process 10: Square(10) = 100
+Process 9: Square(10) = 100
+Process 8: Square(10) = 100
+Process 9: Square(10) = 100
+Process 10: Square(10) = 100
+Process 9: Square(10) = 100
+Process 8: Square(10) = 100
+Process 9: Square(10) = 100
+Process 10: Square(10) = 100
+Process 9: Square(10) = 100
+Process 8: Square(10) = 100
+Process 9: Square(10) = 100
+Process 10: Square(10) = 100
+Process 9: Square(10) = 100
+Process 10: Square(10) = 100
+Process 9: Square(10) = 100
+Process 8: Square(10) = 100
+Process 9: Square(10) = 100
+Process 10: Square(10) = 100
+Process 9: Sleeping for 1 seconds.
+Process 8: Square(10) = 100
+Process 9: Finished computation.
+Process 8: Square(10) = 100
+Process 10: Square(10) = 100
+Process 8: Square(10) = 100
+Process 10: Square(10) = 100
+Process 8: Square(10) = 100
+Process 10: Square(10) = 100
+Process 8: Square(10) = 100
+Process 10: Sleeping for 1 seconds.
+Process 8: Sleeping for 1 seconds.
+Process 10: Finished computation.
+Process 8: Finished computation.
+Scheduler test completed.
+
+$ schedtest
+Starting scheduler test...
+Process 13: Square(10) = 100
+Process 12: Square(10) = 100
+Process 13: Square(10) = 100
+Process 12: Square(10) = 100
+Process 14: Square(10) = 100
+Process 12: Square(10) = 100
+Process 14: Square(10) = 100
+Process 12: Square(10) = 100
+Process 13: Square(10) = 100
+Process 14: Square(10) = 100
+Process 13: Square(10) = 100
+Process 14: Square(10) = 100
+Process 13: Square(10) = 100
+Process 14: Square(10) = 100
+Process 12: Square(10) = 100
+Process 14: Square(10) = 100
+Process 12: Square(10) = 100
+Process 13: Square(10) = 100
+Process 14: Square(10) = 100
+Process 13: Square(10) = 100
+Process 12: Square(10) = 100
+Process 13: Square(10) = 100
+Process 14: Square(10) = 100
+Process 13: Square(10) = 100
+Process 12: Square(10) = 100
+Process 14: Square(10) = 100
+Process 12: Square(10) = 100
+Process 14: Square(10) = 100
+Process 12: Square(10) = 100
+Process 14: Sleeping for 3 seconds.
+Process 12: Sleeping for 3 seconds.
+Process 14: Finished computation.
+Process 12: Finished computation.
+Process 13: Square(10) = 100
+Process 13: Sleeping for 3 seconds.
+Process 13: Finished computation.
+Scheduler test completed.

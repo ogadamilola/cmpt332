@@ -32,16 +32,17 @@ void compute_and_sleep(int process_id, int max_sleep_time, int max_square_calls)
 
   sleep(sleep_time * 100);
 
-  acquire_lock();
-  printf("Process %d: Sleeping for %d seconds.\n", process_id, sleep_time);
-  release_lock();
-
-  for (int i = 0; i < num_squares; i++) {
+   for (int i = 0; i < num_squares; i++) {
     int result = Square(10);
     acquire_lock();
     printf("Process %d: Square(10) = %d\n", process_id, result);
     release_lock();
   }
+
+
+  acquire_lock();
+  printf("Process %d: Sleeping for %d seconds.\n", process_id, sleep_time);
+  release_lock();
 
   acquire_lock();
   printf("Process %d: Finished computation.\n", process_id);
@@ -50,10 +51,10 @@ void compute_and_sleep(int process_id, int max_sleep_time, int max_square_calls)
 
 int main(int argc, char *argv[]) {
   int num_processes = 3;
-  int max_sleep_time = 3;
-  int max_square_calls = 3;
+  int max_sleep_time = 5;
+  int max_square_calls = 10;
 
-  srand(12345);  /* Seed the random number generator */
+  srand(getpid() + uptime());  /* Seed the random number generator */
 
   printf("Starting scheduler test...\n");
 
