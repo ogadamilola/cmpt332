@@ -66,12 +66,14 @@ void increment_page_ref_count(void *pa) {
 void decrement_page_ref_count(void *pa) {
   acquire(&kmem.lock);
   int index = ((uint64)pa - KERNBASE) / PGSIZE;
-
   if (kern.page_ref_count[index] > 0) {
     kern.page_ref_count[index]--;
-    if (kern.page_ref_count[index] == 0) {
+    int should_free = (kern.page_ref_count[index] == 0);
+    release(&kmem.lock);
+    if (should_free) {
       kfree(pa);
     }
+    return;
   }
   release(&kmem.lock);
 }
