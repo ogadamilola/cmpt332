@@ -109,7 +109,7 @@ The max number of square computations (max_square_calls) is set to 10.
 
 *** Starting the Scheduler Test ***
 
-3. Forking Child Processes
+Forking Child Processes
 The program creates multiple child processes using a for loop and the fork() 
 system call. For each iteration:
 If fork() returns a negative value, it indicates an error, 
