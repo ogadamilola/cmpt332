@@ -2,6 +2,9 @@
 #define T_FILE    2   /* File */
 #define T_DEVICE  3   /* Device */
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+#define T_SYMLINK 4
+
 struct stat {
   int dev;     /* File system's disk device */
   uint ino;    /* Inode number */
