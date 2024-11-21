@@ -109,6 +109,7 @@ extern uint64 sys_cleanup_run_queue(void);
 extern uint64 sys_getNumFreePages(void);
 /* A1-Trace */
 extern uint64 sys_trace(void);
+extern uint64 sys_symlink(void);
 
 /* An array mapping syscall numbers from syscall.h */
 /* to the function that handles the system call. */
@@ -143,6 +144,7 @@ static uint64 (*syscalls[])(void) = {
 
 /* A1 sys_trace */
 [SYS_trace]   sys_trace,
+[SYS_symlink]   sys_symlink,
 };
 
 static char* syscallNames[] = {

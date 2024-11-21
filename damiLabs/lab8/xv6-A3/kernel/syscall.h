@@ -26,4 +26,5 @@
 #define SYS_acquire_lock 24
 #define SYS_release_lock 25
 #define SYS_cleanup_run_queue 26
+#define SYS_symlink 27
 
