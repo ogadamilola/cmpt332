@@ -12,12 +12,8 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Realized syscall should've been 27 and O_NOFOLLOW 0x800">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/kernel/fcntl.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/kernel/fcntl.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/kernel/fs.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/kernel/fs.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/kernel/syscall.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/kernel/syscall.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/user/symlinktest.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/user/symlinktest.c" afterDir="false" />
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="General cleanup">
+      <change afterPath="$PROJECT_DIR$/lab8/output.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -99,8 +95,8 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.7939655" weight="0.23852971" />
-      <window_info active="true" id="Commit" order="1" sideWeight="0.50352734" visible="true" weight="0.23852971" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.23852971" />
+      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.23852971" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
@@ -200,15 +196,7 @@
       <workItem from="1730763972648" duration="30000" />
       <workItem from="1730766951998" duration="4130000" />
       <workItem from="1730943313532" duration="2707000" />
-      <workItem from="1732207323366" duration="5340000" />
-    </task>
-    <task id="LOCAL-00068" summary="Finished MonServer function">
-      <option name="closed" value="true" />
-      <created>1728434154637</created>
-      <option name="number" value="00068" />
-      <option name="presentableId" value="LOCAL-00068" />
-      <option name="project" value="LOCAL" />
-      <updated>1728434154637</updated>
+      <workItem from="1732207323366" duration="5500000" />
     </task>
     <task id="LOCAL-00069" summary="Changed monBusy to int">
       <option name="closed" value="true" />
@@ -594,7 +582,15 @@
       <option name="project" value="LOCAL" />
       <updated>1732219592166</updated>
     </task>
-    <option name="localTasksCounter" value="117" />
+    <task id="LOCAL-00117" summary="General cleanup">
+      <option name="closed" value="true" />
+      <created>1732219675346</created>
+      <option name="number" value="00117" />
+      <option name="presentableId" value="LOCAL-00117" />
+      <option name="project" value="LOCAL" />
+      <updated>1732219675347</updated>
+    </task>
+    <option name="localTasksCounter" value="118" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -624,7 +620,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="I think allocate_best_fit func is done but damn I declared a lot of vars" />
     <MESSAGE value="allocate_best_free error fixed where each element shared same address" />
     <MESSAGE value="Got most of the monitor working but seg faults when removing from alloTracker" />
     <MESSAGE value="Still deadlocks but im so tired.  I need beer." />
@@ -649,7 +644,8 @@
     <MESSAGE value="Moved sys_symlink func to sysfile.c and added sys_symlink to syscall.c" />
     <MESSAGE value="Modified sysopen func" />
     <MESSAGE value="Realized syscall should've been 27 and O_NOFOLLOW 0x800" />
-    <option name="LAST_COMMIT_MESSAGE" value="Realized syscall should've been 27 and O_NOFOLLOW 0x800" />
+    <MESSAGE value="General cleanup" />
+    <option name="LAST_COMMIT_MESSAGE" value="General cleanup" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
