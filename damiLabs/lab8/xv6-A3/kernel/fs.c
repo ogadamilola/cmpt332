@@ -662,8 +662,7 @@ namex(char *path, int nameiparent, char *name)
 
 /* CMPT 332 Dami Adetula Change, Fall 2024 */
 static struct inode*
-namex_helper(char *path, int nameiparent, char *name, int depth, 
-		int follow_final_symlink)
+namex_helper(char *path, int nameiparent, char *name, int depth, int follow_final_symlink)
 {
     struct inode *ip, *next;
 
@@ -672,6 +671,7 @@ namex_helper(char *path, int nameiparent, char *name, int depth,
         return 0;
     }
 
+    /* Start from the root or current working directory */
     if (*path == '/')
         ip = iget(ROOTDEV, ROOTINO);
     else
@@ -721,46 +721,55 @@ namex_helper(char *path, int nameiparent, char *name, int depth,
                 iput(ip);
 
                 /* Construct the new path */
-                char newpath[MAXPATH];
-                if (target[0] == '/') {
-                    safestrcpy(newpath, target, sizeof(newpath));
-                } else {
-                    /* Relative path */
-		    int copied = safestrcpy(newpath, target, sizeof(newpath));
-                    if (copied >= sizeof(newpath) || copied < 0) {
-                        return 0;
-                    }
-                    if (safestrcpy(path, target, MAXPATH) >= MAXPATH) {
-                        return 0;
-                    }
-		    if (*newpath) {
-    			int len_path = 0;
-    			while (len_path < MAXPATH && path[len_path] != '\0'){
-        		    len_path++;
-			}
-
-    			if (len_path + 1 >= MAXPATH){
-        		    return 0;
-			}
-    			path[len_path++] = '/';
-			path[len_path] = '\0';
-
-    			int i = 0;
-    			while (len_path < MAXPATH - 1 && newpath[i] != '\0') {
-        		    path[len_path++] = newpath[i++];
-    			}
-    			path[len_path] = '\0';
-
-    			if (newpath[i] != '\0') {
-        		return 0;
-    			}
-		    }
+                if (strlen(target) >= MAXPATH) {
+                    /* Target path too long */
+                    return 0;
                 }
 
-                /* Recursively resolve the new path */
-                return namex_helper(path, nameiparent, name, depth + 1,
-			       	follow_final_symlink);
+                if (target[0] == '/') {
+                    /* Absolute path symlink */
+                    safestrcpy(path, target, MAXPATH);
+                } else {
+                    /* Relative path symlink */
+                    char newpath[MAXPATH];
+                    safestrcpy(newpath, target, MAXPATH);
+
+                    /* Save the remaining path */
+                    char remaining_path[MAXPATH];
+                    if (strlen(path) >= MAXPATH) {
+                        /* Remaining path too long */
+                        return 0;
+                    }
+                    safestrcpy(remaining_path, path, MAXPATH);
+
+                    /* Replace path with symlink target */
+                    safestrcpy(path, newpath, MAXPATH);
+
+                    /* Append '/' and remaining path if necessary */
+                    if (remaining_path[0] != '\0') {
+                        int path_len = strlen(path);
+                        if (path_len + 1 >= MAXPATH) {
+                            /* Path too long */
+                            return 0;
+                        }
+                        /* Append '/' */
+                        path[path_len] = '/';
+                        path[path_len + 1] = '\0';
+                        path_len++;
+
+                        /* Append remaining path */
+                        if (strlen(remaining_path) + path_len >= MAXPATH) {
+                            /* Path too long */
+                            return 0;
+                        }
+                        safestrcpy(path + path_len, remaining_path, MAXPATH - path_len);
+                    }
+                }
+
+                /* Restart resolution with the new path */
+                return namex_helper(path, nameiparent, name, depth + 1, follow_final_symlink);
             } else {
+                /* Do not follow symlink */
                 iunlock(ip);
                 return ip;
             }
@@ -771,14 +780,14 @@ namex_helper(char *path, int nameiparent, char *name, int depth,
 
     /* ip refers to the final component */
     if (nameiparent) {
-        /* no more components */
+        /* No more components; cannot return parent */
         iput(ip);
         return 0;
     }
 
     ilock(ip);
     if (ip->type == T_SYMLINK && follow_final_symlink) {
-        // Read the target path from the symlink
+        /* Read the target path from the symlink */
         char target[MAXPATH];
         int len = readi(ip, 0, (uint64)target, 0, ip->size);
         if (len <= 0 || len >= MAXPATH) {
@@ -789,14 +798,21 @@ namex_helper(char *path, int nameiparent, char *name, int depth,
         iunlockput(ip);
         iput(ip);
 
-        /* resolve the new path */
-        return namex_helper(target, nameiparent, name, depth + 1,
-		       	follow_final_symlink);
+        /* Resolve the new path */
+        if (strlen(target) >= MAXPATH) {
+            /* Target path too long */
+            return 0;
+        }
+        safestrcpy(path, target, MAXPATH);
+
+        /* Restart resolution with the new path */
+        return namex_helper(path, nameiparent, name, depth + 1, follow_final_symlink);
     } else {
         iunlock(ip);
     }
     return ip;
 }
+
 
 /* CMPT 332 Dami Adetula Change, Fall 2024 */
 struct inode*
