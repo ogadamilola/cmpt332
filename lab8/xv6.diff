@@ -1,0 +1,205 @@
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/kernel/fcntl.h lab8/xv6/kernel/fcntl.h
+--- xv6-A3/kernel/fcntl.h	2024-11-21 10:11:03.611374638 -0600
++++ lab8/xv6/kernel/fcntl.h	2024-11-21 13:57:15.821377568 -0600
+@@ -3,3 +3,6 @@
+ #define O_RDWR    0x002
+ #define O_CREATE  0x200
+ #define O_TRUNC   0x400
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define O_NOFOLLOW 0x800
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/kernel/stat.h lab8/xv6/kernel/stat.h
+--- xv6-A3/kernel/stat.h	2024-11-21 10:11:03.689373951 -0600
++++ lab8/xv6/kernel/stat.h	2024-11-21 10:27:20.117770182 -0600
+@@ -2,6 +2,9 @@
+ #define T_FILE    2   /* File */
+ #define T_DEVICE  3   /* Device */
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define T_SYMLINK 4
++
+ struct stat {
+   int dev;     /* File system's disk device */
+   uint ino;    /* Inode number */
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/kernel/syscall.c lab8/xv6/kernel/syscall.c
+--- xv6-A3/kernel/syscall.c	2024-11-21 10:11:03.698373872 -0600
++++ lab8/xv6/kernel/syscall.c	2024-11-21 13:08:06.805673246 -0600
+@@ -107,6 +107,7 @@
+ extern uint64 sys_release_lock(void);
+ extern uint64 sys_cleanup_run_queue(void);
+ extern uint64 sys_getNumFreePages(void);
++extern uint64 sys_symlink(void);
+ /* A1-Trace */
+ extern uint64 sys_trace(void);
+ 
+@@ -140,6 +141,7 @@
+ [SYS_release_lock] = sys_release_lock,
+ [SYS_cleanup_run_queue] = sys_cleanup_run_queue,
+ [SYS_getNumFreePages] = sys_getNumFreePages,
++[SYS_symlink] = sys_symlink,
+ 
+ /* A1 sys_trace */
+ [SYS_trace]   sys_trace,
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/kernel/syscall.h lab8/xv6/kernel/syscall.h
+--- xv6-A3/kernel/syscall.h	2024-11-21 10:11:03.702373837 -0600
++++ lab8/xv6/kernel/syscall.h	2024-11-21 14:02:46.375469403 -0600
+@@ -26,4 +26,5 @@
+ #define SYS_acquire_lock 24
+ #define SYS_release_lock 25
+ #define SYS_cleanup_run_queue 26
++#define SYS_symlink 27
+ 
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/kernel/sysfile.c lab8/xv6/kernel/sysfile.c
+--- xv6-A3/kernel/sysfile.c	2024-11-21 10:11:03.704373819 -0600
++++ lab8/xv6/kernel/sysfile.c	2024-11-21 14:07:51.412777956 -0600
+@@ -308,37 +308,64 @@
+   int fd, omode;
+   struct file *f;
+   struct inode *ip;
+-  int n;
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  int n, symlink_depth = 0;
++  char target[MAXPATH];
+ 
+-  argint(1, &omode);
+-  if((n = argstr(0, path, MAXPATH)) < 0)
++  if((n = argstr(0, path, MAXPATH)) < 0 || argint(1, &omode) < 0)
+     return -1;
+ 
+   begin_op();
+ 
+-  if(omode & O_CREATE){
+-    ip = create(path, T_FILE, 0, 0);
+-    if(ip == 0){
+-      end_op();
+-      return -1;
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  while(1) {
++    if(omode & O_CREATE){
++      ip = create(path, T_FILE, 0, 0);
++      if(ip == 0){
++        end_op();
++        return -1;
++      }
++      break;
+     }
+-  } else {
++
+     if((ip = namei(path)) == 0){
+       end_op();
+       return -1;
+     }
+     ilock(ip);
++
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++    if(ip->type == T_SYMLINK && !(omode & O_NOFOLLOW)) {
++      if(symlink_depth++ > 10) {
++        iunlockput(ip);
++        end_op();
++        return -1;
++      }
++
++      n = readi(ip, 0, (uint64)target, 0, MAXPATH-1);
++      iunlockput(ip);
++
++      if(n < 0) {
++        end_op();
++        return -1;
++      }
++      target[n] = 0;
++      safestrcpy(path, target, MAXPATH);
++      continue;
++    }
++
+     if(ip->type == T_DIR && omode != O_RDONLY){
+       iunlockput(ip);
+       end_op();
+       return -1;
+     }
+-  }
+ 
+-  if(ip->type == T_DEVICE && (ip->major < 0 || ip->major >= NDEV)){
+-    iunlockput(ip);
+-    end_op();
+-    return -1;
++    if(ip->type == T_DEVICE && (ip->major < 0 || ip->major >= NDEV)){
++      iunlockput(ip);
++      end_op();
++      return -1;
++    }
++    break;
+   }
+ 
+   if((f = filealloc()) == 0 || (fd = fdalloc(f)) < 0){
+@@ -366,7 +393,6 @@
+ 
+   iunlock(ip);
+   end_op();
+-
+   return fd;
+ }
+ 
+@@ -503,3 +529,31 @@
+   }
+   return 0;
+ }
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++int sys_symlink(void)
++{
++  char target[MAXPATH], path[MAXPATH];
++  struct inode *ip;
++
++  if(argstr(0, target, MAXPATH) < 0 || argstr(1, path, MAXPATH) < 0)
++    return -1;
++
++  begin_op();
++
++  ip = create(path, T_SYMLINK, 0, 0);
++  if(ip == 0){
++    end_op();
++    return -1;
++  }
++
++  if(writei(ip, 0, (uint64)target, 0, strlen(target)) != strlen(target)){
++    iunlockput(ip);
++    end_op();
++    return -1;
++  }
++
++  iunlockput(ip);
++  end_op();
++  return 0;
++}
+
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/Makefile lab8/xv6/Makefile
+--- xv6-A3/Makefile	2024-11-21 10:11:03.575374955 -0600
++++ lab8/xv6/Makefile	2024-11-21 12:57:05.260491592 -0600
+@@ -167,6 +167,7 @@
+ 	$U/_wc\
+ 	$U/_zombie\
+ 	$U/_cowtest\
++	$U/_symlinktest \
+ 
+ fs.img: mkfs/mkfs README $(UPROGS)
+ 	mkfs/mkfs fs.img README $(UPROGS)
+Only in lab8/xv6/user: symlinktest.c
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/user/user.h lab8/xv6/user/user.h
+--- xv6-A3/user/user.h	2024-11-21 10:11:03.804372938 -0600
++++ lab8/xv6/user/user.h	2024-11-21 13:06:59.418265947 -0600
+@@ -28,6 +28,7 @@
+ int acquire_lock();
+ int release_lock();
+ int cleanup_run_queue();
++int symlink(char *target, char *path);
+ 
+ /* ulib.c */
+ int stat(const char*, struct stat*);
+diff -u -r -x '*.o' -x .git -x '*.log' xv6-A3/user/usys.pl lab8/xv6/user/usys.pl
+--- xv6-A3/user/usys.pl	2024-11-21 10:11:03.816372833 -0600
++++ lab8/xv6/user/usys.pl	2024-11-21 10:24:08.175461934 -0600
+@@ -42,3 +42,4 @@
+ entry("acquire_lock");
+ entry("release_lock");
+ entry("cleanup_run_queue");
++entry("symlink");
