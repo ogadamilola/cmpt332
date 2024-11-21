@@ -164,6 +164,7 @@ concur(void)
           if (stat_slink("/testsymlink/y", &st) == 0) {
             m++;
             if(st.type != T_SYMLINK) {
+              /* CMPT 332 GROUP 70 Change, Fall 2024 */
               printf("FAILED: not a symbolic link\n");
               exit(1);
             }

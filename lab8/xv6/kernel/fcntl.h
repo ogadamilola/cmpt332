@@ -5,4 +5,4 @@
 #define O_TRUNC   0x400
 
 /* CMPT 332 GROUP 70 Change, Fall 2024 */
-#define O_NOFOLLOW 0x600
+#define O_NOFOLLOW 0x800

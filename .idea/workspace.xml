@@ -12,11 +12,11 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Added symlinktest to Makefile">
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Moved sys_symlink func to sysfile.c and added sys_symlink to syscall.c">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/user/symlinktest.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/user/symlinktest.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/xv6/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/xv6/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab8/xv6/kernel/fcntl.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/kernel/fcntl.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab8/xv6/kernel/fs.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/kernel/fs.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab8/xv6/kernel/sysfile.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/kernel/sysfile.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,11 +51,9 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///student/zss473/332/labs/lab6/BestFit.c" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///student/zss473/332/labs/lab6/BestFit.c" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///student/zss473/332/labs/lab6/BestFitMonitor.c" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///student/zss473/332/labs/lab6/BestFitMonitor.h" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///student/zss473/332/labs/lab6/BestFitMonitor.h" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab8/xv6/kernel/fcntl.h" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab8/xv6/kernel/fs.c" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///student/zss473/332/labs/lab8/xv6/kernel/sysfile.c" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
@@ -100,8 +98,8 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.23852971" />
-      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.23852971" />
+      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.7939655" weight="0.23852971" />
+      <window_info active="true" id="Commit" order="1" sideWeight="0.50352734" visible="true" weight="0.23852971" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
@@ -201,15 +199,7 @@
       <workItem from="1730763972648" duration="30000" />
       <workItem from="1730766951998" duration="4130000" />
       <workItem from="1730943313532" duration="2707000" />
-      <workItem from="1732207323366" duration="2300000" />
-    </task>
-    <task id="LOCAL-00065" summary="Adjusted Makefile to compile with list.h">
-      <option name="closed" value="true" />
-      <created>1728417947477</created>
-      <option name="number" value="00065" />
-      <option name="presentableId" value="LOCAL-00065" />
-      <option name="project" value="LOCAL" />
-      <updated>1728417947477</updated>
+      <workItem from="1732207323366" duration="4994000" />
     </task>
     <task id="LOCAL-00066" summary="Starting on sending/recieving monitor.c">
       <option name="closed" value="true" />
@@ -595,7 +585,15 @@
       <option name="project" value="LOCAL" />
       <updated>1732207397137</updated>
     </task>
-    <option name="localTasksCounter" value="114" />
+    <task id="LOCAL-00114" summary="Moved sys_symlink func to sysfile.c and added sys_symlink to syscall.c">
+      <option name="closed" value="true" />
+      <created>1732216247198</created>
+      <option name="number" value="00114" />
+      <option name="presentableId" value="LOCAL-00114" />
+      <option name="project" value="LOCAL" />
+      <updated>1732216247198</updated>
+    </task>
+    <option name="localTasksCounter" value="115" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -625,7 +623,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Finished Makefile" />
     <MESSAGE value="Majority of main thread logic finished" />
     <MESSAGE value="Fixed errors when compiling" />
     <MESSAGE value="I think allocate_best_fit func is done but damn I declared a lot of vars" />
@@ -650,7 +647,8 @@
     <MESSAGE value="Modified sys_symlink to print params" />
     <MESSAGE value="Added symlinktest.c" />
     <MESSAGE value="Added symlinktest to Makefile" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added symlinktest to Makefile" />
+    <MESSAGE value="Moved sys_symlink func to sysfile.c and added sys_symlink to syscall.c" />
+    <option name="LAST_COMMIT_MESSAGE" value="Moved sys_symlink func to sysfile.c and added sys_symlink to syscall.c" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
