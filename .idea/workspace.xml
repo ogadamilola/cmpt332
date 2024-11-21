@@ -12,11 +12,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Cleaning up unversioned files">
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/kernel/syscall.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/kernel/syscall.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/user/user.h" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/user/user.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6/user/usys.pl" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/user/usys.pl" afterDir="false" />
-    </list>
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Added new filetype symlink to stat.h" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -200,22 +196,6 @@
       <workItem from="1730763972648" duration="30000" />
       <workItem from="1730766951998" duration="4130000" />
       <workItem from="1730943313532" duration="2707000" />
-    </task>
-    <task id="LOCAL-00059" summary="Created reader_writer_monitor.h">
-      <option name="closed" value="true" />
-      <created>1728404260264</created>
-      <option name="number" value="00059" />
-      <option name="presentableId" value="LOCAL-00059" />
-      <option name="project" value="LOCAL" />
-      <updated>1728404260264</updated>
-    </task>
-    <task id="LOCAL-00060" summary="Populated header files with function prototypes">
-      <option name="closed" value="true" />
-      <created>1728405929671</created>
-      <option name="number" value="00060" />
-      <option name="presentableId" value="LOCAL-00060" />
-      <option name="project" value="LOCAL" />
-      <updated>1728405929671</updated>
     </task>
     <task id="LOCAL-00061" summary="Print statements and Semaphore operators in monitor.c">
       <option name="closed" value="true" />
@@ -593,7 +573,23 @@
       <option name="project" value="LOCAL" />
       <updated>1732206138909</updated>
     </task>
-    <option name="localTasksCounter" value="108" />
+    <task id="LOCAL-00108" summary="Added necessary symlink syscall changes">
+      <option name="closed" value="true" />
+      <created>1732206366817</created>
+      <option name="number" value="00108" />
+      <option name="presentableId" value="LOCAL-00108" />
+      <option name="project" value="LOCAL" />
+      <updated>1732206366817</updated>
+    </task>
+    <task id="LOCAL-00109" summary="Added new filetype symlink to stat.h">
+      <option name="closed" value="true" />
+      <created>1732206474018</created>
+      <option name="number" value="00109" />
+      <option name="presentableId" value="LOCAL-00109" />
+      <option name="project" value="LOCAL" />
+      <updated>1732206474018</updated>
+    </task>
+    <option name="localTasksCounter" value="110" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -623,8 +619,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Created rest of necessary files" />
-    <MESSAGE value="Started on Bestfit implementation" />
     <MESSAGE value="Started on BestfitMonitor.c implementation" />
     <MESSAGE value="Finished BestfitMonitor.h implementation" />
     <MESSAGE value="Got majority of makefile done" />
@@ -648,7 +642,9 @@
     <MESSAGE value="Touch up design doc" />
     <MESSAGE value="Added xv6" />
     <MESSAGE value="Cleaning up unversioned files" />
-    <option name="LAST_COMMIT_MESSAGE" value="Cleaning up unversioned files" />
+    <MESSAGE value="Added necessary symlink syscall changes" />
+    <MESSAGE value="Added new filetype symlink to stat.h" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added new filetype symlink to stat.h" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
