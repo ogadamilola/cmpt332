@@ -28,6 +28,8 @@ int trace(int mask);
 int acquire_lock();
 int release_lock();
 int cleanup_run_queue();
+/* CMPT 332 Dami Adetula Change, Fall 2024 */
+int symlink(const char *target, const char *linkpath);
 
 /* ulib.c */
 int stat(const char*, struct stat*);

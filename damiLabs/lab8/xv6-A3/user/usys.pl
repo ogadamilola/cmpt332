@@ -42,3 +42,5 @@ entry("trace");
 entry("acquire_lock");
 entry("release_lock");
 entry("cleanup_run_queue");
+# CMPT 332 Dami Adetula Change, Fall 2024
+entry("symlink");

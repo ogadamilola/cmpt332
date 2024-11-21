@@ -648,7 +648,11 @@ skipelem(char *path, char *name)
 /* If parent != 0, return the inode for the parent and copy the final */
 /* path element into name, which must have room for DIRSIZ bytes. */
 /* Must be called inside a transaction since it calls iput(). */
+
+
 /* CMPT 332 Dami Adetula Change, Fall 2024 */
+static struct inode* namex_helper(char *path, int nameiparent, char *name, 
+		int depth, int follow_final_symlink);
 static struct inode*
 namex(char *path, int nameiparent, char *name)
 {
@@ -722,19 +726,35 @@ namex_helper(char *path, int nameiparent, char *name, int depth,
                     safestrcpy(newpath, target, sizeof(newpath));
                 } else {
                     /* Relative path */
-                    if (safestrcpy(newpath, path, 
-				sizeof(newpath)) >= sizeof(newpath)) {
+		    int copied = safestrcpy(newpath, target, sizeof(newpath));
+                    if (copied >= sizeof(newpath) || copied < 0) {
                         return 0;
                     }
                     if (safestrcpy(path, target, MAXPATH) >= MAXPATH) {
                         return 0;
                     }
-                    if (*newpath) {
-                        if (safestrcat(path, "/", MAXPATH) >= MAXPATH)
-                            return 0;
-                        if (safestrcat(path, newpath, MAXPATH) >= MAXPATH)
-                            return 0;
-                    }
+		    if (*newpath) {
+    			int len_path = 0;
+    			while (len_path < MAXPATH && path[len_path] != '\0'){
+        		    len_path++;
+			}
+
+    			if (len_path + 1 >= MAXPATH){
+        		    return 0;
+			}
+    			path[len_path++] = '/';
+			path[len_path] = '\0';
+
+    			int i = 0;
+    			while (len_path < MAXPATH - 1 && newpath[i] != '\0') {
+        		    path[len_path++] = newpath[i++];
+    			}
+    			path[len_path] = '\0';
+
+    			if (newpath[i] != '\0') {
+        		return 0;
+    			}
+		    }
                 }
 
                 /* Recursively resolve the new path */
