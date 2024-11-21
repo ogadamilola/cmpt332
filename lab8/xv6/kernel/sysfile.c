@@ -541,14 +541,12 @@ int sys_symlink(void)
 
   begin_op();
 
-  // Create new inode for symlink
   ip = create(path, T_SYMLINK, 0, 0);
   if(ip == 0){
     end_op();
     return -1;
   }
 
-  // Write target path to inode's data block
   if(writei(ip, 0, (uint64)target, 0, strlen(target)) != strlen(target)){
     iunlockput(ip);
     end_op();
