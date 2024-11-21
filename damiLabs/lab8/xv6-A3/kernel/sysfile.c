@@ -253,6 +253,7 @@ create(char *path, short type, short major, short minor)
 
   ilock(dp);
 
+  /* CMPT 332 Dami Adetula Change, Fall 2024 */
   if((ip = dirlookup(dp, name, 0)) != 0){
     ilock(ip);
     iunlockput(dp);
@@ -303,6 +304,7 @@ create(char *path, short type, short major, short minor)
   return 0;
 }
 
+/* CMPT 332 Dami Adetula Change, Fall 2024 */
 uint64
 sys_open(void)
 {
@@ -311,10 +313,17 @@ sys_open(void)
   struct file *f;
   struct inode *ip;
   int n;
+  int nofollow;
 
   argint(1, &omode);
   if((n = argstr(0, path, MAXPATH)) < 0)
     return -1;
+
+  if((n = argstr(0, path, MAXPATH)) < 0)
+    return -1;
+
+  nofollow = omode & O_NOFOLLOW;
+  omode &= ~O_NOFOLLOW;
 
   begin_op();
 
@@ -325,11 +334,26 @@ sys_open(void)
       return -1;
     }
   } else {
-    if((ip = namei(path)) == 0){
+    if(nofollow){
+      ip = namei_nofollow(path);
+    } else {
+      ip = namei_with_symlink(path, 0);
+    }
+    if(ip == 0){
       end_op();
       return -1;
     }
     ilock(ip);
+    if(ip->type == T_SYMLINK && !nofollow){
+      struct inode *resolved_ip = resolve_symlink(ip, 1);
+      iunlockput(ip);
+      if(resolved_ip == 0){
+        end_op();
+        return -1;
+      }
+      ip = resolved_ip;
+      ilock(ip);
+    }
     if(ip->type == T_DIR && omode != O_RDONLY){
       iunlockput(ip);
       end_op();
@@ -523,6 +547,7 @@ sys_symlink(void)
         return -1;
     }
 
+    /* CMPT 332 Dami Adetula Change, Fall 2024 */
     /* Create a new inode for the symbolic link */
     if((ip = create(path, T_SYMLINK, 0, 0)) == 0){
         end_op();

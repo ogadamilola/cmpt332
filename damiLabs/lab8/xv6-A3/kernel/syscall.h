@@ -26,5 +26,6 @@
 #define SYS_acquire_lock 24
 #define SYS_release_lock 25
 #define SYS_cleanup_run_queue 26
+/* CMPT 332 Dami Adetula Change, Fall 2024 */
 #define SYS_symlink 27
 

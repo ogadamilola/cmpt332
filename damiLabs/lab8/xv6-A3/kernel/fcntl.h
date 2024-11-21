@@ -3,4 +3,5 @@
 #define O_RDWR    0x002
 #define O_CREATE  0x200
 #define O_TRUNC   0x400
+/* CMPT 332 Dami Adetula Change, Fall 2024 */
 #define O_NOFOLLOW 0x800

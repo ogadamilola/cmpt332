@@ -58,3 +58,6 @@ struct dirent {
   char name[DIRSIZ];
 };
 
+/* CMPT 332 Dami Adetula Change, Fall 2024 */
+struct inode* namei_with_symlink(char *path, int depth);
+struct inode* namei_nofollow(char *path);

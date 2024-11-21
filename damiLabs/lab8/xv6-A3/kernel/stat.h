@@ -1,6 +1,7 @@
 #define T_DIR     1   /* Directory */
 #define T_FILE    2   /* File */
 #define T_DEVICE  3   /* Device */
+/* CMPT 332 Dami Adetula Change, Fall 2024 */
 #define T_SYMLINK 4
 struct stat {
   int dev;     /* File system's disk device */
