@@ -129,3 +129,9 @@ uint64 sys_getNumFreePages(void)
 {
   return getNumFreePages();
 }
+
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
+int sys_symlink(void)
+{
+  return -1;
+}

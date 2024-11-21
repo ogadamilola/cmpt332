@@ -28,6 +28,7 @@ int trace(int mask);
 int acquire_lock();
 int release_lock();
 int cleanup_run_queue();
+int symlink(const char *target, const char *path);
 
 /* ulib.c */
 int stat(const char*, struct stat*);

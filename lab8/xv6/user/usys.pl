@@ -42,3 +42,4 @@ entry("trace");
 entry("acquire_lock");
 entry("release_lock");
 entry("cleanup_run_queue");
+entry("symlink");
