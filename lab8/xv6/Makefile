@@ -32,7 +32,7 @@ OBJS = \
   $K/list_movers.o \
   $K/list_removers.o \
   $K/list_adders.o \
-  $K/utils.o
+  $K/utils.o \
 
 # riscv64-unknown-elf- or riscv64-linux-gnu-
 # perhaps in /opt/riscv/bin
@@ -167,6 +167,7 @@ UPROGS=\
 	$U/_wc\
 	$U/_zombie\
 	$U/_cowtest\
+	$U/_symlinktest \
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

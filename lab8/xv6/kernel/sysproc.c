@@ -130,13 +130,4 @@ uint64 sys_getNumFreePages(void)
   return getNumFreePages();
 }
 
-/* CMPT 332 GROUP 70 Change, Fall 2024 */
-int sys_symlink(void)
-{
-  char target[MAXPATH], path[MAXPATH];
-  if (argstr(0, target, MAXPATH) < 0 || argstr(1, path, MAXPATH) < 0)
-    return -1;
 
-  printf("symlink(target: %s, path: %s)\n", target, path);
-  return 0;
-}

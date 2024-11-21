@@ -12,8 +12,11 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Modified sys_symlink to print params">
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Added symlinktest to Makefile">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab8/xv6/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab8/xv6/user/symlinktest.c" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6/user/symlinktest.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/xv6/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/xv6/Makefile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,8 +100,8 @@
       <window_info id="Pull Requests" />
       <window_info id="Learn" show_stripe_button="false" />
       <window_info id="DFA" show_stripe_button="false" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.26801407" />
-      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.26801407" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" sideWeight="0.7939655" visible="true" weight="0.23852971" />
+      <window_info id="Commit" order="1" sideWeight="0.50352734" weight="0.23852971" />
       <window_info id="Structure" order="2" sideWeight="0.20603448" side_tool="true" weight="0.22385429" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" show_stripe_button="false" />
@@ -108,14 +111,14 @@
       <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
       <window_info anchor="bottom" id="Find" />
       <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
-      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.15279299" />
+      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.18462208" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
       <window_info anchor="bottom" id="Terminal" order="3" weight="0.15338276" />
       <window_info anchor="bottom" id="TODO" order="4" weight="0.14465725" />
       <window_info anchor="bottom" id="CMake" order="5" />
-      <window_info anchor="bottom" id="Run" order="5" weight="0.18166849" />
-      <window_info anchor="bottom" id="Services" order="6" />
+      <window_info anchor="bottom" id="Run" order="6" weight="0.18166849" />
+      <window_info anchor="bottom" id="Services" order="7" />
       <window_info anchor="right" id="Endpoints" show_stripe_button="false" />
       <window_info anchor="right" id="make" show_stripe_button="false" side_tool="true" />
       <window_info anchor="right" id="documentation.v2" side_tool="true" />
@@ -198,23 +201,7 @@
       <workItem from="1730763972648" duration="30000" />
       <workItem from="1730766951998" duration="4130000" />
       <workItem from="1730943313532" duration="2707000" />
-      <workItem from="1732207323366" duration="5000" />
-    </task>
-    <task id="LOCAL-00063" summary="Finished RttMonInit func">
-      <option name="closed" value="true" />
-      <created>1728417868843</created>
-      <option name="number" value="00063" />
-      <option name="presentableId" value="LOCAL-00063" />
-      <option name="project" value="LOCAL" />
-      <updated>1728417868843</updated>
-    </task>
-    <task id="LOCAL-00064" summary="Adjusted Monserver Prototype">
-      <option name="closed" value="true" />
-      <created>1728417919595</created>
-      <option name="number" value="00064" />
-      <option name="presentableId" value="LOCAL-00064" />
-      <option name="project" value="LOCAL" />
-      <updated>1728417919595</updated>
+      <workItem from="1732207323366" duration="2300000" />
     </task>
     <task id="LOCAL-00065" summary="Adjusted Makefile to compile with list.h">
       <option name="closed" value="true" />
@@ -592,7 +579,23 @@
       <option name="project" value="LOCAL" />
       <updated>1732206875822</updated>
     </task>
-    <option name="localTasksCounter" value="112" />
+    <task id="LOCAL-00112" summary="Added symlinktest.c">
+      <option name="closed" value="true" />
+      <created>1732207352012</created>
+      <option name="number" value="00112" />
+      <option name="presentableId" value="LOCAL-00112" />
+      <option name="project" value="LOCAL" />
+      <updated>1732207352012</updated>
+    </task>
+    <task id="LOCAL-00113" summary="Added symlinktest to Makefile">
+      <option name="closed" value="true" />
+      <created>1732207397137</created>
+      <option name="number" value="00113" />
+      <option name="presentableId" value="LOCAL-00113" />
+      <option name="project" value="LOCAL" />
+      <updated>1732207397137</updated>
+    </task>
+    <option name="localTasksCounter" value="114" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -622,8 +625,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Got majority of makefile done" />
-    <MESSAGE value="Added list implementation files" />
     <MESSAGE value="Finished Makefile" />
     <MESSAGE value="Majority of main thread logic finished" />
     <MESSAGE value="Fixed errors when compiling" />
@@ -647,7 +648,9 @@
     <MESSAGE value="Added new filetype symlink to stat.h" />
     <MESSAGE value="Added new flag O_NOFOLLOW to fcntl.h" />
     <MESSAGE value="Modified sys_symlink to print params" />
-    <option name="LAST_COMMIT_MESSAGE" value="Modified sys_symlink to print params" />
+    <MESSAGE value="Added symlinktest.c" />
+    <MESSAGE value="Added symlinktest to Makefile" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added symlinktest to Makefile" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
