@@ -254,12 +254,14 @@ create(char *path, short type, short major, short minor)
   ilock(dp);
 
   if((ip = dirlookup(dp, name, 0)) != 0){
-    iunlockput(dp);
     ilock(ip);
-    if(type == T_FILE && (ip->type == T_FILE || ip->type == T_DEVICE))
+    iunlockput(dp);
+    if(type == T_FILE && (ip->type == T_FILE || ip->type == T_DEVICE)){
       return ip;
+    } else {
     iunlockput(ip);
     return 0;
+    }
   }
 
   if((ip = ialloc(dp->dev, type)) == 0){
@@ -507,5 +509,50 @@ sys_pipe(void)
 uint64
 sys_symlink(void)
 {
-    return -1;
+    char target[MAXPATH], path[MAXPATH];
+    if(argstr(0, target, MAXPATH) < 0 || argstr(1, path, MAXPATH) < 0) {
+        return -1;
+    }
+    printf("sys_symlink: target = %s, path = %s\n", target, path);
+    
+    begin_op();
+
+    if((ip = namei(path)) != 0){
+        end_op();
+        iput(ip);
+        return -1;
+    }
+
+    /* Create a new inode for the symbolic link */
+    if((ip = create(path, T_SYMLINK, 0, 0)) == 0){
+        end_op();
+        return -1;
+    }
+
+    len = strlen(target);
+    if(len > MAXPATH){
+        len = MAXPATH; 
+    }
+
+    /* Write the target path into the inode's data blocks */
+    if(writei(ip, 0, (uint64)target, 0, len) != len){
+        ilock(ip);
+        ip->type = 0; /* Mark as invalid */
+        iupdate(ip);
+        iunlock(ip);
+        iput(ip);
+        end_op();
+        return -1; /* Failed to write target path */
+    }
+
+    /* Update inode's size */
+    ilock(ip);
+    ip->size = len;
+    iupdate(ip);
+    iunlock(ip);
+
+    iput(ip);
+    end_op();
+
+    return 0;
 }
