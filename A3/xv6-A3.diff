@@ -1,0 +1,679 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+diff -ru xv6-A2/kernel/console.c xv6-A3/kernel/console.c
+--- xv6-A2/kernel/console.c	2024-11-06 14:31:58.243985207 -0600
++++ xv6-A3/kernel/console.c	2024-11-19 23:28:23.017825095 -0600
+@@ -25,6 +25,7 @@
+ #define BACKSPACE 0x100
+ #define C(x)  ((x)-'@')  /* Control-x */
+ 
++
+ /* */
+ /* send one character to the uart. */
+ /* called by printf(), and to echo input characters, */
+diff -ru xv6-A2/kernel/kalloc.c xv6-A3/kernel/kalloc.c
+--- xv6-A2/kernel/kalloc.c	2024-11-06 14:31:58.263985037 -0600
++++ xv6-A3/kernel/kalloc.c	2024-11-19 23:28:23.052824789 -0600
+@@ -9,6 +9,14 @@
+ #include "riscv.h"
+ #include "defs.h"
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define MAX_PAGES ((PHYSTOP - KERNBASE) / PGSIZE)
++
++struct {
++  int page_ref_count[MAX_PAGES];
++  int numFreePages;
++} kern;
++
+ void freerange(void *pa_start, void *pa_end);
+ 
+ extern char end[]; /* first address after kernel. */
+@@ -27,9 +35,16 @@
+ kinit()
+ {
+   initlock(&kmem.lock, "kmem");
++  kmem.freelist = 0;
++  kern.numFreePages = 0;
+   freerange(end, (void*)PHYSTOP);
++
++  for (int i = 0; i < MAX_PAGES; i++) {
++    kern.page_ref_count[i] = 0;
++  }
+ }
+ 
++
+ void
+ freerange(void *pa_start, void *pa_end)
+ {
+@@ -39,26 +54,64 @@
+     kfree(p);
+ }
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++void increment_page_ref_count(void *pa) {
++  acquire(&kmem.lock);
++  int index = ((uint64)pa - KERNBASE) / PGSIZE;
++  kern.page_ref_count[index]++;
++  release(&kmem.lock);
++}
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++void decrement_page_ref_count(void *pa) {
++  acquire(&kmem.lock);
++  int index = ((uint64)pa - KERNBASE) / PGSIZE;
++  if (kern.page_ref_count[index] > 0) {
++    kern.page_ref_count[index]--;
++    int should_free = (kern.page_ref_count[index] == 0);
++    release(&kmem.lock);
++    if (should_free) {
++      kfree(pa);
++    }
++    return;
++  }
++  release(&kmem.lock);
++}
++
++int get_page_ref_count(void *pa) {
++  if((uint64)pa < KERNBASE || (uint64)pa >= PHYSTOP)
++    panic("get_page_ref_count: invalid address");
++  int index = ((uint64)pa - KERNBASE) / PGSIZE;
++  return kern.page_ref_count[index];
++}
++
+ /* Free the page of physical memory pointed at by pa, */
+ /* which normally should have been returned by a */
+ /* call to kalloc().  (The exception is when */
+ /* initializing the allocator; see kinit above.) */
+ void
+-kfree(void *pa)
+-{
+-  struct run *r;
+-
++kfree(void *pa) {
+   if(((uint64)pa % PGSIZE) != 0 || (char*)pa < end || (uint64)pa >= PHYSTOP)
+     panic("kfree");
+ 
+-  /* Fill with junk to catch dangling refs. */
+-  memset(pa, 1, PGSIZE);
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  acquire(&kmem.lock);
++  int index = ((uint64)pa - KERNBASE) / PGSIZE;
+ 
+-  r = (struct run*)pa;
++  /* Only free if reference count is zero */
++  if (kern.page_ref_count[index] > 0) {
++    kern.page_ref_count[index]--;
++  }
++
++  /* else will free the page */
++  if (kern.page_ref_count[index] == 0) {
++    memset(pa, 1, PGSIZE);
++    struct run *r = (struct run*)pa;
++    r->next = kmem.freelist;
++    kmem.freelist = r;
++    kern.numFreePages++;
++  }
+ 
+-  acquire(&kmem.lock);
+-  r->next = kmem.freelist;
+-  kmem.freelist = r;
+   release(&kmem.lock);
+ }
+ 
+@@ -76,7 +129,26 @@
+     kmem.freelist = r->next;
+   release(&kmem.lock);
+ 
+-  if(r)
++  if(r) {
+     memset((char*)r, 5, PGSIZE); /* fill with junk */
++    /* CMPT 332 GROUP 70 Change, Fall 2024 */
++    increment_page_ref_count((void*)r);
++    acquire(&kmem.lock);
++    kern.numFreePages--;
++    release(&kmem.lock);
++  }
+   return (void*)r;
+ }
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++uint64
++getNumFreePages(void)
++{
++  acquire(&kmem.lock);
++  uint64 free_pages = kern.numFreePages;
++  release(&kmem.lock);
++  return free_pages;
++}
++
++
++
+Only in xv6-A3/kernel: list_adders.c
+Only in xv6-A3/kernel: list.h
+Only in xv6-A3/kernel: list_movers.c
+Only in xv6-A3/kernel: list_removers.c
+diff -ru xv6-A2/kernel/proc.c xv6-A3/kernel/proc.c
+--- xv6-A2/kernel/proc.c	2024-11-06 14:31:58.283984868 -0600
++++ xv6-A3/kernel/proc.c	2024-11-19 23:28:23.112824265 -0600
+@@ -6,6 +6,11 @@
+ #include "proc.h"
+ #include "defs.h"
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#include "list.h"
++#include <stddef.h>
++LIST *runQueue;
++
+ struct cpu cpus[NCPU];
+ 
+ struct proc proc[NPROC];
+@@ -56,6 +61,62 @@
+       p->state = UNUSED;
+       p->kstack = KSTACK((int) (p - proc));
+   }
++
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  runQueue = ListCreate();
++  if (!runQueue) {
++    panic("Failed to create run queue");
++  }
++}
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++void
++add_to_run_queue(struct proc *p)
++{
++    if (runQueue == NULL) {
++        panic("Run queue is not initialized");
++  }
++
++  if (ListAppend(runQueue, p) == -1) {
++        panic("Failed to add process to run queue");
++  }
++}
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++struct proc *
++remove_from_run_queue(void)
++{
++  struct proc *p = (struct proc *)ListRemove(runQueue);
++  return p;
++}
++
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++int
++calculate_priority(struct proc *p)
++{
++  /* Avoid division by zero */
++  if (p->cpu_share == 0) {
++    return -1;
++  }
++
++  /* Calculate a priority value that gives higher priority to a process
++  that has used less of their fair share of CPU */
++  int priority = (p->cpu_share * 100) / (p->cpu_time_used + 1);
++
++  return priority;
++}
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++void cleanup_run_queue() {
++    if (runQueue) {
++        ListFree(runQueue, NULL);  
++    } 
++
++    runQueue = ListCreate();
++    if (!runQueue) {
++        panic("Failed to reinitialize run queue");
++    }
+ }
+ 
+ /* Must be called with interrupts disabled, */
+@@ -125,6 +186,10 @@
+   p->pid = allocpid();
+   p->state = USED;
+ 
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  p->cpu_share = 1;
++  p->cpu_time_used = 0;
++
+   /* Allocate a trapframe page. */
+   if((p->trapframe = (struct trapframe *)kalloc()) == 0){
+     freeproc(p);
+@@ -250,6 +315,10 @@
+   p->cwd = namei("/");
+ 
+   p->state = RUNNABLE;
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  add_to_run_queue(p);
++  /* printf("Shell process (sh) initialized and added to run queue with PID: 
++   * %d\n", p->pid); */
+ 
+   release(&p->lock);
+ }
+@@ -323,6 +392,8 @@
+ 
+   acquire(&np->lock);
+   np->state = RUNNABLE;
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  add_to_run_queue(np);
+   release(&np->lock);
+ 
+   return pid;
+@@ -444,45 +515,51 @@
+ /*  - swtch to start running that process. */
+ /*  - eventually that process transfers control */
+ /*    via swtch back to the scheduler. */
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
+ void
+ scheduler(void)
+ {
+-  struct proc *p;
+   struct cpu *c = mycpu();
+-
+   c->proc = 0;
+-  for(;;){
+-    /* The most recent process to run may have had interrupts */
+-    /* turned off; enable them to avoid a deadlock if all */
+-    /* processes are waiting. */
++
++  for (;;) {
+     intr_on();
+ 
+-    int found = 0;
+-    for(p = proc; p < &proc[NPROC]; p++) {
++    if (ListCount(runQueue) == 0) {
++      /* No RUNNABLE processes: Wait for an interrupt */
++      asm volatile("wfi");
++      continue;
++    }
++
++    struct proc *p = (struct proc *)ListFirst(runQueue);
++    while (p) {
+       acquire(&p->lock);
+-      if(p->state == RUNNABLE) {
+-        /* Switch to chosen process.  It is the process's job */
+-        /* to release its lock and then reacquire it */
+-        /* before jumping back to us. */
++      if (p->state == RUNNABLE) {
++        /* Run the selected process */
+         p->state = RUNNING;
+         c->proc = p;
++        /* printf("Running process: %d\n", p->pid); */
++
++        /* Perform a context switch to the chosen process */
+         swtch(&c->context, &p->context);
+ 
+-        /* Process is done running for now. */
+-        /* It should have changed its p->state before coming back. */
+         c->proc = 0;
+-        found = 1;
++        release(&p->lock);
++
++        /* Move to the next process in the runQueue */
++        p = (struct proc *)ListNext(runQueue);
++      } else {
++        /* If not RUNNABLE, move to the next process */
++        release(&p->lock);
++        p = (struct proc *)ListNext(runQueue);
+       }
+-      release(&p->lock);
+-    }
+-    if(found == 0) {
+-      /* nothing to run; stop running on this core until an interrupt. */
+-      intr_on();
+-      asm volatile("wfi");
+     }
+   }
+ }
+ 
++
++
+ /* Switch to scheduler.  Must hold only p->lock */
+ /* and have changed proc->state. Saves and restores */
+ /* intena because intena is a property of this */
+@@ -565,6 +642,8 @@
+   /* Go to sleep. */
+   p->chan = chan;
+   p->state = SLEEPING;
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  /* ListRemove(runQueue); */
+ 
+   sched();
+ 
+@@ -588,6 +667,9 @@
+       acquire(&p->lock);
+       if(p->state == SLEEPING && p->chan == chan) {
+         p->state = RUNNABLE;
++	/* CMPT 332 GROUP 70 Change, Fall 2024 */
++	add_to_run_queue(p);
++	/*ListAppend(runQueue, p); */
+       }
+       release(&p->lock);
+     }
+diff -ru xv6-A2/kernel/proc.h xv6-A3/kernel/proc.h
+--- xv6-A2/kernel/proc.h	2024-11-06 14:31:58.287984833 -0600
++++ xv6-A3/kernel/proc.h	2024-11-19 23:28:23.117824221 -0600
+@@ -105,4 +105,10 @@
+   struct file *ofile[NOFILE];  /* Open files */
+   struct inode *cwd;           /* Current directory */
+   char name[16];               /* Process name (debugging) */
++
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  int cpu_share;               /* CPU share allocated to the process */
++  int cpu_time_used;           /* CPU time the process has used */
++  int priority;                /* Priority value for scheduling */
++  int quanta;                  /* Quanta of CPU time allocated */
+ };
+diff -ru xv6-A2/kernel/riscv.h xv6-A3/kernel/riscv.h
+--- xv6-A2/kernel/riscv.h	2024-11-06 14:31:58.291984800 -0600
++++ xv6-A3/kernel/riscv.h	2024-11-19 23:28:23.122824177 -0600
+@@ -362,6 +362,8 @@
+ #define PTE_W (1L << 2)
+ #define PTE_X (1L << 3)
+ #define PTE_U (1L << 4) /* user can access */
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define PTE_COW (1L << 5)
+ 
+ /* shift a physical address to the right place for a PTE. */
+ #define PA2PTE(pa) ((((uint64)pa) >> 12) << 10)
+diff -ru xv6-A2/kernel/syscall.c xv6-A3/kernel/syscall.c
+--- xv6-A2/kernel/syscall.c	2024-11-06 14:31:58.307984663 -0600
++++ xv6-A3/kernel/syscall.c	2024-11-19 23:28:23.149823941 -0600
+@@ -102,6 +102,11 @@
+ extern uint64 sys_mkdir(void);
+ extern uint64 sys_close(void);
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++extern uint64 sys_acquire_lock(void);
++extern uint64 sys_release_lock(void);
++extern uint64 sys_cleanup_run_queue(void);
++extern uint64 sys_getNumFreePages(void);
+ /* A1-Trace */
+ extern uint64 sys_trace(void);
+ 
+@@ -129,6 +134,13 @@
+ [SYS_link]    sys_link,
+ [SYS_mkdir]   sys_mkdir,
+ [SYS_close]   sys_close,
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++[SYS_acquire_lock] = sys_acquire_lock,
++[SYS_release_lock] = sys_release_lock,
++[SYS_cleanup_run_queue] = sys_cleanup_run_queue,
++[SYS_getNumFreePages] = sys_getNumFreePages,
++
+ /* A1 sys_trace */
+ [SYS_trace]   sys_trace,
+ };
+diff -ru xv6-A2/kernel/syscall.h xv6-A3/kernel/syscall.h
+--- xv6-A2/kernel/syscall.h	2024-11-06 14:31:58.311984630 -0600
++++ xv6-A3/kernel/syscall.h	2024-11-19 23:28:23.155823889 -0600
+@@ -21,3 +21,9 @@
+ #define SYS_mkdir  20
+ #define SYS_close  21
+ #define SYS_trace  22
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define SYS_getNumFreePages 23
++#define SYS_acquire_lock 24
++#define SYS_release_lock 25
++#define SYS_cleanup_run_queue 26
++
+Only in xv6-A3/kernel: .syscall.h.swp
+diff -ru xv6-A2/kernel/sysproc.c xv6-A3/kernel/sysproc.c
+--- xv6-A2/kernel/sysproc.c	2024-11-06 14:31:58.315984595 -0600
++++ xv6-A3/kernel/sysproc.c	2024-11-19 23:28:23.163823819 -0600
+@@ -7,6 +7,10 @@
+ #include "proc.h"
+ #include "syscall.h"
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#include "utils.h"
++extern uint64 getNumFreePages(void);
++
+ uint64
+ sys_exit(void)
+ {
+@@ -101,3 +105,27 @@
+     myproc()->trace_mask = mask;
+     return 0;
+ }
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++uint64 sys_acquire_lock(void) {
++    acquire_lock();
++    return 0;
++}
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++uint64 sys_release_lock(void) {
++    release_lock();
++    return 0;
++}
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++uint64 sys_cleanup_run_queue(void) {
++    cleanup_run_queue();
++    return 0;
++}
++
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++uint64 sys_getNumFreePages(void)
++{
++  return getNumFreePages();
++}
+diff -ru xv6-A2/kernel/trap.c xv6-A3/kernel/trap.c
+--- xv6-A2/kernel/trap.c	2024-11-06 14:31:58.319984563 -0600
++++ xv6-A3/kernel/trap.c	2024-11-19 23:28:23.172823740 -0600
+@@ -16,6 +16,10 @@
+ 
+ extern int devintr();
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++extern void decrement_page_ref_count(void *pa); /* kalloc.c */
++extern int get_page_ref_count(void *pa); /* kalloc.c */
++
+ void
+ trapinit(void)
+ {
+@@ -29,6 +33,44 @@
+   w_stvec((uint64)kernelvec);
+ }
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++int pagefaulttrap(struct proc *p, uint64 va) {
++  pte_t *pte;
++  uint64 pa;
++  char *mem;
++
++  if(va >= p->sz)
++    return -1;
++
++  pte = walk(p->pagetable, va, 0);
++  if(pte == 0 || !(*pte & PTE_V))
++    return -1;
++
++  if(!(*pte & PTE_COW))
++    return -1;
++
++  pa = PTE2PA(*pte);
++
++  if(get_page_ref_count((void*)pa) > 1) {
++    if((mem = kalloc()) == 0)
++      return -1;
++
++    memmove(mem, (void*)pa, PGSIZE);
++
++    uint flags = (PTE_FLAGS(*pte) | PTE_W) & ~PTE_COW;
++    *pte = PA2PTE((uint64)mem) | flags;
++
++    decrement_page_ref_count((void*)pa);
++  } else {
++    *pte |= PTE_W;
++    *pte &= ~PTE_COW;
++  }
++
++  sfence_vma();
++  return 0;
++}
++
++
+ /* */
+ /* handle an interrupt, exception, or system call from user space. */
+ /* called from trampoline.S */
+@@ -67,6 +109,13 @@
+     syscall();
+   } else if((which_dev = devintr()) != 0){
+     /* ok */
++
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  } else if (r_scause() == 13 || r_scause() == 15){
++    uint64 va = r_stval();
++    if(pagefaulttrap(p, va) < 0) {
++      p->killed = 1;
++    }
+   } else {
+     printf("usertrap(): unexpected scause 0x%lx pid=%d\n", r_scause(), p->pid);
+     printf("            sepc=0x%lx stval=0x%lx\n", r_sepc(), r_stval());
+Only in xv6-A3/kernel: utils.c
+Only in xv6-A3/kernel: utils.h
+diff -ru xv6-A2/kernel/vm.c xv6-A3/kernel/vm.c
+--- xv6-A2/kernel/vm.c	2024-11-06 14:31:58.327984493 -0600
++++ xv6-A3/kernel/vm.c	2024-11-19 23:28:23.198823513 -0600
+@@ -15,6 +15,9 @@
+ 
+ extern char trampoline[]; /* trampoline.S */
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++extern void increment_page_ref_count(void *pa); /* kalloc.c */
++
+ /* Make a direct-map page table for the kernel. */
+ pagetable_t
+ kvmmake(void)
+@@ -315,30 +318,33 @@
+   pte_t *pte;
+   uint64 pa, i;
+   uint flags;
+-  char *mem;
++
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+ 
+   for(i = 0; i < sz; i += PGSIZE){
+     if((pte = walk(old, i, 0)) == 0)
+       panic("uvmcopy: pte should exist");
+     if((*pte & PTE_V) == 0)
+       panic("uvmcopy: page not present");
++
+     pa = PTE2PA(*pte);
+     flags = PTE_FLAGS(*pte);
+-    if((mem = kalloc()) == 0)
+-      goto err;
+-    memmove(mem, (char*)pa, PGSIZE);
+-    if(mappages(new, i, PGSIZE, (uint64)mem, flags) != 0){
+-      kfree(mem);
++
++    flags = (flags & ~PTE_W) | PTE_COW;
++
++    if(mappages(new, i, PGSIZE, pa, flags) != 0)
+       goto err;
+-    }
++
++    increment_page_ref_count((void*)pa);
+   }
+   return 0;
+ 
+- err:
+-  uvmunmap(new, 0, i / PGSIZE, 1);
++  err:
++   uvmunmap(new, 0, i / PGSIZE, 1);
+   return -1;
+ }
+ 
++
+ /* mark a PTE invalid for user access. */
+ /* used by exec for the user stack guard page. */
+ void
+diff -ru xv6-A2/Makefile xv6-A3/Makefile
+--- xv6-A2/Makefile	2024-11-06 14:31:58.235985275 -0600
++++ xv6-A3/Makefile	2024-11-19 23:28:22.990825331 -0600
+@@ -28,7 +28,11 @@
+   $K/sysfile.o \
+   $K/kernelvec.o \
+   $K/plic.o \
+-  $K/virtio_disk.o
++  $K/virtio_disk.o \
++  $K/list_movers.o \
++  $K/list_removers.o \
++  $K/list_adders.o \
++  $K/utils.o
+ 
+ # riscv64-unknown-elf- or riscv64-linux-gnu-
+ # perhaps in /opt/riscv/bin
+@@ -107,7 +111,16 @@
+ $U/usys.o : $U/usys.S
+ 	$(CC) $(CFLAGS) -c -o $U/usys.o $U/usys.S
+ 
+-# /* CMPT 332 GROUP XX Change, Fall 2024 */
++$K/list_movers.o: $K/list_movers.c
++	$(CC) $(CFLAGS) -c -o $K/list_movers.o $K/list_movers.c
++
++$K/list_removers.o: $K/list_removers.c
++	$(CC) $(CFLAGS) -c -o $K/list_removers.o $K/list_removers.c
++
++$K/list_adders.o: $K/list_adders.c
++	$(CC) $(CFLAGS) -c -o $K/list_adders.o $K/list_adders.c
++
++# /* CMPT 332 GROUP 70 Change, Fall 2024 */
+ $U/uthread_switch.o : $U/uthread_switch.S
+ 	$(CC) $(CFLAGS) -c -o $U/uthread_switch.o $U/uthread_switch.S
+ 
+@@ -145,6 +158,7 @@
+ 	$U/_pingpong\
+ 	$U/_rm\
+ 	$U/_sh\
++	$U/_schedtest\
+ 	$U/_stressfs\
+ 	$U/_trace\
+ 	$U/_usertests\
+@@ -152,6 +166,7 @@
+ 	$U/_grind\
+ 	$U/_wc\
+ 	$U/_zombie\
++	$U/_cowtest\
+ 
+ fs.img: mkfs/mkfs README $(UPROGS)
+ 	mkfs/mkfs fs.img README $(UPROGS)
+Only in xv6-A3/user: cowtest.c
+Only in xv6-A3/user: schedtest.c
+Only in xv6-A3/user: .schedtest.c.swp
+diff -ru xv6-A2/user/user.h xv6-A3/user/user.h
+--- xv6-A2/user/user.h	2024-11-06 14:31:58.375984086 -0600
++++ xv6-A3/user/user.h	2024-11-19 23:28:23.292822692 -0600
+@@ -24,6 +24,11 @@
+ int uptime(void);
+ int trace(int mask);
+ 
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++int acquire_lock();
++int release_lock();
++int cleanup_run_queue();
++
+ /* ulib.c */
+ int stat(const char*, struct stat*);
+ char* strcpy(char*, const char*);
+diff -ru xv6-A2/user/usys.pl xv6-A3/user/usys.pl
+--- xv6-A2/user/usys.pl	2024-11-06 14:31:58.383984018 -0600
++++ xv6-A3/user/usys.pl	2024-11-19 23:28:23.310822534 -0600
+@@ -37,3 +37,8 @@
+ entry("sleep");
+ entry("uptime");
+ entry("trace");
++
++# CMPT 332 GROUP 70 Change, Fall 2024 
++entry("acquire_lock");
++entry("release_lock");
++entry("cleanup_run_queue");

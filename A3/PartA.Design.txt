@@ -1,0 +1,160 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Design Document for Part A: Fair Share Scheduler Implementation and 
+Synchronization in xv6
+
+In Part A of our assignment, we aimed to implement a fair share scheduler in 
+the xv6 operating system. This scheduler divides CPU time fairly among 
+processes, based on predefined CPU shares. We also addressed significant 
+synchronization issues that arose during the implementation, particularly 
+related to managing the run queue safely.
+
+Files Modified:
+proc.c
+proc.h
+utils.c (new)
+utils.h (new)
+sysproc.c
+list_adders.c (new)
+list_movers.c (new)
+list_removers.c (new)
+list.h (new)
+schedtest.c
+
+***** Implementation *****
+
+The fair share scheduler was implemented using a linked list-based run queue. 
+The run queue was designed to keep track of all runnable processes, allowing us
+to choose the next process to run based on their CPU shares.
+
+*** Key Changes in proc.c ***
+
+The majority of our changes and additions were made in proc.c
+
+Run Queue Initialization: 
+A global LIST *runQueue was created and initialized 
+in procinit().
+
+Adding Processes to the Run Queue: 
+We added processes to the run queue using 
+the add_to_run_queue() function, which uses ListAppend to safely add a process 
+to the end of the list.
+
+Removing Processes from the Run Queue: 
+We used remove_from_run_queue() to 
+remove and retrieve the next process from the run queue.
+
+Scheduler Function: 
+The scheduler iterates over the run queue, selecting the 
+process with the highest calculated priority to run. If no runnable processes 
+are found, the CPU enters a wait state using the wfi instruction.
+
+Fair Share Analysis:
+In order to figure out which process should run next, we 
+created a function called calculate_priority. This function calculates a 
+priority and assigns it to a process by evaluating which processes have used
+less of their fair share. The more CPU time a process has used, the lower their
+priority will be. We also had to add 4 elements in the process struct:
+
+int cpu_share;               /* CPU share allocated to the process */
+int cpu_time_used;           /* CPU time the process has used */
+int priority;                /* Priority value for scheduling */
+int quanta;                  /* Quanta of CPU time allocated */
+ 
+Concurrency and Synchronization: 
+We realized very quickly in our implementation
+that we were suffering from concurrency issues, specifically in printf() and 
+the run queue operations. Specifically, race conditions (when multiple 
+processes used printf() concurrently, output was jumbled) and null pointer 
+errors (the run queue operations occasionally attempted to access null or 
+uninitialized memory, causing kernel panics). The solution to this was to 
+implement a simple mutex mechanism (I believe this was supposed to be done at
+some point in the last assignment but we didn't get to that).
+
+Mutex Implementation:
+Lock Mechanism: We used __sync_lock_test_and_set() for acquiring the lock and 
+__sync_lock_release() for releasing it. This busy-wait lock mechanism prevents 
+other processes from entering the critical section until the lock is released.
+
+Functions Added:
+acquire_lock(): Acquires the mutex lock before entering a critical section.
+release_lock(): Releases the mutex lock after exiting a critical section.
+
+Applying the Lock:
+In schedtest.c: 
+We wrapped calls to printf() with acquire_lock() and 
+release_lock() to ensure thread-safe output.
+In proc.c: We ensured that modifications to the run queue, such as adding or 
+removing processes, were also thread-safe by using the lock mechanism.  
+
+Resource Cleanup:
+To prevent resource leaks, we implemented a cleanup_run_queue() function. 
+This function removes all nodes from the run queue without destroying the list 
+itself, ensuring that resources are properly managed when processes terminate. 
+
+***** Scheduler Test *****
+
+*** Setup ***
+Random Number Generator: The test uses a simple random number generator based 
+on the LCG algorithm. This generator is seeded using srand() to initialize the 
+random number sequence. The rand() function produces random integers, which are
+used later to determine the sleep times and the number of computations each 
+process performs.
+
+Test Configuration:
+The number of processes (num_processes) is set to 3.
+The max sleep time (max_sleep_time) is set to 5. 
+The max number of square computations (max_square_calls) is set to 10.
+
+*** Starting the Scheduler Test ***
+
+Forking Child Processes
+The program creates multiple child processes using a for loop and the fork() 
+system call. For each iteration:
+If fork() returns a negative value, it indicates an error, 
+and the program exits with a failure message.
+
+If fork() returns zero, it means the program is in the child process. 
+The child process then calls the compute_and_sleep() function and exits after 
+completing its work.
+
+If fork() returns a positive value, the program is in the parent process, 
+and it continues to the next iteration of the loop to create more 
+child processes.
+
+*** Child Process Behavior (compute_and_sleep Function) ***
+Each child process:
+
+Generates Random Values:
+A random sleep_time between 1 and max_sleep_time.
+A random num_squares between 1 and max_square_calls.
+
+Sleep:
+The child process calls sleep(sleep_time * 100), converting the sleep time into 
+a duration that the xv6 system can understand. The multiplication by 100 
+ensures the sleep duration is substantial enough to notice in scheduling.
+
+Print Sleep Message:
+The process acquires a lock using acquire_lock() to ensure exclusive access to 
+the printf() function. It then prints the message: 
+"Process <pid>: Sleeping for <sleep_time> seconds." The lock is released with 
+release_lock().
+
+Compute Square:
+The process performs Square(10) a number of times equal to num_squares. 
+This simulates computation and keeps the process busy. For each computation, 
+it prints the result using printf(), acquiring and releasing the lock around 
+each print statement to avoid concurrency issues.
+
+Print Completion Message:
+The process prints: "Process <pid>: Finished computation." and releases the 
+lock. The use of locks around printf() ensures that the output from different 
+processes does not get jumbled due to concurrent access.
+
+*** Parent Process Behavior ***
+After forking all child processes, the parent process waits for each child to 
+complete using a for loop and the wait() system call. Once all child processes 
+have finished, the parent process prints: "Scheduler test completed." The 
+parent then calls cleanup_run_queue() to clean up any resources related to the 
+run queue.

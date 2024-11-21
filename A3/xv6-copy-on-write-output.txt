@@ -1,0 +1,18 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+xv6 kernel is booting
+
+hart 2 starting
+hart 1 starting
+init: starting sh
+$ cowtest
+simple: ok
+simple: ok
+three: ok
+three: ok
+three: ok
+file: eererrorro:r :r eraeda dfra iflaerdo
+irl:e dr
+$e ad fearirloerd:
+ read failed
