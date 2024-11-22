@@ -1,0 +1,56 @@
+/* Dami Adetula ola746 11279065 */
+
+commit dc749306c9551b5b087f7f50900b310e4ef5aec9
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 21 20:01:56 2024 -0600
+
+    finally working properly
+
+commit 021e78dc510cc9ea0abdbe09c1f28e7b5cb3d53a
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Nov 21 17:25:11 2024 -0600
+
+    some more changes to helper, copy/paste to modify style easier
+
+commit c4429ab12f9822cf1fbb10ebf359d3822ec0ed39
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 21 17:18:22 2024 -0600
+
+    debugging helper function
+
+commit d30e3889c21b4eab64ab978f6e41fcd134ff8a0d
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 21 16:48:51 2024 -0600
+
+    added helper function for namex, change conventions
+
+commit d19246a5ab6b0083ec65dd1b2400af48a85b4e8a
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 21 15:38:40 2024 -0600
+
+    Implemented func and modified create func in sysfile.c
+
+commit 7e632bfb639c8337b7f9f0c5aded705e9533f1cd
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 21 11:59:51 2024 -0600
+
+    Step 1 complete, have yet to implement the func itself but will do that later
+
+commit 24ce1a5b6e0bc29688916f13bf2f53d722ae45d9
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Nov 21 11:48:02 2024 -0600
+
+    Add symlinktest.c
+
+commit 3f1c88f53f450d45737f67c0b9e0578c362428b2
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 21 11:47:02 2024 -0600
+
+    Clean up
+
+commit b612d4b224cfda768983ed9b3fc3b88eaf77f6bc
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Nov 21 11:40:36 2024 -0600
+
+    intital commit for lab8
+
