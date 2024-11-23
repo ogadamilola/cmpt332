@@ -1,3 +1,7 @@
+Zach Sousa
+ZSS473
+11302830
+
 xv6 kernel is booting
 
 hart 2 starting

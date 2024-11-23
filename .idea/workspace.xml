@@ -12,8 +12,11 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="General cleanup">
-      <change afterPath="$PROJECT_DIR$/lab8/output.txt" afterDir="false" />
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Added xv6.diff">
+      <change afterPath="$PROJECT_DIR$/lab8/gitlog.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab8/output.txt" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/output.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab8/xv6.diff" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6.diff" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -106,7 +109,7 @@
       <window_info anchor="bottom" id="Vcpkg" show_stripe_button="false" />
       <window_info anchor="bottom" id="Find" />
       <window_info anchor="bottom" id="clangd" show_stripe_button="false" />
-      <window_info active="true" anchor="bottom" id="Version Control" order="0" visible="true" weight="0.18462208" />
+      <window_info anchor="bottom" id="Version Control" order="0" weight="0.18462208" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.13509992" />
       <window_info anchor="bottom" id="Terminal" order="3" weight="0.15338276" />
@@ -196,23 +199,8 @@
       <workItem from="1730763972648" duration="30000" />
       <workItem from="1730766951998" duration="4130000" />
       <workItem from="1730943313532" duration="2707000" />
-      <workItem from="1732207323366" duration="5500000" />
-    </task>
-    <task id="LOCAL-00069" summary="Changed monBusy to int">
-      <option name="closed" value="true" />
-      <created>1728437050456</created>
-      <option name="number" value="00069" />
-      <option name="presentableId" value="LOCAL-00069" />
-      <option name="project" value="LOCAL" />
-      <updated>1728437050456</updated>
-    </task>
-    <task id="LOCAL-00070" summary="Added ifndef to reader-writer-monitor">
-      <option name="closed" value="true" />
-      <created>1728441283283</created>
-      <option name="number" value="00070" />
-      <option name="presentableId" value="LOCAL-00070" />
-      <option name="project" value="LOCAL" />
-      <updated>1728441283283</updated>
+      <workItem from="1732207323366" duration="8665000" />
+      <workItem from="1732400890272" duration="5000" />
     </task>
     <task id="LOCAL-00071" summary="Fixed function prototype for Server again since im dumb">
       <option name="closed" value="true" />
@@ -590,7 +578,23 @@
       <option name="project" value="LOCAL" />
       <updated>1732219675347</updated>
     </task>
-    <option name="localTasksCounter" value="118" />
+    <task id="LOCAL-00118" summary="Finished output.txt">
+      <option name="closed" value="true" />
+      <created>1732219765085</created>
+      <option name="number" value="00118" />
+      <option name="presentableId" value="LOCAL-00118" />
+      <option name="project" value="LOCAL" />
+      <updated>1732219765085</updated>
+    </task>
+    <task id="LOCAL-00119" summary="Added xv6.diff">
+      <option name="closed" value="true" />
+      <created>1732221771402</created>
+      <option name="number" value="00119" />
+      <option name="presentableId" value="LOCAL-00119" />
+      <option name="project" value="LOCAL" />
+      <updated>1732221771402</updated>
+    </task>
+    <option name="localTasksCounter" value="120" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -620,8 +624,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="allocate_best_free error fixed where each element shared same address" />
-    <MESSAGE value="Got most of the monitor working but seg faults when removing from alloTracker" />
     <MESSAGE value="Still deadlocks but im so tired.  I need beer." />
     <MESSAGE value="Cleanup" />
     <MESSAGE value="Added provided file" />
@@ -645,7 +647,9 @@
     <MESSAGE value="Modified sysopen func" />
     <MESSAGE value="Realized syscall should've been 27 and O_NOFOLLOW 0x800" />
     <MESSAGE value="General cleanup" />
-    <option name="LAST_COMMIT_MESSAGE" value="General cleanup" />
+    <MESSAGE value="Finished output.txt" />
+    <MESSAGE value="Added xv6.diff" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added xv6.diff" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

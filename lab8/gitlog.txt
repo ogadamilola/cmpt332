@@ -1,0 +1,88 @@
+Zach Sousa
+ZSS473
+11302830
+
+commit 32bd656e58d08b9d6541d870edc4d4d8dcf2eb51
+(HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 14:42:49 2024 -0600
+
+    Added xv6.diff
+
+commit 5ef8bfaa179cbe5050dd616dbcac229d81c002cd
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 14:09:23 2024 -0600
+
+    Finished output.txt
+
+commit bc5ed2fd1d7a9121bbc470c52ee4be4cefa345e0
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 14:07:52 2024 -0600
+
+    General cleanup
+
+commit 0261f4e648340de30f0d588caa779c57f831051f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 14:06:30 2024 -0600
+
+    Realized syscall should've been 27 and O_NOFOLLOW 0x800
+
+commit b2afde182a5237da817d9cc482a2057fc5900310
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 14:04:17 2024 -0600
+
+    Modified sysopen func
+
+commit 6bc7e2cf58aa9c1f8cae96f93a03e645d66b136d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 13:10:45 2024 -0600
+
+    Moved sys_symlink func to sysfile.c and added sys_symlink to syscall.c
+
+commit 4003339d2298421293d77985a5fb15f873018979
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:43:11 2024 -0600
+
+    Added symlinktest to Makefile
+
+commit 9219d18c9c0c3b80e44e2ff23a665585e31bd2bc
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:42:29 2024 -0600
+
+    Added symlinktest.c
+
+commit bcef1ad2ccab540855098e98638c1a6efe23e6d9
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:34:32 2024 -0600
+
+    Modified sys_symlink to print params
+
+commit 95598155c9379bf43226a314876fb81debcbea6c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:31:51 2024 -0600
+
+    Added new flag O_NOFOLLOW to fcntl.h
+
+commit eab0248408fe4ec3c7184c4b59f6bb8e5d7c6722
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:27:51 2024 -0600
+
+    Added new filetype symlink to stat.h
+
+commit eead41ee7dca53fd985310a9112dc82c821c0e87
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:25:34 2024 -0600
+
+    Added necessary symlink syscall changes
+
+commit 4c21a1d487af02f52807ef5440bc664ddded507d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:22:14 2024 -0600
+
+    Cleaning up unversioned files
+
+commit 9e0c2c1ebabf5f28f7a29d6094e270b446219aec
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Nov 21 10:21:26 2024 -0600
+
+    Added xv6
