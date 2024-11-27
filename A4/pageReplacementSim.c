@@ -47,6 +47,55 @@ static RttSem sem1;
 static RttSem sem2;
 
 
+void initPageTableClock() {
+    int i;
+    for (i = 0; i < TOTAL_PAGES; i++) {
+        pageTableClock[i].pageNumber = i;
+        pageTableClock[i].inMemory = 0;
+        pageTableClock[i].isValid = 0;
+        pageTableClock[i].isReadOnly = 0;
+        pageTableClock[i].modifiedBit = 0;
+
+    }
+}
+
+void initMemoryFramesClock() {
+    int i;
+    for (i = 0; i < MAX_MEMORY_FRAMES; i++) {
+        /* no page is currently loaded */
+        memoryFramesClock[i].pageNumber = -1;
+        memoryFramesClock[i].isValid = 0;
+        memoryFramesClock[i].referenceBit = 0;
+        memoryFramesClock[i].modifiedBit = 0;
+
+    }
+}
+
+void initPageTableSC() {
+    int i;
+    for (i = 0; i < TOTAL_PAGES; i++) {
+        pageTableSC[i].pageNumber = i;
+        pageTableSC[i].inMemory = 0;
+        pageTableSC[i].isValid = 0;
+        pageTableSC[i].isReadOnly = 0;
+        pageTableSC[i].modifiedBit = 0;
+
+    }
+}
+
+void initMemoryFramesSC() {
+    int i;
+    for (i = 0; i < MAX_MEMORY_FRAMES; i++) {
+        /* no page is currently loaded */
+        memoryFramesSC[i].pageNumber = -1;
+        memoryFramesSC[i].isValid = 0;
+        memoryFramesSC[i].referenceBit = 0;
+        memoryFramesSC[i].modifiedBit = 0;
+
+    }
+}
+
+
 
 int mainp() {
 
