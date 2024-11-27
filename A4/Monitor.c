@@ -1,5 +1,5 @@
-/* Dami Adetula ola746 11279065 */
-
+/* Dami Adetula ola746 11279065 Lab 4 */
+/* Zach Sousa zss473 11302839 */
 #include <stdio.h>
 #include <stdlib.h>
 
