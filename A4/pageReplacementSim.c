@@ -8,6 +8,16 @@
 #include <RttCommon.h>
 #include <Monitor.h>
 
+#define WORD_SIZE 4 
+#define MAX_OPERATION_SIZE (PAGE_SIZE / WORD_SIZE)
+#define NUM_THREADS 5
+#define PAGE_SIZE 20
+#define MEMORY_SIZE 256
+#define TOTAL_PAGES 5
+#define NUM_OPERATIONS 1 
+#define MAX_MEMORY_FRAMES 256
+
+/* Data structure to simulate for a page */
 typedef struct {
     int pageNumber;
     int inMemory; /* Flag to indicate if page is in memory*/
@@ -16,6 +26,7 @@ typedef struct {
     int modifiedBit;
 } Page;
 
+/* Struct to simulate a MemoryFrame */
 typedef struct {
     int pageNumber;
     int isValid;
@@ -27,19 +38,24 @@ typedef struct {
 MemoryFrame memoryFramesClock[MAX_MEMORY_FRAMES];
 Page pageTableClock[TOTAL_PAGES];
 
-
 MemoryFrame memoryFramesSC[MAX_MEMORY_FRAMES];
 Page pageTableSC[TOTAL_PAGES];
 
 RttSem ClockCompletionSem;
 RttSem SCCompletionSem;
+
+/* Arrays to keep track of R/W in Clock */
 int pageReadCountClock[TOTAL_PAGES] = {0};
 int pageWriteCountClock[TOTAL_PAGES] = {0};
+
+/* Arrays to keep track of R/W in SC */
 int pageReadCountSC[TOTAL_PAGES] = {0};
 int pageWriteCountSC[TOTAL_PAGES] = {0};
 
+/* Pointers */
 int clockHand = 0;
 int secondChancePointer = 0;
+
 int totalPageFaultsClock = 0;
 int totalPageFaultsSC = 0;
 
@@ -55,7 +71,6 @@ void initPageTableClock() {
         pageTableClock[i].isValid = 0;
         pageTableClock[i].isReadOnly = 0;
         pageTableClock[i].modifiedBit = 0;
-
     }
 }
 
@@ -67,7 +82,6 @@ void initMemoryFramesClock() {
         memoryFramesClock[i].isValid = 0;
         memoryFramesClock[i].referenceBit = 0;
         memoryFramesClock[i].modifiedBit = 0;
-
     }
 }
 
@@ -79,7 +93,6 @@ void initPageTableSC() {
         pageTableSC[i].isValid = 0;
         pageTableSC[i].isReadOnly = 0;
         pageTableSC[i].modifiedBit = 0;
-
     }
 }
 
@@ -91,8 +104,35 @@ void initMemoryFramesSC() {
         memoryFramesSC[i].isValid = 0;
         memoryFramesSC[i].referenceBit = 0;
         memoryFramesSC[i].modifiedBit = 0;
-
     }
+}
+
+int convertAddressToPageNumber(int virtualAddress) {
+    return virtualAddress / PAGE_SIZE;
+}
+
+int generateZipfAddress(int numPages) {
+    double randVal;
+    double sum;
+    static double denom
+    
+    denom = 0.0;
+    if (denom == 0.0) {
+        for (int i = 1; i <= numPages; i++) {
+            denom += 1.0 / i;
+        }
+    }
+
+    randVal = ((double)rand() / RAND_MAX) * denom;
+    sum = 0.0;
+
+    for (int i = 1; i <= numPages; i++) {
+        sum += 1.0 / i;
+        if (sum >= randVal) {
+            return (i - 1) * PAGE_SIZE;
+        }
+    }
+    return 0;
 }
 
 
