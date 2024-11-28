@@ -13,6 +13,13 @@ int convertAddressToPageNumber(int virtualAddress) {
     return virtualAddress / PAGE_SIZE;
 }
 
+void writeToDisk(int pageNumber) {
+    printf("Writing page %d to disk.\n", pageNumber);
+    RttSleep(SIMULATED_DISK_WRITE_LATENCY);
+    printf("Page %d written to disk successfully.\n", pageNumber);
+}
+
+
 int generateZipfAddress(int numPages) {
     double randVal;
     double sum;
@@ -36,8 +43,6 @@ int generateZipfAddress(int numPages) {
     }
     return 0;
 }
-
-
 
 int mainp() {
     int i;
