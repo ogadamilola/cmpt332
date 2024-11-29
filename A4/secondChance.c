@@ -34,3 +34,127 @@ void initMemoryFramesSC() {
         memoryFramesSC[i].modifiedBit = 0;
     }
 }
+
+
+int secondChancePageReplacement(int requestedPage) {
+    MemoryFrame *currentFrame;
+    int frameUsed;
+    int victimPage;
+    while (1) {
+        currentFrame = &memoryFramesSC[secondChancePointer];
+
+        if (!currentFrame->isValid) {
+            /* If the frame is empty, use this frame */
+            break;
+        } else if (currentFrame->referenceBit == 0) {
+            /* Page hasn't been referenced recently, replace it */
+            break;
+        }
+
+        /* Page has been referenced, give it a second chance */
+        currentFrame->referenceBit = 0; 
+        secondChancePointer = (secondChancePointer + 1) % MAX_MEMORY_FRAMES;
+    }
+
+    /* Evict and replace the page at secondChancePointer */
+    victimPage = memoryFramesSC[secondChancePointer].pageNumber;
+    if (memoryFramesSC[secondChancePointer].isValid
+     && memoryFramesSC[secondChancePointer].modifiedBit) {
+        writeToDisk(victimPage);
+    }
+
+    memoryFramesSC[secondChancePointer].pageNumber = requestedPage;
+    memoryFramesSC[secondChancePointer].isValid = 1;
+    memoryFramesSC[secondChancePointer].referenceBit = 1;
+    memoryFramesSC[secondChancePointer].modifiedBit = 0;
+
+    frameUsed = secondChancePointer;
+    secondChancePointer = (secondChancePointer + 1) % MAX_MEMORY_FRAMES; 
+
+    return frameUsed;
+}
+
+void writePageSC(int virtualAddress, int size) {
+    int pageNumber;
+    int i;
+    int address;
+    int frameNumber;
+    Page *page;
+    RttMonEnter();
+
+    for (i = 0; i < size; i++) {
+        address = virtualAddress + (i * sizeof(int));
+        pageNumber = convertAddressToPageNumber(address);
+
+        if (pageNumber < 0 || pageNumber >= TOTAL_PAGES) {
+            printf("Invalid page reference: %d\n", pageNumber);
+            continue;
+        }
+
+        page = &pageTableSC[pageNumber];
+        if (page->inMemory) {
+            /* Page is in memory, proceed with write operation */
+            printf("WritePageSC: Writing to page: %d\n", pageNumber);
+            pageWriteCountSC[pageNumber]++;
+
+            page->modifiedBit = 1;
+
+            RttSleep(SIMULATED_WRITE_LATENCY);
+        } else {
+            /* Page fault handling */
+            printf("WritePageSC: Page fault at page: %d\n", pageNumber);
+	        totalPageFaultsSC++;
+            frameNumber = secondChancePageReplacement(pageNumber);
+            printf("WritePageSC: Loaded page %d into frame %d\
+            for writing\n", pageNumber, frameNumber);
+            page->inMemory = 1;
+            page->modifiedBit = 1;
+
+            memoryFramesSC[frameNumber].pageNumber = pageNumber;
+            memoryFramesSC[frameNumber].isValid = 1;
+            memoryFramesSC[frameNumber].modifiedBit = 1;
+        }
+    }
+
+    RttMonLeave();
+}
+
+void readPageSC(int virtualAddress, int size) {
+    int pageNumber;
+    int i;
+    int frameNumber;
+    Page *page;
+    int address;
+    RttMonEnter();
+    
+    for (i = 0; i < size; i++) {
+        address = virtualAddress + (i * sizeof(int));
+        pageNumber = convertAddressToPageNumber(address);
+
+        if (pageNumber < 0 || pageNumber >= TOTAL_PAGES) {
+            printf("Invalid page reference: %d\n", pageNumber);
+            continue;
+        }
+
+        page = &pageTableSC[pageNumber];
+
+        if (page->inMemory) {
+            /* Page is in memory, proceed with read operation */
+            printf("ReadPageSC: Reading page: %d\n", pageNumber);
+            pageReadCountSC[pageNumber]++;
+            printf("ReadPageSC: Retrieved data from page: %d\n", pageNumber);
+            RttSleep(SIMULATED_READ_LATENCY);
+        } else {
+            /* Page fault handling */
+            printf("ReadPageSC: Page fault at page: %d\n", pageNumber);
+	    totalPageFaultsSC++;
+            frameNumber = secondChancePageReplacement(pageNumber);
+            printf("ReadPageSC: Loaded page %d into frame %d\n", 
+            pageNumber, frameNumber);
+            page->inMemory = 1;
+        }
+    }
+
+    RttMonLeave();
+}
+
