@@ -1,7 +1,7 @@
 /*
  * vfifofum.c - implementation of a character based FIFO device driver
  * for CMPT 332 Lab 9 in 2023
- * NAME, NSID, Student Number
+ * Dami Adetula, ola746, 11279065
  *
  */
 
@@ -16,6 +16,12 @@
 #include <linux/types.h>
 #include <linux/uaccess.h>
 #include <linux/version.h>
+
+#define FIFO_SIZE 1024
+static char fifo[FIFO_SIZE];
+static int read_idx = 0; /* Index for reading */
+static int write_idx = 0; /* Index for writing */
+static int count = 0; /* Number of bytes in buffer */
 
 static int vfifofum_open(struct inode *, struct file *);
 static int vfifofum_release(struct inode *, struct file *);
@@ -91,8 +97,15 @@ static ssize_t vfifofum_read(struct file *file, char __user *buffer, size_t leng
 
 static ssize_t vfifofum_write(struct file *file, const char __user *buffer, size_t length, loff_t *offset)
 {
-  pr_alert("write not implmented!\n");
-  return -EINVAL;
+  size_t written = 0;
+    while (written < length && count < FIFO_SIZE) {
+        if (copy_from_user(&fifo[write_idx], &buffer[written], 1))
+            return -EFAULT;
+        write_idx = (write_idx + 1) % FIFO_SIZE;
+        written++;
+        count++;
+    }
+    return written; /* Return number of bytes written */
 }
 
 module_init(vfifofum_init); 
