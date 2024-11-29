@@ -9,23 +9,20 @@
 #define BUFFER_SIZE 1024
 #define NUM_MINORS 2
 
-struct fifo_device {
-    char buffer[BUFFER_SIZE];
-    size_t read_ptr;
-    size_t write_ptr;
-    size_t data_count;
-    struct mutex lock;
+struct fifo_buffer {
+    char buffer[FIFO_BUFFER_SIZE];
+    int head;
+    int tail;
+    int count;
+    bool open_read;
+    bool open_write;
 };
 
 
-static int fifo_open(struct inode *inode, struct file *file) {
-    int minor = iminor(inode);
-    if (minor >= NUM_MINORS) return -ENODEV;
+static struct fifo_buffer fifos[N];
 
-    file->private_data = &devices[minor];
-    return 0;
-}
+static int fifo_open(struct inode *inode, struct file *file);
+static int fifo_release(struct inode *inode, struct file *file);
+static ssize_t fifo_read(struct file *file, char __user *buf, size_t count, loff_t *offset);
+static ssize_t fifo_write(struct file *file, const char __user *buf, size_t count, loff_t *offset);
 
-static int fifo_release(struct inode *inode, struct file *file) {
-    return 0;
-}
