@@ -46,3 +46,12 @@ static int fifo_open(struct inode *inode, struct file *file) {
     return 0;
 }
 
+
+static int fifo_release(struct inode *inode, struct file *file) {
+    struct fifo_buffer *fifo = file->private_data;
+    if (iminor(inode) % 2 == 0)
+        fifo->open_write = false;
+    else
+        fifo->open_read = false;
+    return 0;
+}
