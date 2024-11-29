@@ -16,3 +16,16 @@ struct fifo_device {
     size_t data_count;
     struct mutex lock;
 };
+
+
+static int fifo_open(struct inode *inode, struct file *file) {
+    int minor = iminor(inode);
+    if (minor >= NUM_MINORS) return -ENODEV;
+
+    file->private_data = &devices[minor];
+    return 0;
+}
+
+static int fifo_release(struct inode *inode, struct file *file) {
+    return 0;
+}
