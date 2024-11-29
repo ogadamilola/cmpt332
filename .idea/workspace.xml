@@ -12,12 +12,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Added xv6.diff">
-      <change afterPath="$PROJECT_DIR$/lab8/gitlog.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/output.txt" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/output.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lab8/xv6.diff" beforeDir="false" afterPath="$PROJECT_DIR$/lab8/xv6.diff" afterDir="false" />
-    </list>
+    <list default="true" id="6c4a5137-e75c-4892-ac54-a9bf4757373a" name="Changes" comment="Added xv6.diff" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -201,6 +196,7 @@
       <workItem from="1730943313532" duration="2707000" />
       <workItem from="1732207323366" duration="8665000" />
       <workItem from="1732400890272" duration="5000" />
+      <workItem from="1732915833484" duration="6000" />
     </task>
     <task id="LOCAL-00071" summary="Fixed function prototype for Server again since im dumb">
       <option name="closed" value="true" />
