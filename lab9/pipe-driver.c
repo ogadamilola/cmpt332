@@ -26,3 +26,23 @@ static int fifo_release(struct inode *inode, struct file *file);
 static ssize_t fifo_read(struct file *file, char __user *buf, size_t count, loff_t *offset);
 static ssize_t fifo_write(struct file *file, const char __user *buf, size_t count, loff_t *offset);
 
+
+static int fifo_open(struct inode *inode, struct file *file) {
+    int minor = iminor(inode);
+    int index = minor / 2;
+
+    if (index >= N) return -ENODEV;
+
+    struct fifo_buffer *fifo = &fifos[index];
+    if (minor % 2 == 0) {
+        if (fifo->open_write) return -EBUSY;
+        fifo->open_write = true;
+    } else {
+        if (fifo->open_read) return -EBUSY;
+        fifo->open_read = true;
+    }
+
+    file->private_data = fifo;
+    return 0;
+}
+
