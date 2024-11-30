@@ -7,24 +7,28 @@
 
 void run_producer() {
     /* Open the write-only FIFO device */
-    int fd = open("/dev/vfifo0", O_WRONLY);
+    int fd;
+    const char *messages[];
+    ssize_t written; 
+    int i;
+    fd = open("/dev/vfifo0", O_WRONLY);
     if (fd < 0) {
         perror("Producer: Failed to open /dev/vfifo0");
         exit(1);
     }
 
     /* Messages to send */
-    const char *messages[] = {"testing producer",
+    messages = {"testing producer",
       "ugh", "does the pain and suffering ever end?", 
       "i keep seeing things that aren't there"};
-    for (int i = 0; i < 3; i++) {
-        ssize_t written = write(fd, messages[i], strlen(messages[i]));
+    for (i = 0; i < 3; i++) {
+        written = write(fd, messages[i], strlen(messages[i]));
         if (written < 0) {
             perror("Producer: Write failed");
             close(fd);
             exit(1);
         }
-        printf("Producer: Wrote '%s' (%zd bytes)\n", messages[i], written);
+        printf("Producer: Wrote '%s' (%lu bytes)\n", messages[i], written);
         sleep(1);
     }
 
@@ -34,16 +38,19 @@ void run_producer() {
 
 void run_consumer() {
     /* Open the read-only FIFO device */
-    int fd = open("/dev/vfifo1", O_RDONLY);
+    int fd;
+    char buffer[128];
+    ssize_t bytes_read;
+
+    fd = open("/dev/vfifo1", O_RDONLY);
     if (fd < 0) {
         perror("Consumer: Failed to open /dev/vfifo1");
         exit(1);
     }
 
-    char buffer[128];
     while (1) {
         /* Read from the FIFO device */
-        ssize_t bytes_read = read(fd, buffer, sizeof(buffer) - 1);
+        bytes_read = read(fd, buffer, sizeof(buffer) - 1);
         if (bytes_read < 0) {
             perror("Consumer: Read failed");
             close(fd);
@@ -54,7 +61,7 @@ void run_consumer() {
         }
 
         buffer[bytes_read] = '\0';
-        printf("Consumer: Read '%s' (%zd bytes)\n", buffer, bytes_read);
+        printf("Consumer: Read '%s' (%lu bytes)\n", buffer, bytes_read);
     }
 
     close(fd);
