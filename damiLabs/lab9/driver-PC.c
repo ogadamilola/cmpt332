@@ -8,9 +8,12 @@
 void run_producer() {
     /* Open the write-only FIFO device */
     int fd;
-    const char *messages[];
     ssize_t written; 
     int i;
+    const char *messages[] = {"testing producer",
+      "ugh", "does the pain and suffering ever end?", 
+      "i keep seeing things that aren't there"};
+      
     fd = open("/dev/vfifo0", O_WRONLY);
     if (fd < 0) {
         perror("Producer: Failed to open /dev/vfifo0");
@@ -18,9 +21,7 @@ void run_producer() {
     }
 
     /* Messages to send */
-    messages = {"testing producer",
-      "ugh", "does the pain and suffering ever end?", 
-      "i keep seeing things that aren't there"};
+    
     for (i = 0; i < 3; i++) {
         written = write(fd, messages[i], strlen(messages[i]));
         if (written < 0) {
