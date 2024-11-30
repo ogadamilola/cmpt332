@@ -93,8 +93,27 @@ static int vfifofum_release(struct inode *, struct file *)
 
 static ssize_t vfifofum_read(struct file *file, char __user *buffer, size_t length, loff_t *offset)
 {
-  pr_alert("read not implmented!\n");
-  return -EINVAL;
+  size_t read = 0;
+
+  if (offset) {
+    *offset = 0;
+  }
+
+  if (count == 0) {
+    return 0;
+  }
+
+  while (read < length && count > 0) {
+    if (copy_to_user(&buffer[read], &fifo[read_index], 1))
+      return -EFAULT;
+
+    read_index = (read_index + 1) % FIFO_SIZE;
+    read++;
+    count--;
+  }
+
+  return read;
+
 }
 
 static ssize_t vfifofum_write(struct file *file, const char __user *buffer, size_t length, loff_t *offset)
