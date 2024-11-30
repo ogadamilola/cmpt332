@@ -8,6 +8,7 @@ obj-m += pipe-driver.o
 
 all:
 	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
+	make driver-PC
 
 # driver-PC
 driver-PC: driver-PC.c

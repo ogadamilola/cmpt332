@@ -2,3 +2,15 @@
 
 [ 5765.345517] vfifofum was assigned major 239
 [ 5765.345756] vfifofum created as /dev/vfifofum
+
+Producer: Wrote 'testing producer
+' (17 bytes)
+Producer: Wrote 'ugh
+' (4 bytes)
+Producer: Wrote 'does the pain and suffering ever end?' (37 bytes)
+Producer: Finished writing.
+Consumer: Read 'testing producer
+ugh
+does the pain and suffering ever end?' (58 bytes)
+Consumer: No more data (EOF).
+Consumer: Finished reading.

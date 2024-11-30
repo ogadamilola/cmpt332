@@ -10,9 +10,9 @@ void run_producer() {
     int fd;
     ssize_t written; 
     int i;
-    const char *messages[] = {"testing producer",
-      "ugh", "does the pain and suffering ever end?", 
-      "i keep seeing things that aren't there"};
+    const char *messages[] = {"testing producer\n",
+      "ugh\n", "does the pain and suffering ever end?", 
+      "i keep seeing things that aren't there\n"};
       
     fd = open("/dev/vfifo0", O_WRONLY);
     if (fd < 0) {
