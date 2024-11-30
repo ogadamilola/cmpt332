@@ -91,30 +91,50 @@ static int vfifofum_release(struct inode *, struct file *)
 
 static ssize_t vfifofum_read(struct file *file, char __user *buffer, size_t length, loff_t *offset)
 {
-  if (count == 0) return 0; /* No data to read */
+  size_t read = 0;
 
-    size_t read = 0;
+    if (offset) {
+        *offset = 0; /* Reset the offset */
+    }
+
+    if (count == 0) {
+        return 0; 
+    }
+
     while (read < length && count > 0) {
+        /* Copy a byte to user space */
         if (copy_to_user(&buffer[read], &fifo[read_idx], 1))
             return -EFAULT;
+
+        /* Update read index and counter */
         read_idx = (read_idx + 1) % FIFO_SIZE;
         read++;
         count--;
     }
-    return read; /* Return number of bytes read */
+
+    return read; /* Return the number of bytes successfully read */
 }
 
 static ssize_t vfifofum_write(struct file *file, const char __user *buffer, size_t length, loff_t *offset)
 {
   size_t written = 0;
+
+    if (offset) {
+        *offset = 0; /* Reset the offset */
+    }
+
     while (written < length && count < FIFO_SIZE) {
+        /* Copy a byte from user space */
         if (copy_from_user(&fifo[write_idx], &buffer[written], 1))
             return -EFAULT;
+
+        /* Update write index and counter */
         write_idx = (write_idx + 1) % FIFO_SIZE;
         written++;
         count++;
     }
-    return written; /* Return number of bytes written */
+
+    return written; /* Return number of bytes successfully written */
 }
 
 module_init(vfifofum_init); 
