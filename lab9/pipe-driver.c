@@ -77,14 +77,14 @@ static void __exit vfifofum_exit(void)
   pr_info("vfifofum shutdown\n");
 }
 
-static int vfifofum_open(struct inode *, struct file *)
+static int vfifofum_open(struct inode *inode, struct file *file)
 {
   try_module_get(THIS_MODULE);
   return 0;
 }
 
 
-static int vfifofum_release(struct inode *, struct file *)
+static int vfifofum_release(struct inode *inode, struct file *file)
 {
   module_put(THIS_MODULE);
   return 0;

@@ -42,8 +42,7 @@ void producer() {
     int i;
 
     const char *messageList[] = {"producer test 1\n",
-      "producer test 2\n", "producer test 3\n",
-      "producer test 4\n\n"};
+      "producer test 2\n", "producer test 3\n"};
 
     fd = open("/dev/vfifo0", O_WRONLY);
     if (fd < 0) {

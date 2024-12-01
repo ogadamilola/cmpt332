@@ -1,0 +1,18 @@
+[  464.132973] vfifofum was assigned major 248
+[  464.133122] vfifofum created as /dev/vfifofum
+
+Producer: wrote 'producer test 1
+' (16 bytes)
+Producer: wrote 'producer test 2
+' (16 bytes)
+Producer: wrote 'producer test 3
+' (16 bytes)
+Producer: finished
+Consumer: end of file reached
+Consumer: finished
+Consumer: read 'producer test 1
+producer test 2
+producer test 3
+' (48 bytes)
+Consumer: end of file reached
+Consumer: finished
