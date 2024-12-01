@@ -118,8 +118,22 @@ static ssize_t vfifofum_read(struct file *file, char __user *buffer, size_t leng
 
 static ssize_t vfifofum_write(struct file *file, const char __user *buffer, size_t length, loff_t *offset)
 {
-  pr_alert("write not implmented!\n");
-  return -EINVAL;
+  size_t written = 0;
+
+  if (offset) {
+    *offset = 0;
+  }
+
+  while (written < length && count < FIFO_SIZE) {
+    if (copy_from_user(&fifo[write_index], &buffer[written], 1))
+      return -EFAULT;
+
+    write_index = (write_index + 1) % FIFO_SIZE;
+    written++;
+    count++;
+  }
+
+  return written;
 }
 
 module_init(vfifofum_init);
