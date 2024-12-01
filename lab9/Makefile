@@ -1,3 +1,7 @@
+# Zach Sousa
+# Zss473
+# 11302839
+
 CC = gcc
 CPPFLAGS = -std=gnu90 -Wall -Wextra -pedantic -g
 

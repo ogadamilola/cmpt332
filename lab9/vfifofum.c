@@ -1,7 +1,7 @@
 /*
  * vfifofum.c - implementation of a character based FIFO device driver
  * for CMPT 332 Lab 9 in 2023
- * NAME, NSID, Student Number
+ * Zach Sousa, Zss473, 11302839
  *
  */
 
