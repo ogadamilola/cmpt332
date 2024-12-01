@@ -1,0 +1,106 @@
+Zach Sousa
+Zss473
+11302839
+
+zss473@tux7:~/labs/lab9> git log
+commit 25ad1ecc739d81e4f2481cb102f83bf807f0ddf2 (HEAD -> zachlabs, origin/zachlabs)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 19:44:04 2024 -0600
+
+    Added student info to files
+
+commit 5715922ee739403cb2605423fef92246cf8e5244
+Author: zss473 <zss473@usask.ca>
+Date:   Sun Dec 1 01:40:13 2024 +0000
+
+    Finished testing
+
+commit 9c06f503debf8ba27809914c5c52e7e4dd4d2624
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 19:12:36 2024 -0600
+
+    Finished Makefile
+
+commit 6c7e059ee6a10e03b2a65de2bc3bfa07188e26c7
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 18:50:33 2024 -0600
+
+    Finished consumer func
+
+commit 8e4c6e4bc080cc85a9a6773346a6626c806c9d19
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 18:40:47 2024 -0600
+
+    Finished producer func
+
+commit c372bc7d839ee25f4a5d0ea0ee336dd11dd90c03
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 18:14:26 2024 -0600
+
+    Started on driver-PC.c
+
+commit 06a254f898db55cfba60b804ab75b186ea83c2e6
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 18:04:59 2024 -0600
+
+    Finished vfifofum_write
+
+commit 5dc2d74bc74739872d7108d9b03467e27199372f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 17:58:05 2024 -0600
+
+    Finished vfifofum_read
+
+commit 842ba7730d82e8bb686e29bc96ce0d0d3578e79e
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Sat Nov 30 17:52:01 2024 -0600
+
+    Defined global vars
+
+commit c4508d9135e8ab33d33e8e46cdc77aa4e6496ba8
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 16:18:09 2024 -0600
+
+    finished fifo_release
+
+commit 4837be7f09ccc60a16536fbb359d42831e475d5c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 16:13:15 2024 -0600
+
+    finished fifo_open
+
+commit ba166a4e8605c33fbbb2f3b6dd0de5a303af8a6c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 16:05:59 2024 -0600
+
+    Created function prototypes
+
+commit c47a92fcf729d631ed88e19643da11c6a4f45b35
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 15:50:11 2024 -0600
+
+    Started on imports and struct def for pipe-driver.c
+
+commit fa8a02613859bebe5f135d8c86436b8536601907
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 15:47:55 2024 -0600
+
+    Started on imports and struct def for pipe-driver.c
+
+commit 22dc21579967f88a9117b1d3474e3f9673a6e474
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 15:33:20 2024 -0600
+
+    Created pipe-driver.c and driver-PC.c
+
+commit bb0e34008003ac624ee362e4898f10805c7b5c3a
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 15:31:39 2024 -0600
+
+    Created Makefile
+
+commit c94e3fe438f7d0a3dfda94cbec4baefc4f7e0d5f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Fri Nov 29 15:01:05 2024 -0600
+
+    added vfifofum.c to lab9 dir
