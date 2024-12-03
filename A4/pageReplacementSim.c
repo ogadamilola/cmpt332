@@ -7,41 +7,65 @@
 #include <rtthreads.h>
 #include <RttCommon.h>
 #include <Monitor.h>
+#include <secondChance.h>
+#include <clock.h>
+#include <pageReplacementSimCommon.h>
 
 
-int convertAddressToPageNumber(int virtualAddress) {
-    return virtualAddress / PAGE_SIZE;
-}
+RTTTHREAD programThreadClock(void *arg) {
+    int i;
+    unsigned int seed;
+    int virtualAddress;
+    int size;
+    seed = time(NULL) ^ (unsigned int)(long)arg;
 
-void writeToDisk(int pageNumber) {
-    printf("Writing page %d to disk.\n", pageNumber);
-    RttSleep(SIMULATED_DISK_WRITE_LATENCY);
-    printf("Page %d written to disk successfully.\n", pageNumber);
-}
+    srand(seed);
 
-int generateZipfAddress(int numPages) {
-    double randVal;
-    double sum;
-    static double denom
-    
-    denom = 0.0;
-    if (denom == 0.0) {
-        for (int i = 1; i <= numPages; i++) {
-            denom += 1.0 / i;
+    for (i = 0; i < NUM_OPERATIONS; i++) {
+        RttP(sem1);
+        virtualAddress = rand() % (TOTAL_PAGES * PAGE_SIZE);
+        size = rand() % MAX_OPERATION_SIZE + 1;
+
+        if (rand() % 2 == 0) {
+            readPageClock(virtualAddress, size);
+        } else {
+            writePageClock(virtualAddress, size);
         }
-    }
 
-    randVal = ((double)rand() / RAND_MAX) * denom;
-    sum = 0.0;
-
-    for (int i = 1; i <= numPages; i++) {
-        sum += 1.0 / i;
-        if (sum >= randVal) {
-            return (i - 1) * PAGE_SIZE;
-        }
+        RttSleep(rand() % MAX_SLEEP_TIME);
+        RttV(sem1);
     }
-    return 0;
+    RttV(ClockCompletionSem);
+
 }
+
+RTTTHREAD programThreadSC(void *arg) {
+    int i;
+    unsigned int seed;
+    int virtualAddress;
+    int size;
+    seed = time(NULL) ^ (unsigned int)(long)arg;
+
+    srand(seed);
+
+    for (i = 0; i < NUM_OPERATIONS; i++) {
+        RttP(sem2);
+        virtualAddress = rand() % (TOTAL_PAGES * PAGE_SIZE);
+        size = rand() % MAX_OPERATION_SIZE + 1;
+
+        if (rand() % 2 == 0) {
+            readPageSC(virtualAddress, size);
+        } else {
+            writePageSC(virtualAddress, size);
+        }
+
+        RttSleep(rand() % MAX_SLEEP_TIME);
+        RttV(sem2);
+    }
+    RttV(SCCompletionSem);
+
+}
+
 
 int mainp() {
     int i;

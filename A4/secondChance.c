@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <Monitor.h>
+#include <pageReplacementSimCommon.h>
 
 MemoryFrame memoryFramesSC[MAX_MEMORY_FRAMES];
 Page pageTableSC[TOTAL_PAGES];
@@ -76,13 +77,14 @@ int secondChancePageReplacement(int requestedPage) {
     return frameUsed;
 }
 
+
 void writePageSC(int virtualAddress, int size) {
     int pageNumber;
     int i;
     int address;
     int frameNumber;
     Page *page;
-    RttMonEnter();
+    RttMonEnter(); /* Begin monitor synchronization */
 
     for (i = 0; i < size; i++) {
         address = virtualAddress + (i * sizeof(int));
@@ -98,17 +100,16 @@ void writePageSC(int virtualAddress, int size) {
             /* Page is in memory, proceed with write operation */
             printf("WritePageSC: Writing to page: %d\n", pageNumber);
             pageWriteCountSC[pageNumber]++;
-
-            page->modifiedBit = 1;
-
-            RttSleep(SIMULATED_WRITE_LATENCY);
+            page->modifiedBit = 1; /* Mark page as modified */
+            RttSleep(SIMULATED_WRITE_LATENCY); /* Simulate latency */
         } else {
             /* Page fault handling */
             printf("WritePageSC: Page fault at page: %d\n", pageNumber);
-	        totalPageFaultsSC++;
-            frameNumber = secondChancePageReplacement(pageNumber);
-            printf("WritePageSC: Loaded page %d into frame %d\
-            for writing\n", pageNumber, frameNumber);
+            handlePageFault(pageNumber, SECOND_CHANCE, &totalPageFaultsSC);
+            printf("WritePageSC: Loaded page %d into frame %d for writing\n",
+                   pageNumber, frameNumber);
+
+            /* Update page and frame metadata */
             page->inMemory = 1;
             page->modifiedBit = 1;
 
@@ -117,8 +118,11 @@ void writePageSC(int virtualAddress, int size) {
             memoryFramesSC[frameNumber].modifiedBit = 1;
         }
     }
-    RttMonLeave();
+
+    RttMonLeave(); /* End monitor synchronization */
 }
+
+
 
 void readPageSC(int virtualAddress, int size) {
     int pageNumber;
@@ -148,8 +152,7 @@ void readPageSC(int virtualAddress, int size) {
         } else {
             /* Page fault handling */
             printf("ReadPageSC: Page fault at page: %d\n", pageNumber);
-	    totalPageFaultsSC++;
-            frameNumber = secondChancePageReplacement(pageNumber);
+	    handlePageFault(pageNumber, SECOND_CHANCE, &totalPageFaultsSC);
             printf("ReadPageSC: Loaded page %d into frame %d\n", 
             pageNumber, frameNumber);
             page->inMemory = 1;

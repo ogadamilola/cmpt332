@@ -13,6 +13,9 @@
 #define NUM_OPERATIONS 1
 #define MAX_MEMORY_FRAMES 256
 
+#define CLOCK 1
+#define SECOUND_CHANCE 2
+
 /* Data structure to simulate for a page */
 typedef struct {
     int pageNumber;
@@ -30,5 +33,12 @@ typedef struct {
     int referenceBit;
     int modifiedBit;
 } MemoryFrame;
+
+
+int convertAddressToPageNumber(int virtualAddress);
+void writeToDisk(int pageNumber);
+int generateZipfAddress(int numPages);
+void handlePageFault(int pageNumber, int replacementAlgorithm, 
+		int *totalPageFaults);
 
 #endif
