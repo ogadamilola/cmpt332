@@ -44,35 +44,36 @@ void initMemoryFramesClock() {
 
 int clockPageReplacement(int requestedPage) {
     int victimPage;
+    int foundFrame = 0; /* Flag to indicate a suitable frame has been found */
 
-    while (1) {
+    while (!foundFrame) {
         if (!memoryFramesClock[clockHand].isValid ||
-                            !memoryFramesClock[clockHand].useBit) {
-            /* If the frame is empty or the use bit is not set,
-             use this frame */
-            victimPage = memoryFramesClock[clockHand].pageNumber;
-
-            if (memoryFramesClock[clockHand].isValid) {
-                printf("Evicting page %d from frame %d\n", 
-				victimPage, clockHand);
-                writeToDisk(victimPage);
-            }
-
-            /* Load the requested page into the frame */
-            memoryFramesClock[clockHand].pageNumber = requestedPage;
-            memoryFramesClock[clockHand].isValid = 1;
-            memoryFramesClock[clockHand].useBit = 1;
-            memoryFramesClock[clockHand].modifiedBit = 0;
-
-            return clockHand;
-
+            !memoryFramesClock[clockHand].useBit) {
+            /* If frame is empty or the use bit is not set, use this frame */
+            foundFrame = 1;
         } else {
             /* Clear the use bit and move to the next frame */
             memoryFramesClock[clockHand].useBit = 0;
             clockHand = (clockHand + 1) % MAX_MEMORY_FRAMES;
         }
     }
+
+    victimPage = memoryFramesClock[clockHand].pageNumber;
+
+    if (memoryFramesClock[clockHand].isValid) {
+        printf("Evicting page %d from frame %d\n", victimPage, clockHand);
+        writeToDisk(victimPage);
+    }
+
+    /* Load the requested page into the frame */
+    memoryFramesClock[clockHand].pageNumber = requestedPage;
+    memoryFramesClock[clockHand].isValid = 1;
+    memoryFramesClock[clockHand].useBit = 1;
+    memoryFramesClock[clockHand].modifiedBit = 0;
+
+    return clockHand;
 }
+
 
 void readPageClock(int virtualAddress, int size) {
     int pageNumber;
@@ -86,28 +87,27 @@ void readPageClock(int virtualAddress, int size) {
         address = virtualAddress + (i * sizeof(int));
         pageNumber = convertAddressToPageNumber(address);
 
-        if (pageNumber < 0 || pageNumber >= TOTAL_PAGES) {
-            printf("Invalid page reference: %d\n", pageNumber);
-            continue;
-        }
+        if (pageNumber >= 0 && pageNumber < TOTAL_PAGES) {
+	    page = &pageTableClock[pageNumber];
 
-        page = &pageTableClock[pageNumber];
-
-        if (page->inMemory) {
-            /* Page is in memory, proceed with read operation */
-            printf("ReadPageClock: Reading page: %d\n", pageNumber);
-            pageReadCountClock[pageNumber]++;
-            printf("ReadPageClock: Retrieved data from page: %d\n", 
-            pageNumber);
-            RttSleep(SIMULATED_READ_LATENCY);
-        } else {
-            /* Page fault handling */
-            printf("ReadPageClock: Page fault at page: %d\n", pageNumber);
-	    handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
-            printf("ReadPageClock: Loaded page %d into frame %d\n", 
+            if (page->inMemory) {
+                /* Page is in memory, proceed with read operation */
+                printf("ReadPageClock: Reading page: %d\n", pageNumber);
+                pageReadCountClock[pageNumber]++;
+                printf("ReadPageClock: Retrieved data from page: %d\n", 
+                pageNumber);
+                RttSleep(SIMULATED_READ_LATENCY);
+            } else {
+                /* Page fault handling */
+                printf("ReadPageClock: Page fault at page: %d\n", pageNumber);
+	        handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
+                printf("ReadPageClock: Loaded page %d into frame %d\n", 
 			    pageNumber, frameNumber);
-            page->inMemory = 1;
+                page->inMemory = 1;
+	    }
         }
+    } else {
+        printf("Invalid page reference: %d\n", pageNumber);
     }
     RttMonLeave();
 }
@@ -124,34 +124,34 @@ void writePageClock(int virtualAddress, int size) {
         address = virtualAddress + (i * sizeof(int));
         pageNumber = convertAddressToPageNumber(address);
 
-        if (pageNumber < 0 || pageNumber >= TOTAL_PAGES) {
-            printf("Invalid page reference: %d\n", pageNumber);
-            continue;
-        }
+        if (pageNumber >= 0 && pageNumber < TOTAL_PAGES) {
 
-        page = &pageTableClock[pageNumber];
-        if (page->inMemory) {
-            /* Page is in memory, proceed with write operation */
-            printf("WritePageClock: Writing to page: %d\n", pageNumber);
-            pageWriteCountClock[pageNumber]++;
+            page = &pageTableClock[pageNumber];
+            if (page->inMemory) {
+                /* Page is in memory, proceed with write operation */
+                printf("WritePageClock: Writing to page: %d\n", pageNumber);
+                pageWriteCountClock[pageNumber]++;
 
-            page->modifiedBit = 1;
+                page->modifiedBit = 1;
 
-            RttSleep(SIMULATED_WRITE_LATENCY);
-        } else {
-            /* Page fault handling */
-            printf("WritePageClock: Page fault at page: %d\n", pageNumber);
-	    handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
-            printf("WritePageClock: Loaded page %d into frame %d for \
+                RttSleep(SIMULATED_WRITE_LATENCY);
+            } else {
+                /* Page fault handling */
+                printf("WritePageClock: Page fault at page: %d\n", pageNumber);
+	        handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
+                printf("WritePageClock: Loaded page %d into frame %d for \
             writing\n", pageNumber, frameNumber);
-            page->inMemory = 1;
-            page->modifiedBit = 1;
+                page->inMemory = 1;
+                page->modifiedBit = 1;
 
-            memoryFramesClock[frameNumber].pageNumber = pageNumber;
-            memoryFramesClock[frameNumber].isValid = 1;
-            memoryFramesClock[frameNumber].modifiedBit = 1;
-        }
-    }
+                memoryFramesClock[frameNumber].pageNumber = pageNumber;
+                memoryFramesClock[frameNumber].isValid = 1;
+                memoryFramesClock[frameNumber].modifiedBit = 1;
+           }
+        } else {
+	    printf("Invalid page reference: %d\n", pageNumber);
+	}
+    } 
     RttMonLeave();
 }
 
