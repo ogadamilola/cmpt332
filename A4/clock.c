@@ -4,8 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <rtthreads.h>
-#include <RttCommon.h>
 #include <Monitor.h>
 #include <pageReplacementSimCommon.h>
 
@@ -105,8 +103,7 @@ void readPageClock(int virtualAddress, int size) {
         } else {
             /* Page fault handling */
             printf("ReadPageClock: Page fault at page: %d\n", pageNumber);
-	    totalPageFaultsClock++;
-            frameNumber = clockPageReplacement(pageNumber);
+	    handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
             printf("ReadPageClock: Loaded page %d into frame %d\n", 
 			    pageNumber, frameNumber);
             page->inMemory = 1;
@@ -144,8 +141,7 @@ void writePageClock(int virtualAddress, int size) {
         } else {
             /* Page fault handling */
             printf("WritePageClock: Page fault at page: %d\n", pageNumber);
-	        totalPageFaultsClock++;
-            frameNumber = clockPageReplacement(pageNumber);
+	    handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
             printf("WritePageClock: Loaded page %d into frame %d for \
             writing\n", pageNumber, frameNumber);
             page->inMemory = 1;

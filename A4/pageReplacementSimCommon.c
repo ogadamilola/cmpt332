@@ -4,9 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <rtthreads.h>
-#include <RttCommon.h>
 #include <Monitor.h>
+#include <pageReplacementSimCommon.h>
 #include <secondChance.h>
 #include <clock.h>
 
