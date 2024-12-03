@@ -158,3 +158,17 @@ void readPageSC(int virtualAddress, int size) {
     RttMonLeave();
 }
 
+
+void printSimulationResultsSC() {
+    int i;
+
+    printf("\nSimulation Results: Second Chance Replacement\n");
+    printf("===================\n");
+    for (i = 0; i < TOTAL_PAGES; i++) {
+        printf("Page %d - Reads: %d, Writes: %d\n", i, 
+			pageReadCountSC[i], pageWriteCountSC[i]);
+    }
+    printf("Total Page Faults: %d\n", totalPageFaultsSC);
+
+}
+

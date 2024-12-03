@@ -1,3 +1,6 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
 #ifndef PAGE_REPLACEMENT_SIM_COMMON_H
 #define PAGE_REPLACEMENT_SIM_COMMON_H
 
@@ -12,7 +15,8 @@
 
 /* Data structure to simulate for a page */
 typedef struct {
-    int pageNumber;                                                 int inMemory; /* Flag to indicate if page is in memory*/
+    int pageNumber;
+    int inMemory; /* Flag to indicate if page is in memory*/
     int isValid;
     int isReadOnly;
     int modifiedBit;
@@ -20,7 +24,11 @@ typedef struct {
 
 /* Struct to simulate a MemoryFrame */
 typedef struct {
-    int pageNumber;                                                 int isValid;
-    int useBit;                                                     int referenceBit;
+    int pageNumber;
+    int isValid;
+    int useBit;
+    int referenceBit;
     int modifiedBit;
 } MemoryFrame;
+
+#endif
