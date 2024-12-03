@@ -156,8 +156,18 @@ void writePageClock(int virtualAddress, int size) {
             memoryFramesClock[frameNumber].modifiedBit = 1;
         }
     }
-
     RttMonLeave();
 }
 
+void printSimulationResultsClock() {
+    int i;
+    printf("\nSimulation Results: Clock Replacement\n");
+    printf("===================\n");
+
+    for (i = 0; i < TOTAL_PAGES; i++) {
+        printf("Page %d - Reads: %d, Writes: %d\n", i, \
+         pageReadCountClock[i], pageWriteCountClock[i]);
+    }
+    printf("Total Page Faults: %d\n", totalPageFaultsClock);
+}
 

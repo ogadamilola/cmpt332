@@ -1,3 +1,6 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -34,7 +37,6 @@ void initMemoryFramesSC() {
         memoryFramesSC[i].modifiedBit = 0;
     }
 }
-
 
 int secondChancePageReplacement(int requestedPage) {
     MemoryFrame *currentFrame;
@@ -115,7 +117,6 @@ void writePageSC(int virtualAddress, int size) {
             memoryFramesSC[frameNumber].modifiedBit = 1;
         }
     }
-
     RttMonLeave();
 }
 
@@ -154,7 +155,6 @@ void readPageSC(int virtualAddress, int size) {
             page->inMemory = 1;
         }
     }
-
     RttMonLeave();
 }
 

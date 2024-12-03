@@ -19,7 +19,6 @@ void writeToDisk(int pageNumber) {
     printf("Page %d written to disk successfully.\n", pageNumber);
 }
 
-
 int generateZipfAddress(int numPages) {
     double randVal;
     double sum;
