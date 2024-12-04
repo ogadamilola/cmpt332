@@ -6,7 +6,7 @@
 #include <rtthreads.h>
 #include <RttCommon.h>
 
-#include <monitor.h>
+#include <Monitor.h>
 #include <list.h>
 
 /* Global Variables */

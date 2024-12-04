@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <time.h>
 #include <Monitor.h>
+#include <rtthreads.h>
+#include <RttCommon.h>
 #include <pageReplacementSimCommon.h>
 
 MemoryFrame memoryFramesClock[MAX_MEMORY_FRAMES];
@@ -78,9 +80,9 @@ int clockPageReplacement(int requestedPage) {
 void readPageClock(int virtualAddress, int size) {
     int pageNumber;
     int i;
-    int frameNumber;
     Page *page;
     int address;
+    int frameNumber = -1;
     RttMonEnter();
 
     for (i = 0; i < size; i++) {
@@ -105,9 +107,10 @@ void readPageClock(int virtualAddress, int size) {
 			    pageNumber, frameNumber);
                 page->inMemory = 1;
 	    }
-        }
-    } else {
+        } else {
         printf("Invalid page reference: %d\n", pageNumber);
+    }
+
     }
     RttMonLeave();
 }
@@ -116,8 +119,8 @@ void writePageClock(int virtualAddress, int size) {
     int pageNumber;
     int i;
     int address;
-    int frameNumber;
     Page *page;
+    int frameNumber = -1;
     RttMonEnter();
 
     for (i = 0; i < size; i++) {

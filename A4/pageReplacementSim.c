@@ -11,19 +11,26 @@
 #include <clock.h>
 #include <pageReplacementSimCommon.h>
 
+int threadsCompleted = 0;
+int completionConditionClock = 0;
+int completionConditionSC = 1;
+int completionCondition = 0; /* Control variable for signaling */
 
 RTTTHREAD programThreadClock(void *arg) {
     int i;
     unsigned int seed;
     int virtualAddress;
     int size;
+    double skew = 1.0;
+    
     seed = time(NULL) ^ (unsigned int)(long)arg;
 
     srand(seed);
 
     for (i = 0; i < NUM_OPERATIONS; i++) {
-        RttP(sem1);
-        virtualAddress = rand() % (TOTAL_PAGES * PAGE_SIZE);
+        RttMonEnter();
+	printf("Thread %ld: Starting operation %d\n", (long)arg, i);
+        virtualAddress = generateZipfAddress(TOTAL_PAGES, skew);
         size = rand() % MAX_OPERATION_SIZE + 1;
 
         if (rand() % 2 == 0) {
@@ -32,11 +39,17 @@ RTTTHREAD programThreadClock(void *arg) {
             writePageClock(virtualAddress, size);
         }
 
+	RttMonLeave();
         RttSleep(rand() % MAX_SLEEP_TIME);
-        RttV(sem1);
     }
-    RttV(ClockCompletionSem);
-
+    RttMonEnter();
+    threadsCompleted++;
+    printf("Thread %ld completed. threadsCompleted = %d\n", (long)arg, threadsCompleted);
+    if (threadsCompleted == NUM_THREADS) {
+	printf("All threads completed. Signaling main thread.\n");
+        RttMonSignal(completionConditionClock); /* Notify the main thread */
+    }
+    RttMonLeave();
 }
 
 RTTTHREAD programThreadSC(void *arg) {
@@ -44,13 +57,15 @@ RTTTHREAD programThreadSC(void *arg) {
     unsigned int seed;
     int virtualAddress;
     int size;
+    double skew = 1.0;
+
     seed = time(NULL) ^ (unsigned int)(long)arg;
 
     srand(seed);
 
     for (i = 0; i < NUM_OPERATIONS; i++) {
-        RttP(sem2);
-        virtualAddress = rand() % (TOTAL_PAGES * PAGE_SIZE);
+        RttMonEnter();
+        virtualAddress = generateZipfAddress(TOTAL_PAGES, skew);
         size = rand() % MAX_OPERATION_SIZE + 1;
 
         if (rand() % 2 == 0) {
@@ -59,11 +74,18 @@ RTTTHREAD programThreadSC(void *arg) {
             writePageSC(virtualAddress, size);
         }
 
+	RttMonLeave();
         RttSleep(rand() % MAX_SLEEP_TIME);
-        RttV(sem2);
     }
-    RttV(SCCompletionSem);
 
+    RttMonEnter();
+    threadsCompleted++;
+    printf("Thread %ld completed. threadsCompleted = %d\n", (long)arg, threadsCompleted);
+    if (threadsCompleted == NUM_THREADS) {
+	printf("All threads completed. Signaling main thread.\n");
+        RttMonSignal(completionConditionSC);
+    }
+    RttMonLeave();
 }
 
 
@@ -74,6 +96,14 @@ int mainp() {
     RttThreadId *threadsClock;
     RttThreadId *threadsSC;
 
+    threadsClock = (RttThreadId *)malloc(NUM_THREADS * sizeof(RttThreadId));
+    threadsSC = (RttThreadId *)malloc(NUM_THREADS * sizeof(RttThreadId));
+
+    if (threadsClock == NULL || threadsSC == NULL) {
+        fprintf(stderr, "Failed to allocate memory for thread arrays.\n");
+        exit(EXIT_FAILURE);
+    }
+
     attrsClock.startingtime = RTTZEROTIME;
     attrsClock.deadline = RTTNODEADLINE;
     attrsClock.priority = RTTHIGH;
@@ -82,14 +112,50 @@ int mainp() {
     attrsSC.deadline = RTTNODEADLINE;
     attrsSC.priority = RTTHIGH;
 
+    RttMonInit(NUM_THREADS);
+    initPageTableClock();
+    initMemoryFramesClock();
 
-    /* Placeholders in here for now */
+    printf("\nRunning simulation with Clock Page Replacement Algorithm\n");
+    for (i = 0; i < NUM_THREADS; i++) {
+        if (RttCreate(&threadsClock[i], programThreadClock, 16000, "ClockPRA",
+                      (void *)1, attrsClock, RTTUSR) != 0) {
+            fprintf(stderr, "Error creating Clock thread %d\n", i);
+            exit(EXIT_FAILURE);
+        }
+    }
 
+    RttMonEnter();
+    while (threadsCompleted < NUM_THREADS) {
+        RttMonWait(completionCondition); /* Wait for a signal from a worker thread */
+    }
+    RttMonLeave();
 
-    RttMonInit(2);
+    threadsCompleted = 0;
 
-    RttFree(threadsClock);
-    RttFree(threadsSC);
+    initPageTableSC();
+    initMemoryFramesSC();
+
+    printf("\nRunning simulation with Second Chance Page Replacement Algorithm\n");
+    for (i = 0; i < NUM_THREADS; i++) {
+        if (RttCreate(&threadsSC[i], programThreadSC, 16000, "SCPRA",
+                      (void *)2, attrsSC, RTTUSR) != 0) {
+            fprintf(stderr, "Error creating SC thread %d\n", i);
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    RttMonEnter();
+    while (threadsCompleted < NUM_THREADS) {
+        RttMonWait(completionCondition);
+    }
+    RttMonLeave();
+
+    printSimulationResultsClock();
+    printSimulationResultsSC();
+
+    free(threadsClock);
+    free(threadsSC);
 
     return 0;
 }

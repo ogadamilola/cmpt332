@@ -8,6 +8,9 @@
 #include <pageReplacementSimCommon.h>
 #include <secondChance.h>
 #include <clock.h>
+#include <rtthreads.h>
+#include <RttCommon.h>
+#include <math.h>
 
 int convertAddressToPageNumber(int virtualAddress) {
     return virtualAddress / PAGE_SIZE;
@@ -19,29 +22,36 @@ void writeToDisk(int pageNumber) {
     printf("Page %d written to disk successfully.\n", pageNumber);
 }
 
-int generateZipfAddress(int numPages) {
+int generateZipfAddress(int numPages, double s) {
     double randVal;
     double sum;
-    static double denom
+    int i;
+    static double *denom = NULL;
 
-    denom = 0.0;
-    if (denom == 0.0) {
-        for (int i = 1; i <= numPages; i++) {
-            denom += 1.0 / i;
+    /* Precompute harmonic sums for the skew factor s */
+    if (denom == NULL) {
+        denom = (double *)malloc((numPages + 1) * sizeof(double));
+        denom[0] = 0.0; /* Base case */
+        for (i = 1; i <= numPages; i++) {
+            denom[i] = denom[i - 1] + 1.0 / pow(i, s);
         }
     }
 
-    randVal = ((double)rand() / RAND_MAX) * denom;
+    /* Generate a random value scaled to the normalized range */
+    randVal = ((double)rand() / RAND_MAX) * denom[numPages];
     sum = 0.0;
 
-    for (int i = 1; i <= numPages; i++) {
-        sum += 1.0 / i;
+    /* Determine the page index corresponding to the random value */
+    for (i = 1; i <= numPages; i++) {
+        sum = denom[i];
         if (sum >= randVal) {
             return (i - 1) * PAGE_SIZE;
         }
     }
+
     return 0;
 }
+
 
 void handlePageFault(int pageNumber, int replacementAlgorithm, 
 		int *totalPageFaults) {
