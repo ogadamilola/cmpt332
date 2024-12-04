@@ -139,6 +139,7 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+	#CMPT 332 GROUP 70 Change, Fall 2024
 	$U/_bigfile\
 
 fs.img: mkfs/mkfs README $(UPROGS)
