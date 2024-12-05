@@ -120,7 +120,7 @@ int mainp() {
 
     RttMonEnter();
     while (threadsCompleted < NUM_THREADS) {
-        RttMonWait(completionCondition); /* Wait for a signal from a worker thread */
+        RttMonWait(completionConditionClock); /* Wait for a signal from a worker thread */
     }
     RttMonLeave();
 
@@ -140,9 +140,11 @@ int mainp() {
 
     RttMonEnter();
     while (threadsCompleted < NUM_THREADS) {
-        RttMonWait(completionCondition);
+        RttMonWait(completionConditionSC);
     }
     RttMonLeave();
+
+    threadsCompleted = 0;
 
     printSimulationResultsClock();
     printSimulationResultsSC();

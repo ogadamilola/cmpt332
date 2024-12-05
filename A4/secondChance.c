@@ -43,12 +43,18 @@ void initMemoryFramesSC() {
 
 int secondChancePageReplacement(int requestedPage) {
     MemoryFrame *currentFrame;
-    int frameUsed;
     int victimPage;
+    int frameUsed = -1;
+    int startPointer = secondChancePointer; /* To detect a full loop */
+    int maxIterations = MAX_MEMORY_FRAMES; /* Prevent infinite loop */
     int foundFrame = 0;
 
-    while (!foundFrame) {
+    printf("Second Chance: Starting replacement for requested page %d\n", requestedPage);
+
+    while (!foundFrame && maxIterations-- > 0) {
         currentFrame = &memoryFramesSC[secondChancePointer];
+        printf("Second Chance: Checking frame %d (isValid = %d, referenceBit = %d)\n",
+               secondChancePointer, currentFrame->isValid, currentFrame->referenceBit);
 
         if (!currentFrame->isValid || currentFrame->referenceBit == 0) {
             /* If frame is empty or reference bit is 0, use this frame */
@@ -56,27 +62,52 @@ int secondChancePageReplacement(int requestedPage) {
         } else {
             /* Page has been referenced, give it a second chance */
             currentFrame->referenceBit = 0;
-            secondChancePointer =(secondChancePointer + 1) % MAX_MEMORY_FRAMES;
+            secondChancePointer = (secondChancePointer + 1) % MAX_MEMORY_FRAMES;
+
+            /* Check if we completed a full loop */
+            if (secondChancePointer == startPointer) {
+                printf("Second Chance: Completed a full cycle without finding a frame.\n");
+            }
         }
+    }
+
+    if (!foundFrame) {
+        printf("Second Chance: Failed to find a replacement frame after full cycle.\n");
+        return -1;
     }
 
     /* Evict and replace the page at secondChancePointer */
     victimPage = memoryFramesSC[secondChancePointer].pageNumber;
-    if (memoryFramesSC[secondChancePointer].isValid
-     && memoryFramesSC[secondChancePointer].modifiedBit) {
+
+    if (memoryFramesSC[secondChancePointer].isValid) {
+        printf("Second Chance: Evicting page %d from frame %d\n",
+               victimPage, secondChancePointer);
+    }
+
+    if (memoryFramesSC[secondChancePointer].isValid &&
+        memoryFramesSC[secondChancePointer].modifiedBit) {
+        printf("Second Chance: Writing modified page %d to disk before eviction\n",
+               victimPage);
         writeToDisk(victimPage);
     }
 
+    /* Replace the victim page with the requested page */
     memoryFramesSC[secondChancePointer].pageNumber = requestedPage;
     memoryFramesSC[secondChancePointer].isValid = 1;
     memoryFramesSC[secondChancePointer].referenceBit = 1;
     memoryFramesSC[secondChancePointer].modifiedBit = 0;
 
     frameUsed = secondChancePointer;
-    secondChancePointer = (secondChancePointer + 1) % MAX_MEMORY_FRAMES; 
+
+    /* Advance the pointer for the next replacement */
+    secondChancePointer = (secondChancePointer + 1) % MAX_MEMORY_FRAMES;
+
+    printf("Second Chance: Placed requested page %d into frame %d\n", requestedPage, frameUsed);
 
     return frameUsed;
 }
+
+
 
 void writePageSC(int virtualAddress, int size) {
     int pageNumber;
