@@ -58,6 +58,7 @@ int generateZipfAddress(int numPages, double s) {
 
 int handlePageFault(int pageNumber, int replacementAlgorithm, int *totalPageFaults) {
     int frameNumber = -1;
+    printf("handlePageFault: Processing page fault for pageNumber = %d\n", pageNumber);
 
     (*totalPageFaults)++;
 
@@ -69,6 +70,7 @@ int handlePageFault(int pageNumber, int replacementAlgorithm, int *totalPageFaul
         printf("Invalid replacement algorithm specified.\n");
     }
 
+    printf("handlePageFault: Frame assigned = %d\n", frameNumber);
     return frameNumber;
 }
 

@@ -114,7 +114,7 @@ void RttMonEnter() {
 void RttMonLeave() {
     int pr, vr;
     QItem *removed_item;
-
+    
     /* aquire the mutex */
     pr = RttP(mutex);
     if (pr == RTTFAILED) {

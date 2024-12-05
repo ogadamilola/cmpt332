@@ -84,9 +84,6 @@ void writePageSC(int virtualAddress, int size) {
     int address;
     Page *page;
     int frameNumber = -1;
-    printf("Thread entering monitor at writePageSC.\n");
-    RttMonEnter();
-    printf("Thread entered monitor at writePageSC.\n");
 
     for (i = 0; i < size; i++) {
         address = virtualAddress + (i * sizeof(int));
@@ -123,9 +120,6 @@ void writePageSC(int virtualAddress, int size) {
             printf("Invalid page reference: %d\n", pageNumber);
         }
     }
-    printf("Exiting monitor at writePageSC.\n");
-    RttMonLeave();
-    printf("Thread exited monitor at writePageSC.\n");
 }
 
 
@@ -135,9 +129,6 @@ void readPageSC(int virtualAddress, int size) {
     Page *page;
     int address;
     int frameNumber = -1;
-    printf("Thread entering monitor at readPageSC.\n");
-    RttMonEnter();
-    printf("Thread entered monitor at readPageSC.\n");
 
     for (i = 0; i < size; i++) {
         address = virtualAddress + (i * sizeof(int));
@@ -167,9 +158,6 @@ void readPageSC(int virtualAddress, int size) {
             printf("Invalid page reference: %d\n", pageNumber);
         }
     }
-    printf("Exiting monitor at readPageSC.\n");
-    RttMonLeave();
-    printf("Thread exited monitor at readPageSC.\n");
 }
 
 void printSimulationResultsSC() {

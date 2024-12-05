@@ -44,37 +44,49 @@ void initMemoryFramesClock() {
     }
 }
 
-int clockPageReplacement(int requestedPage) {
-    int victimPage;
-    int foundFrame = 0; /* Flag to indicate a suitable frame has been found */
+int clockPageReplacement(int pageNumber) {
+    int foundFrame = 0;
+    int maxIterations = MAX_MEMORY_FRAMES; /* Prevent infinite looping */
 
-    while (!foundFrame) {
-        if (!memoryFramesClock[clockHand].isValid ||
-            !memoryFramesClock[clockHand].useBit) {
-            /* If frame is empty or the use bit is not set, use this frame */
+    printf("Clock Page Replacement: Starting for pageNumber = %d\n", pageNumber);
+
+    while (!foundFrame && maxIterations-- > 0) {
+        printf("Clock Pointer: %d, Valid: %d, UseBit: %d\n",
+               clockHand, memoryFramesClock[clockHand].isValid,
+               memoryFramesClock[clockHand].useBit);
+
+        if (!memoryFramesClock[clockHand].isValid || !memoryFramesClock[clockHand].useBit) {
             foundFrame = 1;
+            printf("Clock Page Replacement: Found frame at clockHand = %d\n", clockHand);
+
+            /* Evict the current page if it's valid */
+            if (memoryFramesClock[clockHand].isValid) {
+                printf("Clock Page Replacement: Evicting page %d from frame %d\n",
+                       memoryFramesClock[clockHand].pageNumber, clockHand);
+                pageTableClock[memoryFramesClock[clockHand].pageNumber].inMemory = 0;
+            }
+
+            /* Assign the new page to this frame */
+            memoryFramesClock[clockHand].pageNumber = pageNumber;
+            memoryFramesClock[clockHand].isValid = 1;
+            memoryFramesClock[clockHand].useBit = 1; /* Set the useBit for the new page */
         } else {
-            /* Clear the use bit and move to the next frame */
+            /* Reset the useBit and move to the next frame */
             memoryFramesClock[clockHand].useBit = 0;
             clockHand = (clockHand + 1) % MAX_MEMORY_FRAMES;
         }
     }
 
-    victimPage = memoryFramesClock[clockHand].pageNumber;
-
-    if (memoryFramesClock[clockHand].isValid) {
-        printf("Evicting page %d from frame %d\n", victimPage, clockHand);
-        writeToDisk(victimPage);
+    if (maxIterations <= 0) {
+        printf("Clock Page Replacement: Failed to find a suitable frame. Returning -1.\n");
+        return -1;
     }
 
-    /* Load the requested page into the frame */
-    memoryFramesClock[clockHand].pageNumber = requestedPage;
-    memoryFramesClock[clockHand].isValid = 1;
-    memoryFramesClock[clockHand].useBit = 1;
-    memoryFramesClock[clockHand].modifiedBit = 0;
-
+    /* Return the index of the selected frame */
+    printf("Clock Page Replacement: Selected frame = %d\n", clockHand);
     return clockHand;
 }
+
 
 void readPageClock(int virtualAddress, int size) {
     int pageNumber;
@@ -83,19 +95,9 @@ void readPageClock(int virtualAddress, int size) {
     int address;
     int frameNumber = -1;
 
-    printf("readPageClock: size = %d\n", size);
-    printf("readPageClock: virtualAddress = %d\n", virtualAddress);
-    printf("Thread entering monitor at readPageClock.\n");
-    RttMonEnter();
-    printf("Thread entered monitor at readPageClock.\n");
-
     for (i = 0; i < size; i++) {
-	printf("Starting readPageClock with size = %d\n", size);
         address = virtualAddress + (i * sizeof(int));
-	printf("Calculated address = %d\n", address);
         pageNumber = convertAddressToPageNumber(address);
-	printf("Got pageNumber = %d from convertAddressToPageNumber.\n", pageNumber);
-        printf("readPageClock: Iteration %d of %d\n", i + 1, size);
 
         if (pageNumber >= 0 && pageNumber < TOTAL_PAGES) {
             page = &pageTableClock[pageNumber];
@@ -104,28 +106,24 @@ void readPageClock(int virtualAddress, int size) {
                 printf("ReadPageClock: Reading page %d\n", pageNumber);
                 pageReadCountClock[pageNumber]++;
                 printf("ReadPageClock: Retrieved data from page %d\n", pageNumber);
-                /* RttSleep(SIMULATED_READ_LATENCY); */
+                RttSleep(SIMULATED_READ_LATENCY);
             } else {
-		printf("Enetering handle page fault\n");
                 printf("ReadPageClock: Page fault at page %d\n", pageNumber);
                 frameNumber = handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
-		printf("Exiting Handle page fault");
 
                 if (frameNumber >= 0) {
                     printf("ReadPageClock: Loaded page %d into frame %d\n", pageNumber, frameNumber);
                     page->inMemory = 1;
                 } else {
                     printf("ReadPageClock: Failed to handle page fault for page %d\n", pageNumber);
+		    break;
                 }
             }
         } else {
             printf("Invalid page reference: %d\n", pageNumber);
+	    break;
         }
     }
-
-    printf("Exiting readPageClock\n");
-    RttMonLeave();
-    printf("Thread exited monitor at readPageClock.\n");
 }
 
 
@@ -135,10 +133,6 @@ void writePageClock(int virtualAddress, int size) {
     int address;
     Page *page;
     int frameNumber = -1;
-
-    printf("Thread entering monitor at writePageClock.\n");
-    RttMonEnter();
-    printf("Thread entered monitor at writePageClock.\n");
 
     for (i = 0; i < size; i++) {
         address = virtualAddress + (i * sizeof(int));
@@ -152,7 +146,7 @@ void writePageClock(int virtualAddress, int size) {
                 printf("WritePageClock: Writing to page %d\n", pageNumber);
                 pageWriteCountClock[pageNumber]++;
                 page->modifiedBit = 1;
-                /* RttSleep(SIMULATED_WRITE_LATENCY); */
+                RttSleep(SIMULATED_WRITE_LATENCY);
             } else {
                 printf("WritePageClock: Page fault at page %d\n", pageNumber);
                 frameNumber = handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
@@ -173,10 +167,6 @@ void writePageClock(int virtualAddress, int size) {
             printf("Invalid page reference: %d\n", pageNumber);
         }
     }
-
-    printf("Exiting writePageClock\n");
-    RttMonLeave();
-    printf("Thread exited monitor at writePageClock.\n");
 }
 
 
