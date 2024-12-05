@@ -9,6 +9,7 @@
 #include <RttCommon.h>
 #include <pageReplacementSimCommon.h>
 
+/* Arrays of page table/memory frames */
 MemoryFrame memoryFramesClock[MAX_MEMORY_FRAMES];
 Page pageTableClock[TOTAL_PAGES];
 
@@ -17,11 +18,14 @@ Page pageTableClock[TOTAL_PAGES];
 int pageReadCountClock[TOTAL_PAGES] = {0};
 int pageWriteCountClock[TOTAL_PAGES] = {0};
 
-
+/* Pointer to the current position in the circular queue of frames */
 int clockHand = 0;
+
+/* Total page faults that occured */
 int totalPageFaultsClock = 0;
 
-
+/* Initializes the page table for the Clock algorithm.
+   Sets default values indicating pages are not in memory. */
 void initPageTableClock() {
     int i;
     for (i = 0; i < TOTAL_PAGES; i++) {
@@ -33,6 +37,8 @@ void initPageTableClock() {
     }
 }
 
+/* Initializes the memory frames for the Clock algorithm.
+   Clears all frames, leaving no pages loaded. */
 void initMemoryFramesClock() {
     int i;
     for (i = 0; i < MAX_MEMORY_FRAMES; i++) {
@@ -44,32 +50,44 @@ void initMemoryFramesClock() {
     }
 }
 
+/* Implements the Clock page replacement algorithm.
+   Evicts and replaces pages in memory during a page fault.
+   Parameters:
+     - pageNumber: The page number being requested.
+   Returns:
+     - The frame number assigned to the requested page. */
 int clockPageReplacement(int pageNumber) {
     int foundFrame = 0;
     int maxIterations = MAX_MEMORY_FRAMES; /* Prevent infinite looping */
 
-    printf("Clock Page Replacement: Starting for pageNumber = %d\n", pageNumber);
+    printf("Clock Page Replacement: Starting for pageNumber = %d\n", 
+		    pageNumber);
 
     while (!foundFrame && maxIterations-- > 0) {
         printf("Clock Pointer: %d, Valid: %d, UseBit: %d\n",
                clockHand, memoryFramesClock[clockHand].isValid,
                memoryFramesClock[clockHand].useBit);
 
-        if (!memoryFramesClock[clockHand].isValid || !memoryFramesClock[clockHand].useBit) {
+        if (!memoryFramesClock[clockHand].isValid || 
+			!memoryFramesClock[clockHand].useBit) {
             foundFrame = 1;
-            printf("Clock Page Replacement: Found frame at clockHand = %d\n", clockHand);
+            printf("Clock Page Replacement: Found frame at clockHand = %d\n", 
+			    clockHand);
 
             /* Evict the current page if it's valid */
             if (memoryFramesClock[clockHand].isValid) {
-                printf("Clock Page Replacement: Evicting page %d from frame %d\n",
+                printf("Clock Page Replacement: ");
+		printf("Evicting page %d from frame %d\n",
                        memoryFramesClock[clockHand].pageNumber, clockHand);
-                pageTableClock[memoryFramesClock[clockHand].pageNumber].inMemory = 0;
+                pageTableClock[memoryFramesClock[clockHand].pageNumber].
+			inMemory = 0;
             }
 
             /* Assign the new page to this frame */
             memoryFramesClock[clockHand].pageNumber = pageNumber;
             memoryFramesClock[clockHand].isValid = 1;
-            memoryFramesClock[clockHand].useBit = 1; /* Set the useBit for the new page */
+            memoryFramesClock[clockHand].useBit = 1; /* Set the useBit 
+							for the new page */
         } else {
             /* Reset the useBit and move to the next frame */
             memoryFramesClock[clockHand].useBit = 0;
@@ -78,7 +96,8 @@ int clockPageReplacement(int pageNumber) {
     }
 
     if (maxIterations <= 0) {
-        printf("Clock Page Replacement: Failed to find a suitable frame. Returning -1.\n");
+        printf("Clock Page Replacement: ");
+	printf("Failed to find a suitable frame. Returning -1.\n");
         return -1;
     }
 
@@ -87,7 +106,13 @@ int clockPageReplacement(int pageNumber) {
     return clockHand;
 }
 
-
+/* Handles reading data from a page using the Clock algorithm.
+   Triggers a page fault and replacement if the page is not in memory.
+   Parameters:
+     - virtualAddress: The virtual address of the page being accessed.
+     - size: The number of words being read.
+   Returns:
+     - Nothing. */
 void readPageClock(int virtualAddress, int size) {
     int pageNumber;
     int i;
@@ -105,28 +130,37 @@ void readPageClock(int virtualAddress, int size) {
             if (page->inMemory) {
                 printf("ReadPageClock: Reading page %d\n", pageNumber);
                 pageReadCountClock[pageNumber]++;
-                printf("ReadPageClock: Retrieved data from page %d\n", pageNumber);
+                printf("ReadPageClock: Retrieved data from page %d\n", 
+				pageNumber);
                 RttSleep(SIMULATED_READ_LATENCY);
             } else {
                 printf("ReadPageClock: Page fault at page %d\n", pageNumber);
-                frameNumber = handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
+                frameNumber = handlePageFault(pageNumber, CLOCK, 
+				&totalPageFaultsClock);
 
                 if (frameNumber >= 0) {
-                    printf("ReadPageClock: Loaded page %d into frame %d\n", pageNumber, frameNumber);
+                    printf("ReadPageClock: Loaded page %d into frame %d\n", 
+				    pageNumber, frameNumber);
                     page->inMemory = 1;
                 } else {
-                    printf("ReadPageClock: Failed to handle page fault for page %d\n", pageNumber);
-		    break;
+                    printf("ReadPageClock: ");
+		    printf("Failed to handle page fault for page %d\n", 
+				    pageNumber);
                 }
             }
         } else {
             printf("Invalid page reference: %d\n", pageNumber);
-	    break;
         }
     }
 }
 
-
+/* Handles writing data to a page using the Clock algorithm.
+   Triggers a page fault and replacement if the page is not in memory.
+   Parameters:
+     - virtualAddress: The virtual address of the page being accessed.
+     - size: The number of words being written.
+   Returns:
+     - Nothing. */
 void writePageClock(int virtualAddress, int size) {
     int pageNumber;
     int i;
@@ -149,10 +183,12 @@ void writePageClock(int virtualAddress, int size) {
                 RttSleep(SIMULATED_WRITE_LATENCY);
             } else {
                 printf("WritePageClock: Page fault at page %d\n", pageNumber);
-                frameNumber = handlePageFault(pageNumber, CLOCK, &totalPageFaultsClock);
+                frameNumber = handlePageFault(pageNumber, CLOCK, 
+				&totalPageFaultsClock);
 
                 if (frameNumber >= 0 && frameNumber < MAX_MEMORY_FRAMES) {
-                    printf("WritePageClock: Loaded page %d into frame %d\n", pageNumber, frameNumber);
+                    printf("WritePageClock: Loaded page %d into frame %d\n", 
+				    pageNumber, frameNumber);
                     page->inMemory = 1;
                     page->modifiedBit = 1;
 
@@ -160,7 +196,8 @@ void writePageClock(int virtualAddress, int size) {
                     memoryFramesClock[frameNumber].isValid = 1;
                     memoryFramesClock[frameNumber].modifiedBit = 1;
                 } else {
-                    printf("WritePageClock: Invalid frame number: %d\n", frameNumber);
+                    printf("WritePageClock: Invalid frame number: %d\n", 
+				    frameNumber);
                 }
             }
         } else {
@@ -169,11 +206,12 @@ void writePageClock(int virtualAddress, int size) {
     }
 }
 
-
+/* Prints simulation results for the Clock algorithm.
+   Includes read/write counts and total page faults. */
 void printSimulationResultsClock() {
     int i;
     printf("\nSimulation Results: Clock Replacement\n");
-    printf("===================\n");
+    printf("=======================================\n");
 
     for (i = 0; i < TOTAL_PAGES; i++) {
         printf("Page %d - Reads: %d, Writes: %d\n", i, \

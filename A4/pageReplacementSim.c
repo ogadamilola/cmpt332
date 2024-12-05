@@ -32,7 +32,7 @@ RTTTHREAD programThreadClock(void *arg) {
         virtualAddress = generateZipfAddress(TOTAL_PAGES, skew);
 	size = rand() % MAX_OPERATION_SIZE + 1;
 
-        if (rand() % 2 == 0) {
+        if (rand() % 100 < 70) {
             readPageClock(virtualAddress, size);
         } else {
             writePageClock(virtualAddress, size);
@@ -64,7 +64,7 @@ RTTTHREAD programThreadSC(void *arg) {
         virtualAddress = generateZipfAddress(TOTAL_PAGES, skew);
         size = rand() % MAX_OPERATION_SIZE + 1;
 
-        if (rand() % 2 == 0) {
+        if (rand() % 100 < 70) {
             readPageSC(virtualAddress, size);
         } else {
             writePageSC(virtualAddress, size);

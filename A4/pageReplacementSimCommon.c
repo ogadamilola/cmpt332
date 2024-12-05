@@ -12,20 +12,40 @@
 #include <RttCommon.h>
 #include <math.h>
 
+/* Converts a virtual address to a page number based on the page size.
+   Parameters:
+     - virtualAddress: The virtual address to be converted.
+   Returns:
+     - The calculated page number. */
 int convertAddressToPageNumber(int virtualAddress) {
     int pageNum;
     printf("Converting address %d to page number.\n", virtualAddress);
     pageNum = virtualAddress/PAGE_SIZE;
-    printf("Converted address %d to page number %d.\n", virtualAddress, pageNum);
+    printf("Converted address %d to page number %d.\n", virtualAddress, 
+		    pageNum);
+    /* Yes I know I could have done this with  
+     * return vA/P_S, this is just for the sake of clarity */
     return pageNum;
 }
 
+/* Simulates writing a page to disk with a delay.
+   Parameters:
+     - pageNumber: The number of the page being written to disk.
+   Returns:
+     - Nothing. */
 void writeToDisk(int pageNumber) {
     printf("Writing page %d to disk.\n", pageNumber);
     RttSleep(SIMULATED_DISK_WRITE_LATENCY);
     printf("Page %d written to disk successfully.\n", pageNumber);
 }
 
+/* Generates virtual addresses following a Zipf distribution.
+   Simulates realistic memory access patterns.
+   Parameters:
+     - numPages: The total number of pages.
+     - s: The skew factor for the Zipf distribution.
+   Returns:
+     - A virtual address. */
 int generateZipfAddress(int numPages, double s) {
     double randVal;
     double sum;
@@ -56,9 +76,19 @@ int generateZipfAddress(int numPages, double s) {
     return 0;
 }
 
-int handlePageFault(int pageNumber, int replacementAlgorithm, int *totalPageFaults) {
+/* Handles page faults by selecting a frame using the specified replacement 
+   algorithm. Updates the total fault count.
+   Parameters:
+     - pageNumber: The page number causing the fault.
+     - replacementAlgorithm: The algorithm to use (Clock or Second Chance).
+     - totalPageFaults: Pointer to the counter for total page faults.
+   Returns:
+     - The frame number assigned to the requested page. */
+int handlePageFault(int pageNumber, int replacementAlgorithm, 
+		int *totalPageFaults) {
     int frameNumber = -1;
-    printf("handlePageFault: Processing page fault for pageNumber = %d\n", pageNumber);
+    printf("handlePageFault: Processing page fault for pageNumber = %d\n", 
+		    pageNumber);
 
     (*totalPageFaults)++;
 
