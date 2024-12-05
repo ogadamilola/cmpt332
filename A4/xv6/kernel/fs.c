@@ -383,38 +383,81 @@ static uint
 bmap(struct inode *ip, uint bn)
 {
   uint addr, *a;
-  /* CMPT 332 GROUP 70 Change, Fall 2024 */
   struct buf *bp, *dbp;
 
-  if(bn < NDIRECT){
-    if((addr = ip->addrs[bn]) == 0){
+  if (bn >= MAXFILE) {
+    panic("bmap: out of range");
+  }
+
+  if (bn < NDIRECT) {
+    if ((addr = ip->addrs[bn]) == 0) {
       addr = balloc(ip->dev);
-      if(addr == 0)
+      if (addr == 0)
         return 0;
       ip->addrs[bn] = addr;
     }
     return addr;
   }
+
   bn -= NDIRECT;
 
-  if(bn < NINDIRECT){
-    /* Load indirect block, allocating if necessary. */
-    if((addr = ip->addrs[NDIRECT]) == 0){
+  if (bn < NINDIRECT) {
+    if ((addr = ip->addrs[NDIRECT]) == 0) {
       addr = balloc(ip->dev);
-      if(addr == 0)
+      if (addr == 0)
         return 0;
       ip->addrs[NDIRECT] = addr;
     }
     bp = bread(ip->dev, addr);
-    a = (uint*)bp->data;
-    if((addr = a[bn]) == 0){
+    a = (uint *)bp->data;
+    if ((addr = a[bn]) == 0) {
       addr = balloc(ip->dev);
-      if(addr){
+      if (addr) {
         a[bn] = addr;
         log_write(bp);
       }
     }
     brelse(bp);
+    return addr;
+  }
+
+  bn -= NINDIRECT;
+
+  if (bn < NINDIRECT * NINDIRECT) {
+    if ((addr = ip->addrs[NDIRECT + 1]) == 0) {
+      addr = balloc(ip->dev);
+      if (addr == 0)
+        return 0;
+      ip->addrs[NDIRECT + 1] = addr;
+    }
+    bp = bread(ip->dev, addr);
+    uint *doubly_indirect = (uint *)bp->data;
+
+    uint idx1 = bn / NINDIRECT;
+    uint idx2 = bn % NINDIRECT;
+
+    if ((addr = doubly_indirect[idx1]) == 0) {
+      addr = balloc(ip->dev);
+      if (addr == 0) {
+        brelse(bp);
+        return 0;
+      }
+      doubly_indirect[idx1] = addr;
+      log_write(bp);
+    }
+    brelse(bp);
+
+    dbp = bread(ip->dev, addr);
+    uint *singly_indirect = (uint *)dbp->data;
+    if ((addr = singly_indirect[idx2]) == 0) {
+      addr = balloc(ip->dev);
+      if (addr) {
+        singly_indirect[idx2] = addr;
+        log_write(dbp);
+      }
+    }
+    brelse(dbp);
+
     return addr;
   }
 
