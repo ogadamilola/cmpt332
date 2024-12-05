@@ -26,7 +26,8 @@ struct inode {
   short minor;
   short nlink;
   uint size;
-  uint addrs[NDIRECT+1];
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  uint addrs[NDIRECT+2];
 };
 
 /* map major device number to device functions. */
