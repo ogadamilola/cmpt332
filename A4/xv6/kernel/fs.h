@@ -24,8 +24,10 @@ struct superblock {
 
 #define FSMAGIC 0x10203040
 
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
 #define NDIRECT 11
 #define NINDIRECT (BSIZE / sizeof(uint))
+/* CMPT 332 GROUP 70 Change, Fall 2024 */
 #define MAXFILE (NDIRECT + NINDIRECT + NINDIRECT * NINDIRECT)
 
 /* On-disk inode structure */
