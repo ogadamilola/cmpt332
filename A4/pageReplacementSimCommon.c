@@ -13,7 +13,11 @@
 #include <math.h>
 
 int convertAddressToPageNumber(int virtualAddress) {
-    return virtualAddress / PAGE_SIZE;
+    int pageNum;
+    printf("Converting address %d to page number.\n", virtualAddress);
+    pageNum = virtualAddress/PAGE_SIZE;
+    printf("Converted address %d to page number %d.\n", virtualAddress, pageNum);
+    return pageNum;
 }
 
 void writeToDisk(int pageNumber) {
@@ -52,22 +56,19 @@ int generateZipfAddress(int numPages, double s) {
     return 0;
 }
 
+int handlePageFault(int pageNumber, int replacementAlgorithm, int *totalPageFaults) {
+    int frameNumber = -1;
 
-void handlePageFault(int pageNumber, int replacementAlgorithm, 
-		int *totalPageFaults) {
-    int frameNumber;
+    (*totalPageFaults)++;
 
-    (*totalPageFaults)++; /* Increment page fault counter */
-
-    /* Select the appropriate page replacement algorithm */
     if (replacementAlgorithm == CLOCK) {
         frameNumber = clockPageReplacement(pageNumber);
     } else if (replacementAlgorithm == SECOND_CHANCE) {
         frameNumber = secondChancePageReplacement(pageNumber);
     } else {
         printf("Invalid replacement algorithm specified.\n");
-        return;
     }
 
-    printf("Page %d loaded into frame %d\n", pageNumber, frameNumber);
+    return frameNumber;
 }
+

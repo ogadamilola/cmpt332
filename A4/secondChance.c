@@ -78,14 +78,15 @@ int secondChancePageReplacement(int requestedPage) {
     return frameUsed;
 }
 
-
 void writePageSC(int virtualAddress, int size) {
     int pageNumber;
     int i;
     int address;
     Page *page;
     int frameNumber = -1;
+    printf("Thread entering monitor at writePageSC.\n");
     RttMonEnter();
+    printf("Thread entered monitor at writePageSC.\n");
 
     for (i = 0; i < size; i++) {
         address = virtualAddress + (i * sizeof(int));
@@ -98,30 +99,34 @@ void writePageSC(int virtualAddress, int size) {
                 /* Page is in memory, proceed with write operation */
                 printf("WritePageSC: Writing to page: %d\n", pageNumber);
                 pageWriteCountSC[pageNumber]++;
-                page->modifiedBit = 1; /* Mark page as modified */
-                RttSleep(SIMULATED_WRITE_LATENCY); /* Simulate latency */
+                page->modifiedBit = 1;
+                RttSleep(SIMULATED_WRITE_LATENCY);
             } else {
                 /* Page fault handling */
                 printf("WritePageSC: Page fault at page: %d\n", pageNumber);
-                handlePageFault(pageNumber, SECOND_CHANCE, &totalPageFaultsSC);
-                printf("WritePageSC: Loaded page %d into frame %d for \
-		writing\n", pageNumber, frameNumber);
+                frameNumber = handlePageFault(pageNumber, SECOND_CHANCE, &totalPageFaultsSC);
+                if (frameNumber >= 0) {
+                    printf("WritePageSC: Loaded page %d into frame %d for writing\n", pageNumber, frameNumber);
 
-                /* Update page and frame metadata */
-                page->inMemory = 1;
-                page->modifiedBit = 1;
+                    /* Update page and frame metadata */
+                    page->inMemory = 1;
+                    page->modifiedBit = 1;
 
-                memoryFramesSC[frameNumber].pageNumber = pageNumber;
-                memoryFramesSC[frameNumber].isValid = 1;
-                memoryFramesSC[frameNumber].modifiedBit = 1;
+                    memoryFramesSC[frameNumber].pageNumber = pageNumber;
+                    memoryFramesSC[frameNumber].isValid = 1;
+                    memoryFramesSC[frameNumber].modifiedBit = 1;
+                } else {
+                    printf("WritePageSC: Failed to handle page fault for page %d\n", pageNumber);
+                }
             }
-        } else{
-	    printf("Invalid page reference: %d\n", pageNumber);
-	}
+        } else {
+            printf("Invalid page reference: %d\n", pageNumber);
+        }
     }
-    RttMonLeave(); 
+    printf("Exiting monitor at writePageSC.\n");
+    RttMonLeave();
+    printf("Thread exited monitor at writePageSC.\n");
 }
-
 
 
 void readPageSC(int virtualAddress, int size) {
@@ -130,38 +135,42 @@ void readPageSC(int virtualAddress, int size) {
     Page *page;
     int address;
     int frameNumber = -1;
+    printf("Thread entering monitor at readPageSC.\n");
     RttMonEnter();
-    
+    printf("Thread entered monitor at readPageSC.\n");
+
     for (i = 0; i < size; i++) {
         address = virtualAddress + (i * sizeof(int));
         pageNumber = convertAddressToPageNumber(address);
 
         if (pageNumber >= 0 && pageNumber < TOTAL_PAGES) {
-          
-            page = &pageTableSC[pageNumber];
 
+            page = &pageTableSC[pageNumber];
             if (page->inMemory) {
                 /* Page is in memory, proceed with read operation */
                 printf("ReadPageSC: Reading page: %d\n", pageNumber);
                 pageReadCountSC[pageNumber]++;
-                printf("ReadPageSC: Retrieved data from page: %d\n", 
-				pageNumber);
+                printf("ReadPageSC: Retrieved data from page: %d\n", pageNumber);
                 RttSleep(SIMULATED_READ_LATENCY);
             } else {
                 /* Page fault handling */
                 printf("ReadPageSC: Page fault at page: %d\n", pageNumber);
-	        handlePageFault(pageNumber, SECOND_CHANCE, &totalPageFaultsSC);
-                printf("ReadPageSC: Loaded page %d into frame %d\n", 
-                pageNumber, frameNumber);
-                page->inMemory = 1;
+                frameNumber = handlePageFault(pageNumber, SECOND_CHANCE, &totalPageFaultsSC);
+                if (frameNumber >= 0) {
+                    printf("ReadPageSC: Loaded page %d into frame %d\n", pageNumber, frameNumber);
+                    page->inMemory = 1;
+                } else {
+                    printf("ReadPageSC: Failed to handle page fault for page %d\n", pageNumber);
+                }
             }
-    } else {
-        printf("Invalid page reference: %d\n", pageNumber);
+        } else {
+            printf("Invalid page reference: %d\n", pageNumber);
+        }
     }
+    printf("Exiting monitor at readPageSC.\n");
     RttMonLeave();
-    }
+    printf("Thread exited monitor at readPageSC.\n");
 }
-
 
 void printSimulationResultsSC() {
     int i;

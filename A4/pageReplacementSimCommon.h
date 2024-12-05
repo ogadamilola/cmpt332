@@ -5,8 +5,9 @@
 #define PAGE_REPLACEMENT_SIM_COMMON_H
 
 #define WORD_SIZE 4
-#define MAX_OPERATION_SIZE (PAGE_SIZE / WORD_SIZE)
-#define NUM_THREADS 2
+#define MAX_OPERATION_SIZE 1
+/* (PAGE_SIZE / WORD_SIZE) */
+#define NUM_THREADS 5
 #define PAGE_SIZE 20
 #define MEMORY_SIZE 256
 #define TOTAL_PAGES 5
@@ -42,7 +43,7 @@ typedef struct {
 int convertAddressToPageNumber(int virtualAddress);
 void writeToDisk(int pageNumber);
 int generateZipfAddress(int numPages, double s);
-void handlePageFault(int pageNumber, int replacementAlgorithm, 
+int handlePageFault(int pageNumber, int replacementAlgorithm, 
 		int *totalPageFaults);
 
 #endif
