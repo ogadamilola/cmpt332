@@ -1,0 +1,63 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Implementing Big Files in xv6
+
+*** Overview ***
+The purpose of this project is to increase the maximum size of xv6 files.
+Using Double-Indirect blocks we will increase the longest files block size,
+from 268 blocks to 256*256+256+11 or 65803 blocks.
+
+*** Architecture ***
+
+Current Architecture:
+Each inode contains
+-12 direct blocks and
+-1 single-indirect block that contains 256 block numbers.
+
+New Architecture:
+Modify inode to contain
+-11 direct blocks (reduced from 12 to make room
+for one double-indirect block)
+-1 single-indirect
+-1 double-indirect block which points to 256 single-indirect
+blocks each containing 256 block numbers.
+
+*** Key Changes ***
+
+1. Update Param.h Filesize value to 200000
+2. Add +2 to addrs[] index for inode and dinode to make room for new
+   double-indirect block.
+3. Update NDIRECT, NINDIRECT, and MAXFILE constants so xv6 understands new
+   block counts and sizes.
+4. Update bmap() and itrunc() functions to handle double-indirect blocks.
+
+*** Implementation ***
+FILESIZE = 200000 in params.h
+
+addrs[NDIRECT+2] in fs.h and file.h
+
+NDIRECT = 11 in fs.h
+NDINDIRECT = (NINDIRECT * NINDIRECT) in fs.h
+MAXFILE = (NDIRECT + NINDIRECT + NDINDIRECT) in fs.h
+
+bmap()
+Adjust the block number for double-indirect addressing.
+Check and allocate the double-indirect block.
+Compute the outer and inner indexes to locate the target data block.
+Check and allocate a single-indirect block.
+Check and allocate a data block.
+Return the physical address of the target data block.
+
+itrunc()
+Check if the double-indirect block exists.
+Traverse each single-indirect block referenced.
+Free all data blocks referenced.
+Free the single-indirect blocks.
+Free the double-indirect block.
+
+*** Testing ***
+
+Rebuild fs.img
+Run bigfile and confirm it creates 65,803 blocks.
+Run usertests and confirm it passes all tests.
