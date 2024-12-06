@@ -1,0 +1,330 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Running test with parameters:
+WORD_SIZE=4, NUM_THREADS=1
+PAGE_SIZE=32, MEMORY_SIZE=128
+TOTAL_PAGES=10
+NUM_OPERATIONS=5
+MAX_MEMORY_FRAMES=8, Skew=1.0
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 13, Writes: 6
+Page 1 - Reads: 0, Writes: 10
+Page 2 - Reads: 26, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 0, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 6
+Page 8 - Reads: 0, Writes: 6
+Page 9 - Reads: 3, Writes: 0
+Total Page Faults: 6
+Read Rate: 840.00%
+Write Rate: 560.00%
+Page Fault Rate: 120.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 12, Writes: 5
+Page 1 - Reads: 6, Writes: 37
+Page 2 - Reads: 13, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 0, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 28, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 4
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 80.00%
+
+Running test with parameters:
+WORD_SIZE=4, NUM_THREADS=2
+PAGE_SIZE=64, MEMORY_SIZE=256
+TOTAL_PAGES=15
+NUM_OPERATIONS=10
+MAX_MEMORY_FRAMES=16, Skew=1.5
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 18, Writes: 0
+Page 1 - Reads: 20, Writes: 0
+Page 2 - Reads: 16, Writes: 0
+Page 3 - Reads: 0, Writes: 20
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 8, Writes: 0
+Page 6 - Reads: 9, Writes: 0
+Page 7 - Reads: 0, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 6
+Read Rate: 1420.00%
+Write Rate: 400.00%
+Page Fault Rate: 120.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 18, Writes: 26
+Page 1 - Reads: 14, Writes: 0
+Page 2 - Reads: 0, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 5, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 7
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 17, Writes: 6
+Total Page Faults: 5
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 100.00%
+
+Running test with parameters:
+WORD_SIZE=4, NUM_THREADS=4
+PAGE_SIZE=128, MEMORY_SIZE=512
+TOTAL_PAGES=20
+NUM_OPERATIONS=20
+MAX_MEMORY_FRAMES=32, Skew=2.0
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 18, Writes: 26
+Page 1 - Reads: 14, Writes: 0
+Page 2 - Reads: 0, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 5, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 7
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 17, Writes: 6
+Total Page Faults: 5
+Read Rate: 1080.00%
+Write Rate: 780.00%
+Page Fault Rate: 100.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 19, Writes: 16
+Page 1 - Reads: 6, Writes: 0
+Page 2 - Reads: 14, Writes: 0
+Page 3 - Reads: 29, Writes: 0
+Page 4 - Reads: 0, Writes: 4
+Page 5 - Reads: 11, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 3, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 7
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 140.00%
+
+Running test with parameters:
+WORD_SIZE=4, NUM_THREADS=3
+PAGE_SIZE=64, MEMORY_SIZE=256
+TOTAL_PAGES=10
+NUM_OPERATIONS=15
+MAX_MEMORY_FRAMES=8, Skew=0.8
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 6, Writes: 35
+Page 1 - Reads: 24, Writes: 0
+Page 2 - Reads: 11, Writes: 0
+Page 3 - Reads: 5, Writes: 0
+Page 4 - Reads: 0, Writes: 17
+Page 5 - Reads: 5, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 6
+Read Rate: 1020.00%
+Write Rate: 1040.00%
+Page Fault Rate: 120.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 0, Writes: 0
+Page 1 - Reads: 23, Writes: 7
+Page 2 - Reads: 4, Writes: 0
+Page 3 - Reads: 15, Writes: 8
+Page 4 - Reads: 6, Writes: 0
+Page 5 - Reads: 0, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 4
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 80.00%
+
+Running test with parameters:
+WORD_SIZE=4, NUM_THREADS=5
+PAGE_SIZE=128, MEMORY_SIZE=512
+TOTAL_PAGES=30
+NUM_OPERATIONS=25
+MAX_MEMORY_FRAMES=16, Skew=1.2
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 11, Writes: 29
+Page 1 - Reads: 5, Writes: 10
+Page 2 - Reads: 0, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 8, Writes: 17
+Page 5 - Reads: 0, Writes: 8
+Page 6 - Reads: 0, Writes: 32
+Page 7 - Reads: 11, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 6
+Read Rate: 700.00%
+Write Rate: 1920.00%
+Page Fault Rate: 120.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 35, Writes: 2
+Page 1 - Reads: 0, Writes: 26
+Page 2 - Reads: 0, Writes: 8
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 6, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 26, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 6
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 120.00%
+
+Running test with parameters:
+WORD_SIZE=8, NUM_THREADS=2
+PAGE_SIZE=256, MEMORY_SIZE=1024
+TOTAL_PAGES=40
+NUM_OPERATIONS=50
+MAX_MEMORY_FRAMES=64, Skew=2.5
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 50, Writes: 0
+Page 1 - Reads: 0, Writes: 32
+Page 2 - Reads: 0, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 26, Writes: 0
+Page 6 - Reads: 9, Writes: 0
+Page 7 - Reads: 0, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 4
+Read Rate: 1700.00%
+Write Rate: 640.00%
+Page Fault Rate: 80.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 50, Writes: 0
+Page 1 - Reads: 0, Writes: 32
+Page 2 - Reads: 0, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 26, Writes: 0
+Page 6 - Reads: 9, Writes: 0
+Page 7 - Reads: 0, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 4
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 80.00%
+
+Running test with parameters:
+WORD_SIZE=8, NUM_THREADS=6
+PAGE_SIZE=512, MEMORY_SIZE=2048
+TOTAL_PAGES=50
+NUM_OPERATIONS=100
+MAX_MEMORY_FRAMES=128, Skew=3.0
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 17, Writes: 0
+Page 1 - Reads: 20, Writes: 26
+Page 2 - Reads: 0, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 0, Writes: 11
+Page 5 - Reads: 9, Writes: 0
+Page 6 - Reads: 19, Writes: 0
+Page 7 - Reads: 10, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 0, Writes: 0
+Total Page Faults: 6
+Read Rate: 1500.00%
+Write Rate: 740.00%
+Page Fault Rate: 120.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 44, Writes: 7
+Page 1 - Reads: 0, Writes: 7
+Page 2 - Reads: 0, Writes: 0
+Page 3 - Reads: 9, Writes: 5
+Page 4 - Reads: 0, Writes: 0
+Page 5 - Reads: 0, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 0
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 5, Writes: 0
+Total Page Faults: 4
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 80.00%
+
+Running test with parameters:
+WORD_SIZE=4, NUM_THREADS=8
+PAGE_SIZE=64, MEMORY_SIZE=128
+TOTAL_PAGES=10
+NUM_OPERATIONS=10
+MAX_MEMORY_FRAMES=4, Skew=0.5
+
+Simulation Results: Clock Replacement
+=======================================
+Page 0 - Reads: 16, Writes: 6
+Page 1 - Reads: 16, Writes: 0
+Page 2 - Reads: 35, Writes: 0
+Page 3 - Reads: 8, Writes: 0
+Page 4 - Reads: 3, Writes: 0
+Page 5 - Reads: 0, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 4
+Page 8 - Reads: 0, Writes: 0
+Page 9 - Reads: 21, Writes: 0
+Total Page Faults: 7
+Read Rate: 1980.00%
+Write Rate: 200.00%
+Page Fault Rate: 140.00%
+
+Simulation Results: Second Chance Replacement
+===============================================
+Page 0 - Reads: 16, Writes: 5
+Page 1 - Reads: 33, Writes: 0
+Page 2 - Reads: 8, Writes: 0
+Page 3 - Reads: 0, Writes: 0
+Page 4 - Reads: 4, Writes: 0
+Page 5 - Reads: 0, Writes: 0
+Page 6 - Reads: 0, Writes: 0
+Page 7 - Reads: 0, Writes: 0
+Page 8 - Reads: 40, Writes: 0
+Page 9 - Reads: 10, Writes: 0
+Total Page Faults: 6
+Read Rate: 0.00%
+Write Rate: 0.00%
+Page Fault Rate: 120.00%

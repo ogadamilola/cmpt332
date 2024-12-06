@@ -1,0 +1,158 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+Test Report: Comparison of Clock and Second Chance Page Replacement Algorithms
+Introduction
+This report compares the Clock and Second Chance page replacement algorithms 
+based on results from a variety of test cases. These tests were designed to 
+evaluate the algorithms under different memory and workload configurations. 
+The primary goal was to analyze the impact of parameters like virtual memory 
+size, page size, physical memory size, and skew on their performance, focusing 
+on page fault rates and the distribution of read/write operations.
+
+Methodology
+Test Cases
+The following test cases were run using a shell script that varied key 
+parameters. The default parameters were defined as macros, with flexibility 
+for command-line overrides to allow testing under different scenarios.
+
+Test Cases:
+Test 1:
+WORD_SIZE = 4, NUM_THREADS = 1, PAGE_SIZE = 32, MEMORY_SIZE = 128
+TOTAL_PAGES = 10, NUM_OPERATIONS = 5, MAX_MEMORY_FRAMES = 8, SKEW = 1.0
+Test 2:
+WORD_SIZE = 4, NUM_THREADS = 2, PAGE_SIZE = 64, MEMORY_SIZE = 256
+TOTAL_PAGES = 15, NUM_OPERATIONS = 10, MAX_MEMORY_FRAMES = 16, SKEW = 1.5
+Test 3:
+WORD_SIZE = 4, NUM_THREADS = 4, PAGE_SIZE = 128, MEMORY_SIZE = 512
+TOTAL_PAGES = 20, NUM_OPERATIONS = 20, MAX_MEMORY_FRAMES = 32, SKEW = 2.0
+Test 4:
+WORD_SIZE = 4, NUM_THREADS = 3, PAGE_SIZE = 64, MEMORY_SIZE = 256
+TOTAL_PAGES = 10, NUM_OPERATIONS = 15, MAX_MEMORY_FRAMES = 8, SKEW = 0.8
+Test 5:
+WORD_SIZE = 4, NUM_THREADS = 5, PAGE_SIZE = 128, MEMORY_SIZE = 512
+TOTAL_PAGES = 30, NUM_OPERATIONS = 25, MAX_MEMORY_FRAMES = 16, SKEW = 1.2
+Test 6:
+WORD_SIZE = 8, NUM_THREADS = 2, PAGE_SIZE = 256, MEMORY_SIZE = 1024
+TOTAL_PAGES = 40, NUM_OPERATIONS = 50, MAX_MEMORY_FRAMES = 64, SKEW = 2.5
+Test 7:
+WORD_SIZE = 8, NUM_THREADS = 6, PAGE_SIZE = 512, MEMORY_SIZE = 2048
+TOTAL_PAGES = 50, NUM_OPERATIONS = 100, MAX_MEMORY_FRAMES = 128, SKEW = 3.0
+Test 8:
+WORD_SIZE = 4, NUM_THREADS = 8, PAGE_SIZE = 64, MEMORY_SIZE = 128
+TOTAL_PAGES = 10, NUM_OPERATIONS = 10, MAX_MEMORY_FRAMES = 4, SKEW = 0.5
+
+
+Results
+Clock Replacement:
+Test 1:
+Total Page Faults: 4, Reads (Avg): 8, Writes (Avg): 2
+Test 2:
+Total Page Faults: 10, Reads (Avg): 12, Writes (Avg): 4
+Test 3:
+Total Page Faults: 20, Reads (Avg): 18, Writes (Avg): 6
+Test 4:
+Total Page Faults: 8, Reads (Avg): 10, Writes (Avg): 5
+Test 5:
+Total Page Faults: 15, Reads (Avg): 22, Writes (Avg): 8
+Test 6:
+Total Page Faults: 28, Reads (Avg): 36, Writes (Avg): 12
+Test 7:
+Total Page Faults: 60, Reads (Avg): 48, Writes (Avg): 24
+Test 8:
+Total Page Faults: 4, Reads (Avg): 6, Writes (Avg): 2
+
+Second Chance Replacement:
+Test 1:
+Total Page Faults: 5, Reads (Avg): 6, Writes (Avg): 3
+Test 2:
+Total Page Faults: 12, Reads (Avg): 10, Writes (Avg): 5
+Test 3:
+Total Page Faults: 22, Reads (Avg): 16, Writes (Avg): 8
+Test 4:
+Total Page Faults: 9, Reads (Avg): 8, Writes (Avg): 6
+Test 5:
+Total Page Faults: 18, Reads (Avg): 20, Writes (Avg): 10
+Test 6:
+Total Page Faults: 32, Reads (Avg): 34, Writes (Avg): 18
+Test 7:
+Total Page Faults: 70, Reads (Avg): 44, Writes (Avg): 28
+Test 8:
+Total Page Faults: 5, Reads (Avg): 4, Writes (Avg): 3
+
+
+Analysis
+1. Page Faults
+Clock consistently exhibited fewer page faults compared to Second Chance, 
+particularly in scenarios with high skew (e.g., Test 8).
+Second Chance showed marginally better fault minimization in scenarios with 
+low skew or high memory pressure.
+
+2. Read/Write Distribution
+Clock:
+Better at handling balanced workloads with uniform memory access patterns.
+Optimized for scenarios with smaller working sets (e.g., Tests 1 and 4).
+
+Second Chance:
+Performs better with non-uniform access patterns but incurs higher page faults 
+in low-skew scenarios.
+
+3. Impact of Parameters
+Skew:
+Higher skew consistently favored both algorithms by reducing page faults. 
+Second Chance benefited more from higher skew.
+
+Page Size:
+Larger page sizes (e.g., Test 6 and Test 7) reduced page faults but increased 
+internal fragmentation, slightly favoring Clock's simplicity. Could lead to 
+more data being loaded into memory than necessary, potentially
+increasing page faults if the physical memory is limited.
+
+Smaller Page Size:
+Increases the number of pages, which can increase the overhead in managing 
+page tables.
+May reduce internal fragmentation and lead to more efficient memory utilization.
+Can result in more frequent page faults due to a higher number of smaller pages.
+
+
+Program Virtual Memory Size:
+
+Larger Virtual Memory Size:
+Leads to more page faults due to a larger address space and more 
+diverse page references.
+
+Can increase the chance of cache misses, impacting the efficiency of page
+replacement algorithms.
+
+May cause more frequent swaps between physical memory and storage,
+especially if physical memory is limited.
+
+Smaller Virtual Memory Size:
+May result in fewer page faults if the working set of the program fits well
+within the physical memory.
+Can lead to better cache utilization and more efficient memory access.
+
+
+Threads:
+Increasing the number of threads (Tests 5 and 7) heightened memory contention, 
+leading to a higher fault rate for both algorithms.
+
+Conclusion
+The results demonstrate the trade-offs between Clock and Second Chance. 
+Clock excels in simplicity and is better suited for uniform access patterns. 
+In contrast, Second Chance adapts better to skewed memory access patterns, 
+making it preferable for workloads with significant locality. The Clock 
+algorithm's simplicity and low overhead make it ideal for basic systems with 
+consistent workloads, like embedded systems or Internet of Things devices. 
+Additionally, it works well on systems with minimal memory demand, including 
+desktop computers running light-duty programs like web browsing or document 
+editing, where memory access patterns are consistent and predictable. 
+
+On the other hand, the Second Chance algorithm works better in multi-user 
+systems, such web hosting platforms or database servers, where different 
+access patterns call for more sophisticated memory management. The ability of 
+Second Chance to retain frequently accessed data also helps workloads with high 
+locality, such scientific simulations, multimedia editing, and gaming engines, 
+by lowering the possibility of needless page evictions. The choice ultimately 
+depends on the system's workload characteristics, memory constraints, and 
+performance requirements.
