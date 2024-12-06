@@ -20,7 +20,7 @@
 #define SIMULATED_WRITE_LATENCY 0 /* all zero cause i dont wanna die before */
 #define SIMULATED_DISK_WRITE_LATENCY 0 /* i see the end results */
 #define SKEW 1.0 /* zipf skew */
-#define RESULTS_FILE "PartA.results.txt" /* output file for testing */
+#define RESULTS_FILE "PartA.Results.txt" /* output file for testing */
 
 /* Data structure to simulate for a page */
 typedef struct {
