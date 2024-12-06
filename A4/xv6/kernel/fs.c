@@ -383,36 +383,32 @@ static uint
 bmap(struct inode *ip, uint bn)
 {
   uint addr, *a;
-  struct buf *bp, *dbp;
+  struct buf *bp;
 
-  if (bn >= MAXFILE) {
-    panic("bmap: out of range");
-  }
-
-  if (bn < NDIRECT) {
-    if ((addr = ip->addrs[bn]) == 0) {
+  if(bn < NDIRECT){
+    if((addr = ip->addrs[bn]) == 0){
       addr = balloc(ip->dev);
-      if (addr == 0)
+      if(addr == 0)
         return 0;
       ip->addrs[bn] = addr;
     }
     return addr;
   }
-
   bn -= NDIRECT;
 
-  if (bn < NINDIRECT) {
-    if ((addr = ip->addrs[NDIRECT]) == 0) {
+  if(bn < NINDIRECT){
+    /* Load indirect block, allocating if necessary. */
+    if((addr = ip->addrs[NDIRECT]) == 0){
       addr = balloc(ip->dev);
-      if (addr == 0)
+      if(addr == 0)
         return 0;
       ip->addrs[NDIRECT] = addr;
     }
     bp = bread(ip->dev, addr);
-    a = (uint *)bp->data;
-    if ((addr = a[bn]) == 0) {
+    a = (uint*)bp->data;
+    if((addr = a[bn]) == 0){
       addr = balloc(ip->dev);
-      if (addr) {
+      if(addr){
         a[bn] = addr;
         log_write(bp);
       }
@@ -421,75 +417,94 @@ bmap(struct inode *ip, uint bn)
     return addr;
   }
 
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
   bn -= NINDIRECT;
 
   if (bn < NINDIRECT * NINDIRECT) {
     if ((addr = ip->addrs[NDIRECT + 1]) == 0) {
       addr = balloc(ip->dev);
-      if (addr == 0)
+      if(addr == 0)
         return 0;
       ip->addrs[NDIRECT + 1] = addr;
     }
     bp = bread(ip->dev, addr);
-    uint *doubly_indirect = (uint *)bp->data;
+    a = (uint *)bp->data;
 
-    uint idx1 = bn / NINDIRECT;
-    uint idx2 = bn % NINDIRECT;
+    uint outer_index = bn / NINDIRECT;
+    uint inner_index = bn % NINDIRECT;
 
-    if ((addr = doubly_indirect[idx1]) == 0) {
+    if ((addr = a[outer_index]) == 0) {
       addr = balloc(ip->dev);
-      if (addr == 0) {
-        brelse(bp);
-        return 0;
-      }
-      doubly_indirect[idx1] = addr;
+      a[outer_index] = addr;
       log_write(bp);
     }
     brelse(bp);
 
-    dbp = bread(ip->dev, addr);
-    uint *singly_indirect = (uint *)dbp->data;
-    if ((addr = singly_indirect[idx2]) == 0) {
-      addr = balloc(ip->dev);
-      if (addr) {
-        singly_indirect[idx2] = addr;
-        log_write(dbp);
-      }
-    }
-    brelse(dbp);
+    bp = bread(ip->dev, addr);
+    a = (uint *)bp->data;
 
+    if ((addr = a[inner_index]) == 0) {
+      addr = balloc(ip->dev);
+      a[inner_index] = addr;
+      log_write(bp);
+    }
+    brelse(bp);
     return addr;
   }
 
   panic("bmap: out of range");
+  return -1;
 }
+
 
 /* Truncate inode (discard contents). */
 /* Caller must hold ip->lock. */
 void
 itrunc(struct inode *ip)
 {
-  int i, j;
-  struct buf *bp;
-  uint *a;
+  uint i, j, k;
+  struct buf *bp, *bp2;
+  uint *a, *a2;
 
-  for(i = 0; i < NDIRECT; i++){
-    if(ip->addrs[i]){
+  for (i = 0; i < NDIRECT; i++) {
+    if (ip->addrs[i]) {
       bfree(ip->dev, ip->addrs[i]);
       ip->addrs[i] = 0;
     }
   }
 
-  if(ip->addrs[NDIRECT]){
+  if (ip->addrs[NDIRECT]) {
     bp = bread(ip->dev, ip->addrs[NDIRECT]);
-    a = (uint*)bp->data;
-    for(j = 0; j < NINDIRECT; j++){
-      if(a[j])
+    a = (uint *)bp->data;
+    for (j = 0; j < NINDIRECT; j++) {
+      if (a[j])
         bfree(ip->dev, a[j]);
     }
     brelse(bp);
     bfree(ip->dev, ip->addrs[NDIRECT]);
     ip->addrs[NDIRECT] = 0;
+  }
+
+  /* CMPT 332 GROUP 70 Change, Fall 2024 */
+  if (ip->addrs[NDIRECT + 1]) {
+    bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
+    a = (uint *)bp->data;
+    for (j = 0; j < NINDIRECT; j++) {
+      if (a[j]) {
+        bp2 = bread(ip->dev, a[j]);
+        a2 = (uint *)bp2->data;
+        for (k = 0; k < NINDIRECT; k++) {
+          if (a2[k]) {
+            bfree(ip->dev, a2[k]);
+          }
+        }
+        brelse(bp2);
+        bfree(ip->dev, a[j]);
+      }
+    }
+    brelse(bp);
+    bfree(ip->dev, ip->addrs[NDIRECT + 1]);
+    ip->addrs[NDIRECT + 1] = 0;
   }
 
   ip->size = 0;
