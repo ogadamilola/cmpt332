@@ -2,7 +2,7 @@
 /* Zach Sousa zss473 11302839 */
 
 Test Report: Comparison of Clock and Second Chance Page Replacement Algorithms
-Introduction
+
 This report compares the Clock and Second Chance page replacement algorithms 
 based on results from a variety of test cases. These tests were designed to 
 evaluate the algorithms under different memory and workload configurations. 
