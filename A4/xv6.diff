@@ -1,0 +1,142 @@
+diff -ru /student/zss473/labs/xv6/kernel/file.h xv6/kernel/file.h
+--- /student/zss473/labs/xv6/kernel/file.h	2024-12-05 16:46:47.488701562 -0600
++++ xv6/kernel/file.h	2024-12-05 16:48:55.167583650 -0600
+@@ -26,7 +26,8 @@
+   short minor;
+   short nlink;
+   uint size;
+-  uint addrs[NDIRECT+1];
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  uint addrs[NDIRECT+2];
+ };
+ 
+ /* map major device number to device functions. */
+diff -ru /student/zss473/labs/xv6/kernel/fs.c xv6/kernel/fs.c
+--- /student/zss473/labs/xv6/kernel/fs.c	2024-10-29 08:53:06.264338665 -0600
++++ xv6/kernel/fs.c	2024-12-05 22:04:13.880260978 -0600
+@@ -417,6 +417,41 @@
+     return addr;
+   }
+ 
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  bn -= NINDIRECT;
++
++  if (bn < NINDIRECT * NINDIRECT) {
++    if ((addr = ip->addrs[NDIRECT + 1]) == 0) {
++      addr = balloc(ip->dev);
++      if(addr == 0)
++        return 0;
++      ip->addrs[NDIRECT + 1] = addr;
++    }
++    bp = bread(ip->dev, addr);
++    a = (uint *)bp->data;
++
++    uint outer_index = bn / NINDIRECT;
++    uint inner_index = bn % NINDIRECT;
++
++    if ((addr = a[outer_index]) == 0) {
++      addr = balloc(ip->dev);
++      a[outer_index] = addr;
++      log_write(bp);
++    }
++    brelse(bp);
++
++    bp = bread(ip->dev, addr);
++    a = (uint *)bp->data;
++
++    if ((addr = a[inner_index]) == 0) {
++      addr = balloc(ip->dev);
++      a[inner_index] = addr;
++      log_write(bp);
++    }
++    brelse(bp);
++    return addr;
++  }
++
+   panic("bmap: out of range");
+ }
+ 
+@@ -448,6 +483,28 @@
+     ip->addrs[NDIRECT] = 0;
+   }
+ 
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  if (ip->addrs[NDIRECT + 1]) {
++    bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
++    a = (uint *)bp->data;
++    for (j = 0; j < NINDIRECT; j++) {
++      if (a[j]) {
++        bp2 = bread(ip->dev, a[j]);
++        a2 = (uint *)bp2->data;
++        for (k = 0; k < NINDIRECT; k++) {
++          if (a2[k]) {
++            bfree(ip->dev, a2[k]);
++          }
++        }
++        brelse(bp2);
++        bfree(ip->dev, a[j]);
++      }
++    }
++    brelse(bp);
++    bfree(ip->dev, ip->addrs[NDIRECT + 1]);
++    ip->addrs[NDIRECT + 1] = 0;
++  }
++
+   ip->size = 0;
+   iupdate(ip);
+ }
+diff -ru /student/zss473/labs/xv6/kernel/fs.h xv6/kernel/fs.h
+--- /student/zss473/labs/xv6/kernel/fs.h	2024-10-29 08:53:06.264338665 -0600
++++ xv6/kernel/fs.h	2024-12-05 11:27:41.503795104 -0600
+@@ -24,9 +24,12 @@
+ 
+ #define FSMAGIC 0x10203040
+ 
+-#define NDIRECT 12
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define NDIRECT 11
+ #define NINDIRECT (BSIZE / sizeof(uint))
+-#define MAXFILE (NDIRECT + NINDIRECT)
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define NDINDIRECT (NINDIRECT * NINDIRECT)
++#define MAXFILE (NDIRECT + NINDIRECT + NDINDIRECT)
+ 
+ /* On-disk inode structure */
+ struct dinode {
+@@ -35,7 +38,8 @@
+   short minor;          /* Minor device number (T_DEVICE only) */
+   short nlink;          /* Number of links to inode in file system */
+   uint size;            /* Size of file (bytes) */
+-  uint addrs[NDIRECT+1];   /* Data block addresses */
++  /* CMPT 332 GROUP 70 Change, Fall 2024 */
++  uint addrs[NDIRECT+2];   /* Data block addresses */
+ };
+ 
+ /* Inodes per block. */
+diff -ru /student/zss473/labs/xv6/kernel/param.h xv6/kernel/param.h
+--- /student/zss473/labs/xv6/kernel/param.h	2024-10-29 08:53:06.280338534 -0600
++++ xv6/kernel/param.h	2024-12-04 01:36:48.601739074 -0600
+@@ -9,7 +9,8 @@
+ #define MAXOPBLOCKS  10  /* max # of blocks any FS op writes */
+ #define LOGSIZE      (MAXOPBLOCKS*3)  /* max data blocks in on-disk log */
+ #define NBUF         (MAXOPBLOCKS*3)  /* size of disk block cache */
+-#define FSSIZE       2000  /* size of file system in blocks */
++/* CMPT 332 GROUP 70 Change, Fall 2024 */
++#define FSSIZE       200000  /* size of file system in blocks */
+ #define MAXPATH      128   /* maximum file path name */
+ #define USERSTACK    1     /* user stack pages */
+ 
+Only in xv6: ls
+diff -ru /student/zss473/labs/xv6/Makefile xv6/Makefile
+--- /student/zss473/labs/xv6/Makefile	2024-11-21 12:50:37.911897898 -0600
++++ xv6/Makefile	2024-12-04 20:10:00.479376779 -0600
+@@ -139,6 +139,7 @@
+ 	$U/_grind\
+ 	$U/_wc\
+ 	$U/_zombie\
++	$U/_bigfile #CMPT 332 GROUP 70 Change, Fall 2024
+ 
+ fs.img: mkfs/mkfs README $(UPROGS)
+ 	mkfs/mkfs fs.img README $(UPROGS)
+Only in xv6: .Makefile.swp
+Only in xv6/user: bigfile.c
