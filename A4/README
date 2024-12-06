@@ -1,6 +1,8 @@
 /* Dami Adetula ola746 11279065 */
 /* Zach Sousa zss473 11302839 */
 
+Test results are in PartA.Results.txt
+
 To run the project, simply enter "make" and ./pageReplacementSim.
 Running like this will use the default values that are defined as macros.
 If you would like to test different parameter, do as follows:
