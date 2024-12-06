@@ -1,0 +1,19 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+To run the project, simply enter "make" and ./pageReplacementSim.
+Running like this will use the default values that are defined as macros.
+If you would like to test different parameter, do as follows:
+
+Ex: ./pageReplacementSim 4 3 50 128 10 5 64 1.5
+
+This command will run the simulation with:
+WORD_SIZE=4
+NUM_THREADS=3
+PAGE_SIZE=50
+MEMORY_SIZE=128
+TOTAL_PAGES=10
+NUM_OPERATIONS=5
+MAX_MEMORY_FRAMES=64
+SKEW=1.5
+

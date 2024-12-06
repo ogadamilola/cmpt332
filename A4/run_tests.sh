@@ -17,8 +17,14 @@ run_test() {
     local maxMemoryFrames=$7
     local skew=$8
 
-    echo "Running test with parameters:" >> "$RESULTS_FILE"
-    echo "WORD_SIZE=$wordSize, NUM_THREADS=$numThreads, PAGE_SIZE=$pageSize, MEMORY_SIZE=$memorySize, TOTAL_PAGES=$totalPages, NUM_OPERATIONS=$numOperations, MAX_MEMORY_FRAMES=$maxMemoryFrames, Skew=$skew" >> "$RESULTS_FILE"
+    echo "Running test with parameters:" >> PartA.results.txt
+    echo "WORD_SIZE=$wordSize, NUM_THREADS=$numThreads" >> PartA.results.txt
+    echo "PAGE_SIZE=$pageSize, MEMORY_SIZE=$memorySize" >> PartA.results.txt
+    echo "TOTAL_PAGES=$totalPages" >> PartA.results.txt
+    echo "NUM_OPERATIONS=$numOperations" >> PartA.results.txt
+    echo "MAX_MEMORY_FRAMES=$maxMemoryFrames, Skew=$skew" >> PartA.results.txt
+
+
 
     # Set environment variables for the program
     export WORD_SIZE=$wordSize
@@ -33,7 +39,6 @@ run_test() {
     # Run the program
     ./pageReplacementSim
 
-    echo "---------------------------------------------" >> "$RESULTS_FILE"
 }
 
 # Test cases
@@ -46,5 +51,5 @@ run_test 8 2 256 1024 40 50 64 2.5
 run_test 8 6 512 2048 50 100 128 3.0
 run_test 4 8 64 128 10 10 4 0.5
 
-echo "All tests completed. Check $RESULTS_FILE for output."
+echo "All tests completed. Check PartA.results.txt for output."
 

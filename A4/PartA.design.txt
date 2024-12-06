@@ -3,22 +3,6 @@
 
 Page Replacement Simulation using Clock and Second Chance Algorithm
 
-To run the project, simply enter "make" and ./pageReplacementSim. 
-Running like this will use the default values that are defined as macros.
-If you would like to test different parameter, do as follows:
-
-Ex: ./pageReplacementSim 4 3 50 128 10 5 64 1.5
-
-This command will run the simulation with:
-WORD_SIZE=4
-NUM_THREADS=3
-PAGE_SIZE=50
-MEMORY_SIZE=128
-TOTAL_PAGES=10
-NUM_OPERATIONS=5
-MAX_MEMORY_FRAMES=64
-SKEW=1.5
-
 *** Overview ***
 The purpose of this project is to simulate and evaluate the performance of two 
 page replacement algorithms:
@@ -65,7 +49,9 @@ generateZipfAddress() for generating addresses with locality.
 Functions for initializing page tables and memory frames (initPageTableClock, 
 initMemoryFramesClock, initPageTableSC, initMemoryFramesSC).
 Functions for printing simulation results (printSimulationResultsClock, 
-printSimulationResultsSC).
+printSimulationResultsSC, logSimulationResultsClock, logSimulationResultsSC).
+The main different between print and log is log outputs to a specified file.
+This made testing much less stressful.
 
 pageReplacementSimCommon.h
 Purpose:Header file for pageReplacementSimCommon.c.
@@ -196,18 +182,16 @@ Parameters:
 virtualAddress: The address being written to.
 size: The number of words to write.
 Returns: Nothing.
-Effects:
-Checks if the page is in memory. If not, triggers a page fault and 
+Effects:Checks if the page is in memory. If not, triggers a page fault and 
 calls handlePageFault(). Updates the page's metadata (e.g., modifiedBit) 
 and write counters.
-Relation:
-Calls convertAddressToPageNumber() to map the virtual address.
+Relation:Calls convertAddressToPageNumber() to map the virtual address.
 Calls handlePageFault() if the page is not in memory.
 
 
 ### Utility Functions ###
-handlePageFault(int pageNumber, int replacementAlgorithm, int *totalPageFaults)
 
+handlePageFault(int pageNumber, int replacementAlgorithm, int *totalPageFaults)
 Parameters:
 pageNumber: The page causing the fault.
 replacementAlgorithm: Algorithm type (CLOCK or SECOND_CHANCE).
@@ -216,6 +200,7 @@ Returns: The frame number used for replacement.
 Effects: Selects the appropriate replacement algorithm. Updates total page 
 faults.
 Relation: Called by read/write operations during a page fault.
+
 
 generateZipfAddress(int numPages, double s)
 Purpose: Simulates locality by generating realistic addresses based on a Zipf 

@@ -145,7 +145,7 @@ int mainp(int argc, char *argv[]) {
     for (i = 0; i < NUM_THREADS; i++) {
         if (RttCreate(&threadsClock[i], programThreadClock, 16000, "ClockPRA",
                       (void *)1, attrsClock, RTTUSR) != 0) {
-            printf(stderr, "Error creating Clock thread %d\n", i);
+            printf("Error creating Clock thread %d\n", i);
             exit(EXIT_FAILURE);
         }
     }
@@ -158,8 +158,6 @@ int mainp(int argc, char *argv[]) {
 
     threadsCompleted = 0;
 
-    printSimulationResultsClock();
-    /* logSimulationResultsClock(); */
 
     /* Initialize Second Chance simulation data structures */
     initPageTableSC();
@@ -170,7 +168,7 @@ int mainp(int argc, char *argv[]) {
     for (i = 0; i < NUM_THREADS; i++) {
         if (RttCreate(&threadsSC[i], programThreadSC, 16000, "SCPRA",
                       (void *)2, attrsSC, RTTUSR) != 0) {
-            printf(stderr, "Error creating SC thread %d\n", i);
+            printf("Error creating SC thread %d\n", i);
             exit(EXIT_FAILURE);
         }
     }
@@ -185,8 +183,11 @@ int mainp(int argc, char *argv[]) {
 
     printSimulationResultsClock();
     printSimulationResultsSC();
-    logSimulationResultsClock();
-    logSimulationResultsSC(); 
+
+    /* commented because i don't need to use it rn,
+     * just displaying usage */
+    /* logSimulationResultsClock();
+    logSimulationResultsSC(); */  
 
     /* Clean up resources */
     free(threadsClock);
