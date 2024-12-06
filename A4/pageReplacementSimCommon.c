@@ -43,10 +43,10 @@ void writeToDisk(int pageNumber) {
    Simulates realistic memory access patterns.
    Parameters:
      - numPages: The total number of pages.
-     - s: The skew factor for the Zipf distribution.
+     - skew: The skew factor for the Zipf distribution.
    Returns:
      - A virtual address. */
-int generateZipfAddress(int numPages, double s) {
+int generateZipfAddress(int numPages, double skew) {
     double randVal;
     double sum;
     int i;
@@ -57,7 +57,7 @@ int generateZipfAddress(int numPages, double s) {
         denom = (double *)malloc((numPages + 1) * sizeof(double));
         denom[0] = 0.0; /* Base case */
         for (i = 1; i <= numPages; i++) {
-            denom[i] = denom[i - 1] + 1.0 / pow(i, s);
+            denom[i] = denom[i - 1] + 1.0 / pow(i, skew);
         }
     }
 

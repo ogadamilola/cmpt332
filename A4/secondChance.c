@@ -235,6 +235,8 @@ void readPageSC(int virtualAddress, int size) {
    Includes read/write counts and total page faults. */
 void printSimulationResultsSC() {
     int i;
+    float readRate, writeRate, faultRate;
+    int totalReads = 0, totalWrites = 0;
 
     printf("\nSimulation Results: Second Chance Replacement\n");
     printf("===============================================\n");
@@ -242,7 +244,32 @@ void printSimulationResultsSC() {
         printf("Page %d - Reads: %d, Writes: %d\n", i, 
 			pageReadCountSC[i], pageWriteCountSC[i]);
     }
+
+    readRate = (float)totalReads / NUM_OPERATIONS * 100.0;
+    writeRate = (float)totalWrites / NUM_OPERATIONS * 100.0;
+    faultRate = (float)totalPageFaultsSC / NUM_OPERATIONS * 100.0;
+
     printf("Total Page Faults: %d\n", totalPageFaultsSC);
+    printf("Read Rate: %.2f%%\n", readRate);
+    printf("Write Rate: %.2f%%\n", writeRate);
+    printf("Page Fault Rate: %.2f%%\n", faultRate);
 
 }
 
+/* Outputs simulation results for the Second Chance algorithm
+ * to a file RESULTS_FILE */
+void logSimulationResultsSC() {
+    FILE *file;
+    FILE *original_stdout;
+    file = fopen(RESULTS_FILE, "a");
+    if (file == NULL) {
+        fprintf(stderr, "Error: Unable to open results file.\n");
+        return;
+    }
+
+    original_stdout = stdout;
+    stdout = file;
+    printSimulationResultsSC();
+    stdout = original_stdout;
+    fclose(file);
+}

@@ -9,4 +9,5 @@ int secondChancePageReplacement(int requestedPage);
 void writePageSC(int virtualAddress, int size);
 void readPageSC(int virtualAddress, int size);
 void printSimulationResultsSC();
+void logSimulationResultsSC();
 #endif

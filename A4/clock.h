@@ -9,4 +9,5 @@ int clockPageReplacement(int requestedPage);
 void writePageClock(int virtualAddress, int size);
 void readPageClock(int virtualAddress, int size);
 void printSimulationResultsClock();
+void logSimulationResultsClock();
 #endif

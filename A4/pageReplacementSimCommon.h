@@ -18,7 +18,8 @@
 #define SIMULATED_READ_LATENCY 0
 #define SIMULATED_WRITE_LATENCY 0
 #define SIMULATED_DISK_WRITE_LATENCY 0
-
+#define SKEW 1.0
+#define RESULTS_FILE "PartA.results.txt"
 
 /* Data structure to simulate for a page */
 typedef struct {
@@ -41,7 +42,7 @@ typedef struct {
 
 int convertAddressToPageNumber(int virtualAddress);
 void writeToDisk(int pageNumber);
-int generateZipfAddress(int numPages, double s);
+int generateZipfAddress(int numPages, double skew);
 int handlePageFault(int pageNumber, int replacementAlgorithm, 
 		int *totalPageFaults);
 

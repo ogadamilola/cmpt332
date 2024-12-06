@@ -210,13 +210,44 @@ void writePageClock(int virtualAddress, int size) {
    Includes read/write counts and total page faults. */
 void printSimulationResultsClock() {
     int i;
+    float readRate, writeRate, faultRate;
+    int totalReads = 0, totalWrites = 0;
+
     printf("\nSimulation Results: Clock Replacement\n");
     printf("=======================================\n");
 
     for (i = 0; i < TOTAL_PAGES; i++) {
-        printf("Page %d - Reads: %d, Writes: %d\n", i, \
-         pageReadCountClock[i], pageWriteCountClock[i]);
+	totalReads += pageReadCountClock[i];
+        totalWrites += pageWriteCountClock[i];
+        printf("Page %d - Reads: %d, Writes: %d\n", i,
+			pageReadCountClock[i], pageWriteCountClock[i]);
     }
+
+    readRate = (float)totalReads / NUM_OPERATIONS * 100.0;
+    writeRate = (float)totalWrites / NUM_OPERATIONS * 100.0;
+    faultRate = (float)totalPageFaultsClock / NUM_OPERATIONS * 100.0;
+
     printf("Total Page Faults: %d\n", totalPageFaultsClock);
+    printf("Read Rate: %.2f%%\n", readRate);
+    printf("Write Rate: %.2f%%\n", writeRate);
+    printf("Page Fault Rate: %.2f%%\n", faultRate);
 }
 
+/* Outputs simulation results for the Clock algorithm 
+ * to a file REUSLTS_FILE */
+void logSimulationResultsClock() {
+    FILE *file;
+    FILE *original_stdout;
+
+    file = fopen(RESULTS_FILE, "a");
+    if (file == NULL) {
+        fprintf(stderr, "Error: Unable to open results file.\n");
+        return;
+    }
+
+    original_stdout = stdout;
+    stdout = file;
+    printSimulationResultsClock();
+    stdout = original_stdout;
+    fclose(file);
+}
