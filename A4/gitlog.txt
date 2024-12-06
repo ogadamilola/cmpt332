@@ -1,0 +1,283 @@
+/* Dami Adetula ola746 11279065 */
+/* Zach Sousa zss473 11302839 */
+
+zss473@tux7:~/labs/A4> git log
+commit b70c258499217c581138c97e70c250423ce74c73 (HEAD -> main, origin/main)
+Merge: 68ec008 6ac0cab
+Author: Zach Sousa (zss473) <zss473@mail.usask.ca>
+Date:   Thu Dec 5 22:09:42 2024 -0600
+
+    Merge branch 'A4-Zach' into 'main'
+
+    A4 zach
+
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!23
+
+commit 6ac0cab4873f59235ee81b55cb7d6535fe8f5442 (origin/A4-Zach, A4-Zach)
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Dec 5 22:07:49 2024 -0600
+
+    Renamed xv6 dir and finished diff
+
+commit 83a8ef991fa7c05f457509642cf4871fb855ac31
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Dec 5 21:35:31 2024 -0600
+
+    Double-indirect blocks working
+
+commit d4933804693cb8c9302b068648932cae8c7b731b
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Dec 5 21:34:59 2024 -0600
+
+    Finished Part B Testing
+
+commit b051c5eecde795c0ed9b5f978771b30cfe90fe5f
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Dec 5 21:22:55 2024 -0600
+
+    Finished Part B Design doc
+
+commit 68ec0085f6ad9ee139179cbdbb3ce377a672181e
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Dec 5 21:08:10 2024 -0600
+
+    Update README
+
+commit cb6fe79ca6c248844930c112e908fedada9b5352
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Dec 5 20:56:43 2024 -0600
+
+    Cleanup
+
+commit 3be8839750c150148c0ea76b9f7f62aaa3a80dba
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Dec 5 20:54:11 2024 -0600
+
+    Update PartA.Report.txt
+
+commit 6bd6b474d83a3e637474a44a9cb5efc6a1a60491
+Merge: 6cee527 25976bd
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Thu Dec 5 20:50:58 2024 -0600
+
+    Merge branch 'A4-Dami' into 'main'
+
+    A4 dami
+
+    See merge request cmpt332-fall2024/cmpt332-2024-group70!22
+
+commit 25976bd99deec81e6b45ca53558d89de75e32daa (origin/A4-Dami)
+Author: Dami <ola746@usask.ca>
+Date:   Thu Dec 5 20:48:58 2024 -0600
+
+    Part A: Add report
+
+commit de490652d7ca1b26c920ba57e90cce2328ce5251
+Author: Dami <ola746@usask.ca>
+Date:   Thu Dec 5 20:12:51 2024 -0600
+
+    The results are in
+
+commit 979827c0027edc0052aea916eb00b5f38fcbbf7c
+Author: Dami <ola746@usask.ca>
+Date:   Thu Dec 5 19:37:40 2024 -0600
+
+    Add design document and test script
+
+commit f9300fcbea89f9c09e7bb71235cabf7a5b880843
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Dec 5 16:49:40 2024 -0600
+
+    Updated fs.h Maxfile formula
+
+commit ebedc4ac0f96537979d955d4b127d8f29a22f324
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Dec 5 16:48:55 2024 -0600
+
+    Fixed file.h address
+
+commit 46ed445a5c28cd516c90ccd25e36c17fe1319951
+Author: Dami <ola746@usask.ca>
+Date:   Thu Dec 5 14:38:31 2024 -0600
+
+    Formatting
+
+commit e76120756254d0d0f4410336c0d4c1347ded1d0a
+Author: Dami <ola746@usask.ca>
+Date:   Thu Dec 5 10:46:06 2024 -0600
+
+    Found the issue, everything runs fine now
+
+commit a6fe392477005fb46aa3b6e49e9339b42d13bfe7
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Thu Dec 5 10:08:15 2024 -0600
+
+    Finished bmap but getting usertest errors
+
+commit 99b24b59e88f994c91a8b122d4a4edd374d85d5a
+Author: Dami <ola746@usask.ca>
+Date:   Thu Dec 5 03:35:18 2024 -0600
+
+    Finally fixed, sim runs good now but i still need to tweak secondChance
+
+commit 2e3107435e0c0ef9d1cabfb630ada3bfc9d1c743
+Author: Dami <ola746@usask.ca>
+Date:   Wed Dec 4 21:55:48 2024 -0600
+
+    Still hanging, added so many debug statements looks like its at write tho
+
+commit 6354366e216d5f3ce090dab3c5ac6e0dcbc9a0ca
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Dec 4 20:12:27 2024 -0600
+
+    Modified addrs index for bigfile
+
+commit adac701cbc77707d31c7719a977aa6730da5cc49
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Dec 4 20:10:01 2024 -0600
+
+    Fixed bug in Makefile
+
+commit 2a25deee233d5441e3eb58cddbc3ab2bf4395519
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Dec 4 19:32:30 2024 -0600
+
+    Started bmap modifications
+
+commit 317e2c799f5d66135a9f3f08474778ca7e57cd5b
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Dec 4 19:26:19 2024 -0600
+
+    Modified NDIRECT and MAXFILE vars
+
+commit c3848c5215ff9c24ce91ba56c454e9edf1e2c11c
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Wed Dec 4 01:36:49 2024 -0600
+
+    Added changes comments
+
+commit 4e9b639ddb6606a8f30d1097dfa40d927f31160e
+Author: Dami <ola746@usask.ca>
+Date:   Tue Dec 3 21:16:19 2024 -0600
+
+    FInished cleaning out errors, debugging now
+
+commit e6a4659c7ea3acacfff0b0ec13dc2ddda66df02d
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Dec 3 17:39:49 2024 -0600
+
+    Updated FSSIZE param
+
+commit 66436d94a25003013a0a5c005d355c310f391bb4
+Author: Dami <ola746@usask.ca>
+Date:   Tue Dec 3 16:45:57 2024 -0600
+
+    Adding some optimization to clock algo
+
+commit d56dc64b496e5ea788fd6eba8b28839277b56c80
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Dec 3 16:44:13 2024 -0600
+
+    Added bigfile to makefile args
+
+commit 742116ad25b042c4c57629ccf59d26905698933a
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Dec 3 16:36:18 2024 -0600
+
+    Added bigfile.c to user dir in xv6
+
+commit f2e672a6ad221b1888cd2a1e1dfb3c3578f15763
+Author: Dami <ola746@usask.ca>
+Date:   Tue Dec 3 16:28:49 2024 -0600
+
+    Adding some optimization to secondChance algo
+
+commit 82ae40f04bb3c4e21e3eb750de2d818e943192d0
+Author: Zach Sousa <zss473@usask.ca>
+Date:   Tue Dec 3 16:24:18 2024 -0600
+
+    Added xv6
+
+commit e120f9bfeeacbecd048d8ba25a19a8207244448a
+Author: Dami <ola746@usask.ca>
+Date:   Tue Dec 3 16:05:18 2024 -0600
+
+    Abstraction and modularization for clock
+
+commit dd85f063ac80bc447e1ea6095173e18d7c27d644
+Author: Dami <ola746@usask.ca>
+Date:   Tue Dec 3 15:50:08 2024 -0600
+
+    Abstraction and modularization for secondChance
+
+commit d0840ed8259452fd099255edd9a4b403af8eb12a
+Author: Dami <ola746@usask.ca>
+Date:   Tue Dec 3 14:40:42 2024 -0600
+
+    add clock/secondChance.h
+
+commit 3053fe73a995405dbd36794307d63ea62f9b8724
+Author: Dami <ola746@usask.ca>
+Date:   Tue Dec 3 11:05:23 2024 -0600
+
+    Finishing off clock and SC (pause)
+
+commit 210f3c01a5d2a28b42f8e100dd312e64aa5ce01d
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 28 21:58:51 2024 -0600
+
+    Part A: secondChance replacement + read/write implementation
+
+commit 257be09c439816776a62831dc9c5db9f855d526f
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 28 16:16:54 2024 -0600
+
+    Part A: CLock replacement, read/write funcs
+
+commit c478e46da79ce2e064896476b1690a0cd0d30b73
+Author: Dami <ola746@usask.ca>
+Date:   Thu Nov 28 12:08:56 2024 -0600
+
+    Part A: Doing some modularization
+
+commit 8090c2f3aa0715592cb595b30ab7a61bb2a7bc09
+Author: Dami <ola746@usask.ca>
+Date:   Wed Nov 27 21:13:39 2024 -0600
+
+    Part A: zipf addition and defining some values
+
+commit 21baca63b5faf303c89d712a75654fef6e6dee02
+Author: Dami <ola746@usask.ca>
+Date:   Wed Nov 27 15:00:17 2024 -0600
+
+    Part A: Added some intitalization code
+
+commit 6098597e294886d27e738375149390d6e3873859
+Author: Dami <ola746@usask.ca>
+Date:   Tue Nov 26 18:31:52 2024 -0600
+
+    Part A: Added setup for Rtt + some initialization
+
+commit f212774f49146334e5448e5177c6f5c57766a4bb
+Author: Dami <ola746@usask.ca>
+Date:   Sat Nov 23 17:35:50 2024 -0600
+
+    add list library stuff and just made a makefile for testing for now
+
+commit 896a38b8d7adfbb234d64acb6a857a13f0c44951
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Sat Nov 23 17:24:20 2024 -0600
+
+    Add monitor programs
+
+commit a95fde6d023125e84832e15e8da7f99b31105b51
+Author: Dami <ola746@usask.ca>
+Date:   Sat Nov 23 17:22:08 2024 -0600
+
+    Starting off simple by defining some data structs
+
+commit 6cee527a45dc3daa635cb84effc3b01106e713aa
+Author: Dami Adetula (ola746) <ola746@mail.usask.ca>
+Date:   Sat Nov 23 16:09:11 2024 -0600
+
+    Initial commit for A4
